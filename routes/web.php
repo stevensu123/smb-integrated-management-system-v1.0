@@ -37,8 +37,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 
 // Route::resource('absen', AbsensiController::class, 'index');
-Route::get('/absen', [AbsensiController::class, 'index'])->name('absen.index');
-Route::post('/absen-qr', [AbsensiController::class, 'absenQr'])->name('absen.qr');
+Route::get('/absen', [AbsensiController::class, 'index'])->middleware(['auth', 'keanggotaan.cabang'])->name('absen.index');
+Route::post('/absen-qr', [AbsensiController::class, 'absenQr'])->middleware(['auth', 'keanggotaan.cabang'])->name('absen.qr');
 
 
 if (app()->environment('local')) {
