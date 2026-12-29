@@ -3,60 +3,61 @@
 namespace App\Http\Controllers\Backend\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\WhatsappMessage;
+use App\Models\Devices;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 
 class FonnteWebHookController extends Controller
 {
-public function receive(Request $request)
-{
-    Log::info('WEBHOOK MASUK', $request->all());
+    public function receive(Request $request)
+    {
+        $request->validate([
+            'device_id' => ['required', 'integer'],
+            'secret' => ['required', 'string', 'min:32', 'max:128'],
+            'id' => ['nullable', 'string', 'max:190'],
+            'stateid' => ['nullable', 'string', 'max:190'],
+            'status' => ['nullable', 'string', 'max:80'],
+            'state' => ['nullable', 'string', 'max:80'],
+        ]);
 
-    $id      = $request->id;
-    $stateid = $request->stateid;
-    $status  = $request->status;
-    $state   = $request->state;
+        $device = Devices::query()->findOrFail($request->integer('device_id'));
+        $secretHash = $device->getAttribute('webhook_secret_hash');
 
-    $message = null;
+        abort_unless(
+            is_string($secretHash) && Hash::check($request->string('secret')->toString(), $secretHash),
+            403,
+            'Webhook credential tidak valid.'
+        );
 
-    /* =========================
-       PRIORITAS 1: STATEID
-    ========================= */
-    if ($stateid) {
-        $message = WhatsappMessage::where('stateid', $stateid)->first();
-    }
+        $messages = $device->whatsappMessages();
+        $message = null;
 
-    /* =========================
-       PRIORITAS 2: FALLBACK KE ID
-    ========================= */
-    if (!$message && $id) {
-        $message = WhatsappMessage::where('fonnte_id', $id)->first();
-    }
+        if ($request->filled('stateid')) {
+            $message = (clone $messages)->where('stateid', $request->input('stateid'))->first();
+        }
 
-    if ($message) {
+        if (! $message && $request->filled('id')) {
+            $message = (clone $messages)->where('fonnte_id', $request->input('id'))->first();
+        }
+
+        if (! $message) {
+            Log::warning('Fonnte webhook message not found for authenticated device', [
+                'device_id' => $device->id,
+                'has_stateid' => $request->filled('stateid'),
+                'has_fonnte_id' => $request->filled('id'),
+            ]);
+
+            return response()->json(['status' => true, 'updated' => false]);
+        }
 
         $message->update([
-            'stateid' => $stateid ?? $message->stateid,
-            'status'  => $status ?? $message->status,
-            'state'   => $state ?? $message->state,
-            'time'    => now()
+            'stateid' => $request->input('stateid', $message->stateid),
+            'status' => $request->input('status', $message->status),
+            'state' => $request->input('state', $message->state),
+            'time' => now(),
         ]);
 
-        Log::info('UPDATE BERHASIL', [
-            'id' => $message->id,
-            'fonnte_id' => $id,
-            'stateid' => $stateid
-        ]);
-
-    } else {
-
-        Log::error('DATA TIDAK DITEMUKAN', [
-            'id' => $id,
-            'stateid' => $stateid
-        ]);
+        return response()->json(['status' => true, 'updated' => true]);
     }
-
-    return response()->json(['status' => true]);
-}
 }
