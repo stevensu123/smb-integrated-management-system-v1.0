@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToCabang;
 
 class footer_custom_texts extends Model
 {
+    use BelongsToCabang;
    protected $fillable = [
     'footer_text_id', 
         'content',
