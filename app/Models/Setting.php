@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToCabang;
 
 class Setting extends Model
 {
+    use BelongsToCabang;
      protected $fillable = ['key', 'value'];
     public $timestamps = true;
 

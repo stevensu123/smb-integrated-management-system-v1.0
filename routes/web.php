@@ -52,7 +52,7 @@ Auth::routes();
 
 Route::get('/', [WebsiteController::class, 'index'])->name('home');
 
-Route::group(['middleware' => 'auth',], function () {
+Route::group(['middleware' => ['auth', 'keanggotaan.cabang']], function () {
 
     //dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
@@ -150,7 +150,7 @@ Route::group(['middleware' => 'auth',], function () {
 });
 
 
-Route::prefix('Guru')->middleware(['auth', 'role:Guru|SuperAdmin'])->group(function () {
+Route::prefix('Guru')->middleware(['auth', 'keanggotaan.cabang', 'role:Guru|SuperAdmin'])->group(function () {
     Route::get('/jadwalguru', [JadwalGuruController::class, 'index'])->name('jadwalguru.index');
     Route::get('/jadwalguru/{bulan}', [JadwalGuruController::class, 'showBulan'])->name('jadwalguru.bulan');
     Route::get('/jadwalguru/detail/{id}', [JadwalGuruController::class, 'detail'])->name('jadwalguru.detail');
