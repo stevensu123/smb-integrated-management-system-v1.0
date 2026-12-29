@@ -173,6 +173,7 @@ Route::prefix('Guru')->middleware(['auth', 'keanggotaan.cabang', 'role:Guru|Supe
 
 
 Route::prefix('konten')
+    ->middleware(['auth', 'keanggotaan.cabang'])
     ->group(function () {
         Route::get('/banner/check-order-zero', [BannerController::class, 'checkOrderZero'])
             ->name('banner.check-order-zero');
@@ -232,7 +233,7 @@ Route::prefix('konten')
     Route::match(['get', 'post'], '/webhook/fonnte', [FonnteWebHookController::class, 'receive']);
 
     Route::prefix('fonnte')
-        ->middleware(['auth.404'])
+        ->middleware(['auth.404', 'keanggotaan.cabang'])
         ->group(function () {
 
         Route::get('/devices', [FonteWhatsappController::class, 'index'])

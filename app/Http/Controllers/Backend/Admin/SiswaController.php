@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Backend\Admin;
 
 use App\Models\User;
+use App\Models\Pusat\KeanggotaanPengguna;
 use App\Models\Kelas;
 use App\Models\Siswa;
 use App\Models\Absensi;
@@ -146,6 +147,14 @@ class SiswaController extends Controller
                     'password' => Hash::make($validated['password']),
                 ]);
                 $user->assignRole('siswa');
+                KeanggotaanPengguna::create([
+                    'user_id' => $user->id,
+                    'cabang_id' => (int) app('smb.cabang_id'),
+                    'peran_cabang' => 'Siswa',
+                    'status' => 'aktif',
+                    'ditetapkan_oleh' => auth()->id(),
+                    'ditetapkan_pada' => now(),
+                ]);
                 // Simpan data siswa
                 $student = Siswa::create([
                     'user_id' => $user->id,
