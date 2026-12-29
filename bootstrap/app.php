@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\AuthAs404;
+use App\Http\Middleware\PastikanKeanggotaanCabang;
 use App\Http\Middleware\PastikanPeranPusat;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -25,6 +26,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'guru.create.access' => \App\Http\Middleware\GuruCreateAccess::class,
             'auth.404' => AuthAs404::class,
             'peran.pusat' => PastikanPeranPusat::class,
+            // Dipasang pada route operasional setelah proses migrasi dan pemetaan data cabang selesai.
+            'keanggotaan.cabang' => PastikanKeanggotaanCabang::class,
         ]);
     })
     ->withMiddleware(function (Middleware $middleware) {
