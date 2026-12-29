@@ -8,6 +8,10 @@ use App\Models\Pusat\Pengajuan;
 use App\Models\Pusat\PeriodeLaporan;
 use App\Models\Pusat\CatatanAudit;
 use App\Models\User;
+use App\Models\Siswa;
+use App\Models\Guru;
+use App\Models\Kelas;
+use App\Models\Absensi;
 use Illuminate\View\View;
 
 class DashboardPusatController extends Controller
@@ -18,6 +22,10 @@ class DashboardPusatController extends Controller
             'jumlah_cabang_aktif' => Cabang::where('status', 'aktif')->count(),
             'jumlah_cabang_nonaktif' => Cabang::where('status', '!=', 'aktif')->count(),
             'jumlah_pengguna' => User::count(),
+            'jumlah_siswa' => Siswa::count(),
+            'jumlah_guru' => Guru::count(),
+            'jumlah_kelas' => Kelas::count(),
+            'jumlah_absensi' => Absensi::count(),
             'pengajuan_menunggu' => Pengajuan::where('status', 'menunggu')->count(),
             'periode_berjalan' => PeriodeLaporan::where('status', 'dibuka')->count(),
             'aktivitas_terbaru' => CatatanAudit::with(['pengguna', 'cabang'])->latest('terjadi_pada')->limit(12)->get(),
