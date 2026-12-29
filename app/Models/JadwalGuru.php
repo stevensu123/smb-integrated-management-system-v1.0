@@ -4,9 +4,11 @@ namespace App\Models;
 
 use App\Models\Materis;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToCabang;
 
 class JadwalGuru extends Model
 {
+    use BelongsToCabang;
 
     protected $table = 'jadwal_gurus';
 

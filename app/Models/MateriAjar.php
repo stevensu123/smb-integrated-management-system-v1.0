@@ -4,9 +4,11 @@ namespace App\Models;
 
 use App\Models\Materis;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToCabang;
 
 class MateriAjar extends Model
 {
+    use BelongsToCabang;
 
     protected $fillable = ['jadwal_id', 'tanggal', 'judul_materi', 'rangkuman', 'materi_id'];
 

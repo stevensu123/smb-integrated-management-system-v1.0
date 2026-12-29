@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToCabang;
 
 class ProgressMateri extends Model
 {
+    use BelongsToCabang;
         protected $fillable = [
         'jadwal_guru_id',
         'guru_id',

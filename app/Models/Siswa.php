@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToCabang;
 use Illuminate\Database\Eloquent\Model;
 
 class Siswa extends Model
 {
+    use BelongsToCabang;
     protected $table = 'siswas';
     protected $fillable =
     [
