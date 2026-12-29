@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToCabang;
 
 class Banner extends Model
 {
+    use BelongsToCabang;
   protected $fillable = [
         'title',
         'button_text',

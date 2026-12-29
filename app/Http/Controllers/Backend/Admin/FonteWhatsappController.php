@@ -37,11 +37,15 @@ class FonteWhatsappController extends Controller
     public function index()
     {
         $user = auth()->user();
-        // Sync dulu
-        $this->syncDevicesFromFonnte();
 
-        $response = $this->fonnte->getDevices(); // ambil semua device dari API
-        $devices = $response['data'] ?? [];
+        // Daftar device dibatasi oleh tenant database aktif. Jangan sinkronkan
+        // seluruh device akun Fonnte global ke setiap cabang.
+        $nomorDeviceCabang = Devices::query()->pluck('device_number')->filter()->values()->all();
+        $response = $this->fonnte->getDevices();
+        $devices = collect($response['data'] ?? [])
+            ->filter(fn ($device) => in_array($device['device'] ?? null, $nomorDeviceCabang, true))
+            ->values()
+            ->all();
 
         if ($user->hasRole('Admin')) {
             // admin biasa hanya melihat device sesuai nomor WA
@@ -449,7 +453,9 @@ $totalMessage = collect($devices)->sum(function ($d) {
     public function sendGroup(Request $request)
     {
 
-        $token = $request->token;
+        $device = Devices::where('device_number', $request->device)->firstOrFail();
+        $token = (string) $device->token;
+        abort_if($token === '', 422, 'Token Fonnte untuk device cabang belum tersedia.');
         $targetType = $request->targetType;
         $message = $request->message;
 

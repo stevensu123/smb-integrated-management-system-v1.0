@@ -8,7 +8,7 @@ use App\Http\Controllers\Backend\AdminPusat\PeriodeLaporanController;
 use App\Http\Controllers\Backend\AdminPusat\PengajuanController;
 use App\Http\Controllers\Backend\AdminPusat\LaporanPusatController;
 
-Route::middleware(['web', 'auth', 'keanggotaan.cabang', 'peran.pusat'])->prefix('pusat')->name('pusat.')->group(function () {
+Route::middleware(['web', 'auth', 'peran.pusat'])->prefix('pusat')->name('pusat.')->group(function () {
     Route::get('/dashboard', [DashboardPusatController::class, 'index'])->name('dashboard');
     Route::resource('/cabang', CabangController::class)->except(['show', 'destroy']);
     Route::patch('/cabang/{cabang}/status', [CabangController::class, 'ubahStatus'])->name('cabang.status');

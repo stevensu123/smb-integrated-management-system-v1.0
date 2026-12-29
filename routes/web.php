@@ -37,8 +37,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
 
 // Route::resource('absen', AbsensiController::class, 'index');
-Route::get('/absen', [AbsensiController::class, 'index'])->name('absen.index');
-Route::post('/absen-qr', [AbsensiController::class, 'absenQr'])->name('absen.qr');
+Route::get('/absen', [AbsensiController::class, 'index'])->middleware(['auth', 'keanggotaan.cabang'])->name('absen.index');
+Route::post('/absen-qr', [AbsensiController::class, 'absenQr'])->middleware(['auth', 'keanggotaan.cabang'])->name('absen.qr');
 
 
 if (app()->environment('local')) {
@@ -173,6 +173,7 @@ Route::prefix('Guru')->middleware(['auth', 'keanggotaan.cabang', 'role:Guru|Supe
 
 
 Route::prefix('konten')
+    ->middleware(['auth', 'keanggotaan.cabang'])
     ->group(function () {
         Route::get('/banner/check-order-zero', [BannerController::class, 'checkOrderZero'])
             ->name('banner.check-order-zero');
@@ -232,7 +233,7 @@ Route::prefix('konten')
     Route::match(['get', 'post'], '/webhook/fonnte', [FonnteWebHookController::class, 'receive']);
 
     Route::prefix('fonnte')
-        ->middleware(['auth.404'])
+        ->middleware(['auth.404', 'keanggotaan.cabang'])
         ->group(function () {
 
         Route::get('/devices', [FonteWhatsappController::class, 'index'])
@@ -320,3 +321,8 @@ Route::prefix('konten')
 
         Route::post('/set-webhook', [FonteWhatsappController::class, 'setWebhook']);
     });
+
+// Website publik setiap SMB memakai slug cabang agar konten tidak tercampur.
+Route::get('/{cabang:slug}', [WebsiteController::class, 'showCabang'])
+    ->where('cabang', '^(?!login$|register$|dashboard$|pusat$|fonnte$|konten$|Guru$|webhook$)[A-Za-z0-9-]+$')
+    ->name('website.cabang');

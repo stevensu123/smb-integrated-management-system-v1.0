@@ -6,10 +6,12 @@ use App\Models\Campaigns;
 use App\Models\Message;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToCabang;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Devices extends Model
 {
+    use BelongsToCabang;
     protected $fillable = [
         'name','device_number',
        'webhook_status','token',

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Backend\Admin;
 
 use App\Models\Guru;
+use App\Models\Pusat\KeanggotaanPengguna;
 use App\Models\User;
 use App\Models\Kelas;
 use App\Models\Mapel;
@@ -109,6 +110,14 @@ class GuruController extends Controller
                     'password' => Hash::make($validated['password']),
                 ]);
                 $user->assignRole('Guru');
+                KeanggotaanPengguna::create([
+                    'user_id' => $user->id,
+                    'cabang_id' => (int) app('smb.cabang_id'),
+                    'peran_cabang' => 'Guru',
+                    'status' => 'aktif',
+                    'ditetapkan_oleh' => auth()->id(),
+                    'ditetapkan_pada' => now(),
+                ]);
                 // Simpan guru
                 $guru = Guru::create([
                     'user_id' => $user->id,
