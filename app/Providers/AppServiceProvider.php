@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Providers;
+namespace App\Providers;
 
-use App\\Services\\WhatsApp\\FonnteService;
-use Illuminate\\Support\\Facades\\URL;
-use Illuminate\\Support\\ServiceProvider;
-use App\\Services\\WhatsApp\\WhatsAppGatewayInterface;
+use App\Services\WhatsApp\FonnteService;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\ServiceProvider;
+use App\Services\WhatsApp\WhatsAppGatewayInterface;
 
 class AppServiceProvider extends ServiceProvider
 {

@@ -1,16 +1,16 @@
 <?php
 
-namespace App\\Http\\Controllers\\Backend\\AdminPusat;
+namespace App\Http\Controllers\Backend\AdminPusat;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Models\\Pusat\\Cabang;
-use App\\Models\\Pusat\\CatatanAudit;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Str;
-use Illuminate\\Validation\\Rule;
-use Illuminate\\View\\View;
-use Illuminate\\Support\\Facades\\DB;
+use App\Http\Controllers\Controller;
+use App\Models\Pusat\Cabang;
+use App\Models\Pusat\CatatanAudit;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+use Illuminate\Support\Facades\DB;
 
 class CabangController extends Controller
 {
