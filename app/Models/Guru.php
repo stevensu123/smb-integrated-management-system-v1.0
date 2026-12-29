@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use App\Models\User;
+use App\Models\Concerns\BelongsToCabang;
 use Illuminate\Database\Eloquent\Model;
 
 class Guru extends Model
 {
+    use BelongsToCabang;
 
     protected $table = 'gurus';
     protected $fillable = [

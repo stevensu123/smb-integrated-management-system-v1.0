@@ -5,10 +5,12 @@ namespace App\Models;
 use App\Models\Guru;
 use App\Models\Siswa;
 use App\Models\JadwalGuru;
+use App\Models\Concerns\BelongsToCabang;
 use Illuminate\Database\Eloquent\Model;
 
 class Kelas extends Model
 {
+    use BelongsToCabang;
 
     protected $fillable = ['nama_kelas', 'active','wali_kelas_id'];
     public function wali()
