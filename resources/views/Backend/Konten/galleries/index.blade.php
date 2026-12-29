@@ -1,0 +1,293 @@
+@extends('layouts.app')
+@section('page_title', 'Data Galleries')
+
+@section('content')
+    <style>
+        .dataTables_wrapper .row.mt-3 .col-sm-12.text-end {
+            display: flex;
+            flex-direction: column;
+            /* Atur elemen dalam kolom */
+            align-items: flex-end;
+            /* Rata ke kanan */
+        }
+
+        .dataTables_wrapper .row.mt-3 .col-sm-12.text-end i {
+            margin-bottom: 8px;
+            /* Jarak antara elemen informasi dan pagination */
+        }
+
+        .dataTables_processing {
+            background: transparent !important;
+            /* Hilangkan background default */
+            border: none !important;
+            /* Hilangkan border default */
+            color: transparent !important;
+            /* Hilangkan teks default */
+            text-align: center !important;
+            z-index: 1050;
+            /* Pastikan berada di atas elemen lain */
+        }
+
+        .dataTables_processing img {
+            display: block;
+            margin: 0 auto;
+        }
+
+        @keyframes loadBar {
+            0% {
+                width: 0;
+            }
+
+            50% {
+                width: 75%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        #progress-container {
+            position: relative;
+            width: 80%;
+            height: 15px;
+            margin: 1em auto;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #3498db;
+            animation: loadBar 3s linear infinite;
+            /* Default animasi */
+        }
+
+        .fl-wrapper[data-position="top-right"] {
+            top: auto !important;
+            bottom: 20px !important;
+            right: 20px !important;
+        }
+    </style>
+    <div class="card card-info card-outline mb-4">
+        <!--begin::Header-->
+        <div class="card-header">
+            <div class="card-title">Daftar Galleries</div>
+            @if ($galleriesCount < 8)
+                <a href="{{ route('galleries.create') }}" class="btn btn-primary float-end">
+                    Tambah Galleries
+                </a>
+            @else
+                <button type="button" class="btn btn-secondary float-end btn-classes-limit"
+                    data-message="Data Galleries sudah mencapai batas maksimal (3)" style="cursor:not-allowed; opacity:.6;">
+                    Tambah Galleries
+                </button>
+            @endif
+        </div>
+        <!--end::Header-->
+        <!--begin::Body-->
+        <div class="card-body">
+            <!--begin::Row-->
+            {{ $dataTable->table(['class' => 'table table-bordered table-striped table-centered']) }}
+            <!-- Edit Modal -->
+            <!-- Modal for Editing -->
+            <!--end::Row-->
+        </div>
+    </div>
+    <!-- Modal Preview Galleries -->
+    <div class="modal fade" id="galleryPreviewModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Preview Gallery</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <table class="table table-bordered text-center align-middle">
+                        <tbody>
+                            <tr>
+                                <th>Link</th>
+                                <th>Status</th>
+                            </tr>
+                            <tr>
+                                <td id="modalLink"></td>
+                                <td id="modalStatus"></td>
+                            </tr>
+                            <tr>
+                                <th>Color</th>
+                                <th>Animation Delay</th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div id="modalColorPreview" style="width:100%; height:30px; border-radius:6px;"></div>
+                                </td>
+                                <td id="modalAnimationDelay"></td>
+                            </tr>
+                            <tr>
+                                <th colspan="2">Image Info</th>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <strong id="modalImageName">-</strong>
+                                    •
+                                    <small id="modalImageSize">-</small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <!-- IMAGE PREVIEW -->
+                    <div class="text-center mt-3">
+                        <img id="modalPreviewImage" class="img-fluid rounded shadow-sm" style="max-height:300px;"
+                            alt="Preview Image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+@endsection
+
+@push('scripts')
+    {!! $dataTable->scripts() !!}
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.btn-classes-limit');
+            if (!btn) return;
+
+            Swal.fire({
+                icon: 'info',
+                title: 'Batas Maksimal',
+                text: btn.dataset.message,
+                confirmButtonText: 'Mengerti'
+            });
+        });
+    </script>
+    <script>
+        $(document).on('click', '.deleteGalleryButton', function(e) {
+            e.preventDefault();
+
+            const id = $(this).data('id');
+            const fullLink = $(this).data('link');
+
+            // AMBIL NAMA FILE SAJA
+            const fileName = fullLink ?
+                fullLink.split('/').pop() :
+                '-';
+
+            Swal.fire({
+                title: 'Apakah Anda yakin?',
+                html: `Gallery dengan gambar <br>
+                   <strong style="color:red;">${fileName}</strong><br>
+                   akan dihapus permanen!`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Ya, hapus!',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '{{ route('galleries.destroy', ':id') }}'.replace(':id', id),
+                        type: 'DELETE',
+                        data: {
+                            _token: '{{ csrf_token() }}'
+                        },
+                        success: function(response) {
+
+                            if (response.success) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Berhasil',
+                                    text: response.message,
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                });
+
+                                if (window.LaravelDataTables &&
+                                    window.LaravelDataTables["galleries-table"]) {
+                                    window.LaravelDataTables["galleries-table"].ajax.reload();
+                                }
+
+                            } else {
+                                Swal.fire(
+                                    'Gagal!',
+                                    response.message || 'Gallery gagal dihapus.',
+                                    'error'
+                                );
+                            }
+                        },
+                        error: function(xhr) {
+                            Swal.fire(
+                                'Gagal!',
+                                xhr.responseJSON?.message || 'Terjadi kesalahan.',
+                                'error'
+                            );
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+
+
+
+    <script>
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.view-gallery-btn');
+            if (!btn) return;
+
+            // LINK & STATUS
+            document.getElementById('modalLink').textContent = btn.dataset.link || '-';
+            document.getElementById('modalStatus').textContent = btn.dataset.status || '-';
+
+            // COLOR
+            const colorBox = document.getElementById('modalColorPreview');
+            if (btn.dataset.colorType === "gradient") {
+                colorBox.style.background =
+                    `linear-gradient(90deg, ${btn.dataset.gradientFrom}, ${btn.dataset.gradientTo})`;
+            } else if (btn.dataset.singleColor) {
+                colorBox.style.background = btn.dataset.singleColor;
+            } else {
+                colorBox.style.background = '#e5e7eb'; // default gray
+            }
+
+            // ANIMATION DELAY
+            document.getElementById('modalAnimationDelay').textContent =
+                btn.dataset.animationDelay || '-';
+
+            // IMAGE
+            const imgSrc = btn.dataset.image;
+            const modalImg = document.getElementById('modalPreviewImage');
+            modalImg.src = imgSrc;
+
+            // IMAGE NAME
+            const fileName = imgSrc.split('/').pop().split('?')[0];
+            document.getElementById('modalImageName').textContent = fileName || '-';
+
+            // IMAGE SIZE
+            const sizeEl = document.getElementById('modalImageSize');
+            sizeEl.textContent = 'Loading...';
+
+            fetch(imgSrc, {
+                    method: 'HEAD'
+                })
+                .then(res => {
+                    const size = res.headers.get('Content-Length');
+                    if (!size) return sizeEl.textContent = '-';
+
+                    const kb = size / 1024;
+                    sizeEl.textContent = kb > 1024 ?
+                        (kb / 1024).toFixed(2) + ' MB' :
+                        kb.toFixed(2) + ' KB';
+                })
+                .catch(() => sizeEl.textContent = '-');
+
+            // SHOW MODAL
+            new bootstrap.Modal(document.getElementById('galleryPreviewModal')).show();
+        });
+    </script>
+@endpush

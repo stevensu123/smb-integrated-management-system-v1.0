@@ -1,40 +1,75 @@
-# SMB Integrated Management System v1.0
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-Platform manajemen Sekolah Minggu Buddha dengan pemisahan **SMB Pusat** dan **SMB Cabang**.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## Status unggahan
+## About Laravel
 
-Repository ini sudah berisi kerangka dan modul awal SMB Pusat: controller, model, migration, middleware, route, dan tampilan dashboard/pengelolaan cabang.
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-**Catatan:** source code operasional lengkap dari arsip Absensi SMB VPM yang sudah direfactor belum seluruhnya diunggah ke repository ini. Repository belum dapat dianggap sebagai paket Laravel lengkap atau siap dipasang sampai seluruh file aplikasi cabang, dependensi, konfigurasi, seeder, dan pengujian dipindahkan serta diverifikasi.
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-## Arsitektur
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-- `app/Http/Controllers/Backend/AdminPusat/`: pengelolaan pusat.
-- `app/Http/Controllers/Backend/AdminCabang/`: operasional cabang (impor source legacy masih perlu diselesaikan).
-- `app/Models/Pusat/`: model tata kelola pusat.
-- `database/migrations/pusat/`: skema pusat.
-- `database/migrations/cabang/`: skema operasional cabang (impor source legacy masih perlu diselesaikan).
-- `routes/pusat.php`: rute SMB Pusat.
-- `routes/web.php`: rute operasional cabang setelah source legacy diimpor.
+## Learning Laravel
 
-## Prinsip akses
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-- Pengelola pusat memiliki akses lintas cabang.
-- Pengguna operasional hanya memiliki satu keanggotaan cabang.
-- Admin cabang tidak boleh mengakses data cabang lain.
-- Middleware konteks cabang tidak menggantikan pembatasan query tenant. Isolasi `cabang_id` pada seluruh tabel dan query operasional wajib diselesaikan sebelum produksi multi-cabang.
+You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
 
-## Migrasi
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-Laravel tidak memuat subfolder migration secara otomatis. Setelah seluruh source dan konfigurasi terpasang, jalankan:
+## Laravel Sponsors
 
-```bash
-php artisan migrate
-php artisan migrate --path=database/migrations/cabang
-php artisan migrate --path=database/migrations/pusat
-```
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
 
-Jangan menjalankan `migrate:fresh` pada basis data produksi.
+### Premium Partners
 
-Lihat [DOKUMENTASI-ARSITEKTUR.md](DOKUMENTASI-ARSITEKTUR.md) untuk rincian pemisahan modul dan tahapan pengamanan multi-cabang.
+- **[Vehikl](https://vehikl.com/)**
+- **[Tighten Co.](https://tighten.co)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
+- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
+- **[Redberry](https://redberry.international/laravel-development/)**
+- **[Active Logic](https://activelogic.com)**
+
+## Contributing
+
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+
+## Code of Conduct
+
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Note
+Run Https Use Ngrok
+ngrok http --url=lynx-strong-absolutely.ngrok-free.app 8000
+
+ngrok http --host-header=localhost:8000 http://localhost:8000
+
+di gitbash untuk run laravel
+
+php artisan serve --host=127.0.0.1 --port=8000
+
+cara upload git
+git pull origin main --rebase
+git pull origin main

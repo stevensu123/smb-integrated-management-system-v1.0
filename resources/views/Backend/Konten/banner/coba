@@ -1,0 +1,184 @@
+    {{-- <script>
+        /* ==========================================================
+       ELEMENTS
+    ========================================================== */
+        const fileList = document.querySelector(".file-list");
+        const fileBrowseButton = document.querySelector(".file-browse-button");
+        const fileBrowseInput = document.querySelector(".file-browse-input");
+        const fileUploadBox = document.querySelector(".file-upload-box");
+        const fileCompletedStatus = document.querySelector(".file-completed-status");
+
+        /* ==========================================================
+           GLOBAL STATE (PROFESSIONAL WAY)
+        ========================================================== */
+        const uploadedFiles = new Map(); // uid => File
+        let totalFiles = 0;
+        let completedFiles = 0;
+
+        /* ==========================================================
+           CREATE FILE ITEM HTML
+        ========================================================== */
+        const createFileItemHTML = (file, uid) => {
+            const ext = file.name.split(".").pop();
+            const size = file.size >= 1024 * 1024 ?
+                `${(file.size / (1024 * 1024)).toFixed(2)} MB` :
+                `${(file.size / 1024).toFixed(2)} KB`;
+
+            return `
+<li class="file-item" id="file-item-${uid}">
+    <div class="file-extension">${ext}</div>
+
+    <div class="file-content-wrapper">
+        <div class="file-content d-flex justify-content-between align-items-center">
+            <div>
+                <strong>${file.name}</strong>
+                <div>
+                    <small class="file-size">0 / ${size}</small> •
+                    <small class="file-status">Uploading...</small>
+                </div>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-primary preview-button"
+                        data-preview-id="${uid}">
+                    Preview
+                </button>
+                <button class="cancel-button">✖</button>
+            </div>
+        </div>
+
+        <div class="file-progress-bar">
+            <div class="file-progress"></div>
+        </div>
+    </div>
+</li>`;
+        };
+
+        /* ==========================================================
+           UPLOAD FILE
+        ========================================================== */
+        const handleFileUploading = (file, uid) => {
+            const xhr = new XMLHttpRequest();
+            const formData = new FormData();
+
+            formData.append("image", file);
+            formData.append("title", document.querySelector('#titleInput')?.value || 'Default Title');
+            formData.append("button_text", document.querySelector('#btnTextInput')?.value || '');
+            formData.append("button_url", document.querySelector('#btnUrlInput')?.value || '');
+
+            xhr.upload.onprogress = e => {
+                if (!e.lengthComputable) return;
+
+                const progress = Math.round((e.loaded / e.total) * 100);
+                document.querySelector(`#file-item-${uid} .file-progress`).style.width = progress + "%";
+
+                const sizeText = file.size >= 1024 * 1024 ?
+                    `${(e.loaded / (1024 * 1024)).toFixed(2)} / ${(e.total / (1024 * 1024)).toFixed(2)} MB` :
+                    `${(e.loaded / 1024).toFixed(2)} / ${(e.total / 1024).toFixed(2)} KB`;
+
+                document.querySelector(`#file-item-${uid} .file-size`).innerText = sizeText;
+            };
+
+            xhr.open("POST", "{{ route('banner.store') }}", true);
+            xhr.setRequestHeader("X-CSRF-TOKEN", "{{ csrf_token() }}");
+            xhr.send(formData);
+
+            return xhr;
+        };
+
+        /* ==========================================================
+           HANDLE FILE SELECTION
+        ========================================================== */
+        const handleSelectedFiles = (files) => {
+            [...files].forEach((file, index) => {
+
+                if (!file.type.startsWith("image/")) {
+                    alert("Hanya file gambar yang diperbolehkan!");
+                    return;
+                }
+
+                totalFiles++;
+                const uid = Date.now() + index;
+
+                // 🔥 SIMPAN FILE KE MEMORY
+                uploadedFiles.set(uid, file);
+
+                fileList.insertAdjacentHTML("afterbegin", createFileItemHTML(file, uid));
+
+                const item = document.getElementById(`file-item-${uid}`);
+                const cancelBtn = item.querySelector(".cancel-button");
+                const xhr = handleFileUploading(file, uid);
+
+                xhr.onload = () => {
+                    if (xhr.status === 200) {
+                        completedFiles++;
+                        item.querySelector(".file-status").innerText = "Completed";
+                        item.querySelector(".file-status").style.color = "#00B125";
+                        cancelBtn.remove();
+
+                        fileCompletedStatus.innerText =
+                            `${completedFiles} / ${totalFiles} files completed`;
+                    } else {
+                        item.querySelector(".file-status").innerText = "Failed";
+                        item.querySelector(".file-status").style.color = "#dc3545";
+                    }
+                };
+
+                cancelBtn.onclick = () => {
+                    xhr.abort();
+                    uploadedFiles.delete(uid); // 🔥 hapus dari memory
+                    item.remove();
+                };
+            });
+        };
+
+        /* ==========================================================
+           PREVIEW IMAGE (AMAN - TIDAK HILANG)
+        ========================================================== */
+        document.addEventListener("click", e => {
+            const btn = e.target.closest(".preview-button");
+            if (!btn) return;
+
+            const uid = Number(btn.dataset.previewId);
+            const file = uploadedFiles.get(uid);
+
+            if (!file) {
+                alert("File tidak ditemukan");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById("modalPreviewImage").src = e.target.result;
+                new bootstrap.Modal(
+                    document.getElementById("imagePreviewModal")
+                ).show();
+            };
+            reader.readAsDataURL(file);
+        });
+
+        /* ==========================================================
+           MODAL CLEANUP (OPTIONAL, UX CLEAN)
+        ========================================================== */
+        document.getElementById("imagePreviewModal")
+            ?.addEventListener("hidden.bs.modal", () => {
+                document.getElementById("modalPreviewImage").src = "";
+            });
+
+        /* ==========================================================
+           EVENTS
+        ========================================================== */
+        fileUploadBox.addEventListener("drop", e => {
+            e.preventDefault();
+            handleSelectedFiles(e.dataTransfer.files);
+        });
+
+        fileUploadBox.addEventListener("dragover", e => e.preventDefault());
+
+        fileBrowseInput.addEventListener("change", e => {
+            handleSelectedFiles(e.target.files);
+            fileBrowseInput.value = ""; // 🔥 penting agar tidak reset file lain
+        });
+
+        fileBrowseButton.addEventListener("click", () => fileBrowseInput.click());
+    </script> --}}

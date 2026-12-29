@@ -1,0 +1,262 @@
+       {{-- <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                // Inisialisasi Choices.js
+                let choicesInstance;
+                if (typeof Choices === 'function') {
+                    choicesInstance = new Choices('#choices-multiple-remove-button', {
+                        removeItemButton: true,
+                        maxItemCount: 3,
+                        searchResultLimit: 5,
+                        renderChoiceLimit: 5
+                    });
+                } else {
+                    console.error("Choices.js is not defined!");
+                }
+
+                // Elemen penting
+                const selectElement = document.getElementById("choices-multiple-remove-button");
+                const choicesContainer = selectElement.closest('.choices');
+                const accordions = document.querySelectorAll(".accordion-item");
+                const nextButtons = document.querySelectorAll(".btn-next");
+                const prevButtons = document.querySelectorAll(".btn-prev");
+                const noHpAyahInput = document.getElementById("no_hp_ayah");
+                const noHpIbuInput = document.getElementById("no_hp_ibu");
+                const noHpInput = document.getElementById("nohp");
+                const tanggalLahirInput = document.getElementById("tanggal_lahir");
+                const umurField = document.getElementById("umur");
+                const umurContainer = document.getElementById("umur-container");
+                const umurFeedback = document.getElementById("umur-valid-feedback");
+                const umurAyahInput = document.getElementById("umur_ayah");
+                const umurIbuInput = document.getElementById("umur_ibu");
+                const submitButton = document.getElementById("btn-submit");
+                // Fungsi untuk mengecek validasi semua field
+                const checkAllFieldsValid = () => {
+                    const allRequiredFields = document.querySelectorAll(".required-field");
+                    const allValid = Array.from(allRequiredFields).every((field) => {
+                        if (field.id === "choices-multiple-remove-button") {
+                            return validateChoices(); // Validasi Choices.js secara khusus
+                        }
+                        return field.classList.contains("is-valid");
+                    });
+
+                    // Jika semua valid, tampilkan tombol Submit
+                    if (allValid) {
+                        submitButton.hidden = false;
+                        submitButton.disabled = false;
+                    } else {
+                        submitButton.hidden = true;
+                        submitButton.disabled = true;
+                    }
+                };
+
+                // Perbarui validasi setiap kali input berubah
+                document.querySelectorAll(".required-field").forEach((field) => {
+                    field.addEventListener("input", checkAllFieldsValid);
+                    field.addEventListener("change", checkAllFieldsValid); // Untuk select dan Choices.js
+                });
+
+                // Validasi awal
+                checkAllFieldsValid();
+
+                const validateAgeInput = (input) => {
+                    let value = input.value.replace(/[^0-9]/g, ""); // Hanya angka
+                    if (value.length > 2) {
+                        value = value.slice(0, 2); // Batasi panjang maksimal 2 karakter
+                    }
+                    input.value = value;
+
+                    const isValid = value.length > 0 && parseInt(value) >= 0;
+                    input.classList.toggle("is-valid", isValid);
+                    input.classList.toggle("is-invalid", !isValid);
+                };
+
+                // Tambahkan event listener pada input umur
+                if (umurAyahInput) {
+                    umurAyahInput.addEventListener("input", () => validateAgeInput(umurAyahInput));
+                }
+                if (umurIbuInput) {
+                    umurIbuInput.addEventListener("input", () => validateAgeInput(umurIbuInput));
+                }
+
+                let hasInteractedWithHobbies = false;
+
+                // Fungsi validasi Choices.js
+                const validateChoices = () => {
+                    const selectedValues = choicesInstance.getValue();
+                    const isValid = selectedValues.length === 3;
+                    if (hasInteractedWithHobbies) {
+                        choicesContainer.classList.toggle("is-valid", isValid);
+                        choicesContainer.classList.toggle("is-invalid", !isValid);
+                    }
+                    return isValid;
+                };
+
+                // Fungsi validasi umum untuk tombol "Next"
+                const updateNextButtonStatus = () => {
+                    accordions.forEach((accordion, index) => {
+                        const accordionBody = accordion.querySelector(".accordion-collapse");
+                        const requiredFields = accordionBody.querySelectorAll(".required-field");
+                        const isActive = accordionBody.classList.contains("show");
+                        if (!isActive) return;
+
+                        const invalidFields = Array.from(requiredFields).filter((field) => {
+                            if (field.id === "choices-multiple-remove-button") {
+                                return !validateChoices();
+                            }
+                            return !field.classList.contains("is-valid");
+                        });
+
+                        if (nextButtons[index]) {
+                            nextButtons[index].disabled = invalidFields.length > 0;
+                        }
+                    });
+                };
+
+                // Fungsi kunci dan buka accordion
+                const lockAccordion = (index) => {
+                    const accordionButton = accordions[index].querySelector(".accordion-button");
+                    if (accordionButton) {
+                        accordionButton.classList.add("disabled");
+                        accordionButton.style.pointerEvents = "none"; // Nonaktifkan klik manual
+                    }
+                };
+
+                const unlockAccordion = (index) => {
+                    const accordionButton = accordions[index].querySelector(".accordion-button");
+                    if (accordionButton) {
+                        accordionButton.classList.remove("disabled");
+                        accordionButton.style.pointerEvents = ""; // Izinkan klik kembali
+                    }
+                };
+
+                // Validasi nomor HP
+                const validatePhoneInput = (input) => {
+                    let value = input.value.replace(/[^0-9]/g, "");
+                    if (!value.startsWith("08")) {
+                        value = "08";
+                    }
+                    input.value = value;
+
+                    const isValid = value.length >= 10 && value.length <= 13;
+                    input.classList.toggle("is-valid", isValid);
+                    input.classList.toggle("is-invalid", !isValid);
+
+                    updateNextButtonStatus();
+                    return isValid;
+                };
+
+                // Hitung umur berdasarkan tanggal lahir
+                flatpickr("#tanggal_lahir", {
+                    dateFormat: "Y-m-d",
+                    maxDate: new Date(),
+                    minDate: "1925-01-01",
+                    onChange: function(selectedDates, dateStr) {
+                        const birthDate = new Date(dateStr);
+                        const today = new Date();
+                        let umur = today.getFullYear() - birthDate.getFullYear();
+                        const monthDiff = today.getMonth() - birthDate.getMonth();
+
+                        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                            umur--;
+                        }
+
+                        if (umur >= 0 && umur <= 100) {
+                            umurContainer.hidden = false;
+                            umurField.value = umur;
+                            umurField.classList.add("is-valid");
+                            umurField.classList.remove("is-invalid");
+                            umurFeedback.style.display = "block";
+                        } else {
+                            umurContainer.hidden = true;
+                            umurField.value = "";
+                            umurField.classList.remove("is-valid");
+                            umurField.classList.add("is-invalid");
+                            umurFeedback.style.display = "none";
+                            alert("Tanggal lahir tidak valid. Umur harus di antara 0 dan 100 tahun.");
+                        }
+
+                        updateNextButtonStatus();
+                    },
+                });
+
+                // Event listener untuk validasi input
+                document.querySelectorAll(".needs-validation .form-select").forEach((select) => {
+                    select.addEventListener("change", function() {
+                        this.classList.toggle("is-valid", this.value !== "");
+                        this.classList.toggle("is-invalid", this.value === "");
+                        updateNextButtonStatus();
+                    });
+                });
+
+                document.querySelectorAll(".needs-validation .form-control").forEach((input) => {
+                    input.addEventListener("input", function() {
+                        this.classList.toggle("is-valid", this.checkValidity());
+                        this.classList.toggle("is-invalid", !this.checkValidity());
+                        updateNextButtonStatus();
+                    });
+                });
+
+                // Validasi Choices.js setelah interaksi
+                selectElement.addEventListener("change", () => {
+                    hasInteractedWithHobbies = true;
+                    validateChoices();
+                    updateNextButtonStatus();
+                });
+
+                // Event listener untuk tombol "Next"
+                nextButtons.forEach((button, index) => {
+                    button.addEventListener("click", () => {
+                        if (index < accordions.length - 1) {
+                            const currentAccordion = accordions[index];
+                            const nextAccordion = accordions[index + 1];
+
+                            currentAccordion.querySelector(".accordion-collapse").classList.remove(
+                                "show");
+                            currentAccordion.querySelector(".accordion-button").setAttribute(
+                                "aria-expanded", "false");
+
+                            nextAccordion.querySelector(".accordion-collapse").classList.add("show");
+                            nextAccordion.querySelector(".accordion-button").setAttribute(
+                                "aria-expanded", "true");
+
+                            lockAccordion(index); // Kunci accordion yang sudah dilalui
+                            lockAccordion(index +
+                                1); // Kunci manual untuk memastikan hanya Next yang digunakan
+                        }
+                    });
+                });
+
+                // Event listener untuk tombol "Previous"
+                prevButtons.forEach((button) => {
+                    button.addEventListener("click", () => {
+                        const currentAccordion = button.closest(".accordion-item");
+                        const index = Array.from(accordions).indexOf(currentAccordion);
+
+                        if (index > 0) {
+                            const prevAccordion = accordions[index - 1];
+
+                            currentAccordion.querySelector(".accordion-collapse").classList.remove(
+                                "show");
+                            currentAccordion.querySelector(".accordion-button").setAttribute(
+                                "aria-expanded", "false");
+
+                            prevAccordion.querySelector(".accordion-collapse").classList.add("show");
+                            prevAccordion.querySelector(".accordion-button").setAttribute(
+                                "aria-expanded", "true");
+
+                            lockAccordion(index); // Kunci accordion saat ini
+                        }
+                    });
+                });
+
+                // Validasi input nomor HP
+                [noHpAyahInput, noHpIbuInput, noHpInput].forEach((input) => {
+                    if (input) {
+                        input.addEventListener("input", () => validatePhoneInput(input));
+                    }
+                });
+
+                // Initial update
+                updateNextButtonStatus();
+            });
+        </script> --}}
