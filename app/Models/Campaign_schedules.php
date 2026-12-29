@@ -5,9 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Concerns\BelongsToCabang;
+use App\Models\Concerns\BelongsToCabang;
 
 class Campaign_schedules extends Model
 {
+    use BelongsToCabang;
     use BelongsToCabang;
     use HasFactory;
 
@@ -24,6 +26,6 @@ class Campaign_schedules extends Model
 
     public function campaign()
     {
-        return $this->belongsTo(Campaign_schedules::class);
+        return $this->belongsTo(Campaigns::class, 'campaign_id');
     }
 }
