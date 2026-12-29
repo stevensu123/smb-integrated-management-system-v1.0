@@ -321,3 +321,8 @@ Route::prefix('konten')
 
         Route::post('/set-webhook', [FonteWhatsappController::class, 'setWebhook']);
     });
+
+// Website publik setiap SMB memakai slug cabang agar konten tidak tercampur.
+Route::get('/{cabang:slug}', [WebsiteController::class, 'showCabang'])
+    ->where('cabang', '^(?!login$|register$|dashboard$|pusat$|fonnte$|konten$|Guru$|webhook$)[A-Za-z0-9-]+$')
+    ->name('website.cabang');
