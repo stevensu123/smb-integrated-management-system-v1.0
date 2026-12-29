@@ -3,10 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Concerns\BelongsToCabang;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class AboutUs extends Model
 {
+    use BelongsToCabang;
      use HasFactory;
 
     protected $table = 'about_us';
