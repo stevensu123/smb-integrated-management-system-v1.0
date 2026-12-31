@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
     <style>
         :root{--navy:#202124;--navy-2:#303236;--green:#252629;--gold:#8b9290;--ink:#202124;--muted:#73777d;--canvas:#f5f5f5;--surface:#fff;--surface-soft:#f8f8f8;--line:#e7e7e7;--shadow:0 12px 35px rgba(0,0,0,.055)}
-        body[data-theme='dark']{--ink:#e5eee8;--muted:#9aada2;--canvas:#111b18;--surface:#192722;--surface-soft:#203129;--line:#2c4036;--shadow:0 12px 35px rgba(0,0,0,.2)}
+        body[data-theme='dark']{--ink:#f5f5f5;--muted:#b8b8b8;--canvas:#050505;--surface:#101010;--surface-soft:#181818;--line:#292929;--shadow:0 12px 35px rgba(0,0,0,.45)}
         body[data-theme='dark'] .app-header,body[data-theme='dark'] .app-footer{background:var(--surface)!important;color:var(--muted)!important;border-color:var(--line)!important}body[data-theme='dark'] .topbar-title,body[data-theme='dark'] .app-footer strong{color:var(--ink)!important}body[data-theme='dark'] .btn-logout,body[data-theme='dark'] .appearance-trigger{background:var(--surface-soft);color:var(--ink);border-color:var(--line)}body[data-theme='dark'] .app-main{background:var(--canvas)!important}body[data-theme='dark'] .app-content .card,body[data-theme='dark'] .app-content .management-card,body[data-theme='dark'] .app-content .card-header,body[data-theme='dark'] .app-content .card-footer{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}body[data-theme='dark'] .app-content .table{color:var(--ink)}body[data-theme='dark'] .app-content .table thead th{background:var(--surface-soft)!important;color:#a8b9ae!important;border-color:var(--line)!important}body[data-theme='dark'] .app-content .table td{border-color:var(--line)!important}body[data-theme='dark'] .app-content input,body[data-theme='dark'] .app-content select,body[data-theme='dark'] .app-content textarea{background:var(--surface-soft);color:var(--ink);border-color:var(--line)}body[data-theme='dark'] .app-content .text-muted{color:var(--muted)!important}body[data-theme='dark'] .app-content .management-card{box-shadow:var(--shadow)}
         *{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--canvas);color:var(--ink)}.app-wrapper{min-height:100vh}
         .app-sidebar{width:264px!important;background:linear-gradient(165deg,#142b27 0%,#19372f 58%,#10251f 100%)!important;box-shadow:8px 0 30px rgba(18,43,35,.08)!important}
@@ -26,7 +26,7 @@
         .sidebar-menu .nav-link .nav-icon{width:18px;margin:0!important;font-size:14px;color:#8da99d}.sidebar-menu .nav-link:hover{background:rgba(255,255,255,.07);color:#fff!important}
         .sidebar-menu .nav-link.active{background:linear-gradient(100deg,rgba(214,173,98,.22),rgba(214,173,98,.08));color:#f5d99e!important;box-shadow:inset 3px 0 var(--gold)}
         .sidebar-menu .nav-link.active .nav-icon{color:var(--gold)}
-        .app-header{height:78px;margin-left:0!important;width:auto!important;padding:0 30px!important;background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--line);box-shadow:none!important}
+        .app-header{height:78px;margin-left:0!important;width:auto!important;padding:0 30px!important;background:rgba(255,255,255,.94)!important;border-bottom:1px solid transparent;box-shadow:none!important}
         .topbar-kicker{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#8a9992;font-weight:700}.topbar-title{font:800 15px 'Manrope',sans-serif;color:var(--ink)}
         .topbar-user{display:flex;align-items:center;gap:10px;padding-left:20px;border-left:1px solid var(--line)}.user-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e7efe9;color:var(--green);font-weight:800}
         .app-main{margin-left:0!important;width:auto!important;min-width:0;min-height:calc(100vh - 126px);background:var(--canvas)}.app-content{padding:24px 30px 36px!important}.app-footer{margin-left:0!important;width:auto!important;background:#fff;border-top:1px solid var(--line);padding:17px 30px;color:#8a9892;font-size:11px}.app-footer strong{color:#52645c}
@@ -62,6 +62,49 @@
         body.navbar-fixed .app-header{position:sticky;top:0;z-index:1030}
         body:not(.navbar-fixed) .app-header{position:relative}
         body[data-theme="dark"] .app-sidebar .sidebar-menu .nav-link{color:#e7e7e7!important}
+
+        /* True black Material dark mode */
+        body[data-theme="dark"],body[data-theme="dark"] .app-wrapper,body[data-theme="dark"] .app-main{background:#050505!important;color:#f5f5f5!important}
+        body[data-theme="dark"] .app-header{background:#080808!important;color:#f5f5f5!important;border-bottom-color:transparent!important}
+        body[data-theme="dark"].navbar-fixed .app-header{border-bottom:1px solid #303030!important;box-shadow:0 1px 0 rgba(255,255,255,.035)!important}
+        body[data-theme="dark"] .app-footer{background:#080808!important;border-top-color:#292929!important;color:#bdbdbd!important}
+        body[data-theme="dark"] .app-content .dashboard-intro{background:linear-gradient(115deg,#080808 0%,#151515 65%,#202020 100%)!important;border:1px solid #292929!important}
+        body[data-theme="dark"] .app-content .metric-card,
+        body[data-theme="dark"] .app-content .panel-card{background:#101010!important;border-color:#292929!important;box-shadow:0 5px 18px rgba(0,0,0,.35)!important}
+        body[data-theme="dark"] .app-content .metric-label,
+        body[data-theme="dark"] .app-content .metric-foot,
+        body[data-theme="dark"] .app-content .section-sub,
+        body[data-theme="dark"] .app-content .panel-caption,
+        body[data-theme="dark"] .app-content .branch-code,
+        body[data-theme="dark"] .app-content .activity-meta{color:#bdbdbd!important}
+        body[data-theme="dark"] .app-content .metric-value,
+        body[data-theme="dark"] .app-content .section-heading,
+        body[data-theme="dark"] .app-content .panel-title,
+        body[data-theme="dark"] .app-content .branch-name,
+        body[data-theme="dark"] .app-content .activity-title{color:#f5f5f5!important}
+        body[data-theme="dark"] .app-content .branch-table th{background:#171717!important;color:#d0d0d0!important;border-color:#303030!important}
+        body[data-theme="dark"] .app-content .branch-table td{background:#101010!important;color:#e5e5e5!important;border-color:#292929!important}
+        body[data-theme="dark"] .app-content .quick-link{background:#101010!important;border-color:#292929!important;color:#f5f5f5!important}
+        body[data-theme="dark"] .app-content .quick-link strong{color:#f5f5f5!important}
+        body[data-theme="dark"] .app-content .quick-link small{color:#bdbdbd!important}
+        body[data-theme="dark"] .app-content .metric-icon,
+        body[data-theme="dark"] .app-content .panel-icon,
+        body[data-theme="dark"] .app-content .quick-icon,
+        body[data-theme="dark"] .app-content .activity-dot{background:#242424!important;color:#f0f0f0!important}
+        body[data-theme="dark"] .appearance-panel{background:#111!important;color:#f5f5f5!important;border-left:1px solid #303030}
+        body[data-theme="dark"] .appearance-panel .setting-label,
+        body[data-theme="dark"] .appearance-panel .appearance-head h3,
+        body[data-theme="dark"] .appearance-panel .setting-row{color:#f5f5f5!important}
+        body[data-theme="dark"] .appearance-panel .setting-help,
+        body[data-theme="dark"] .appearance-panel .appearance-head p,
+        body[data-theme="dark"] .appearance-panel .setting-row small{color:#bdbdbd!important}
+        body[data-theme="dark"] .app-sidebar{background:#101010!important;border-right:1px solid #292929!important}
+        body[data-theme="dark"] .app-sidebar .sidebar-menu .nav-link{color:#e5e5e5!important}
+        body[data-theme="dark"] .app-sidebar .sidebar-menu .nav-link.active{background:#292929!important;color:#fff!important;box-shadow:inset 3px 0 #fff!important}
+        body[data-theme="dark"] .app-sidebar .sidebar-section{color:#a5a5a5!important}
+        body:not(.navbar-fixed) .app-header{border-bottom-color:transparent!important}
+        body.navbar-fixed .app-header{border-bottom:1px solid #e5e5e5!important}
+        body[data-theme="dark"].navbar-fixed .app-header{border-bottom-color:#303030!important}
         /* High-contrast typography for the default light workspace */
         body[data-theme="light"]{color:#111!important}
         body[data-theme="light"] .app-content,
