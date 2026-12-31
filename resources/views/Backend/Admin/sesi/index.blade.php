@@ -356,7 +356,7 @@
 
             let formData = $(this).serialize();
             $.ajax({
-                url: "{{ route('sesi.store') }}",
+                url: "{{ route('sesi.store', ['slug' => request()->route('slug')]) }}",
                 type: "POST",
                 data: formData,
                 success: function(response) {
