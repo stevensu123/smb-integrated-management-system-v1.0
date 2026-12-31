@@ -24,7 +24,7 @@ class SesiDataTable extends DataTable
     {
         return (new EloquentDataTable($query))
             ->addColumn('action', function ($row) {
-                $editUrl = route('sesi.edit', $row->id); // Ganti 'kelas.edit' sesuai dengan nama route Anda
+                $editUrl = route('sesi.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'sesi' => $row->id]); // Ganti 'kelas.edit' sesuai dengan nama route Anda
                 return '
                 <div class="d-inline-flex gap-1">
                                    <button 
@@ -76,7 +76,7 @@ class SesiDataTable extends DataTable
         return $this->builder()
             ->setTableId('sesi-table')
             ->columns($this->getColumns())
-            ->ajax(route('sesi.index')) // true memaksa HTTPS
+            ->ajax(route('sesi.index', ['slug' => request()->route('slug')])) // true memaksa HTTPS
             ->dom('<"row mb-3"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6 text-end"f>>' .
                 '<"row"<"col-sm-12"tr>>' .
                 '<"row mt-3"<"col-sm-12 text-end d-flex flex-column align-items-end"<"mb-2"i>p>>')
