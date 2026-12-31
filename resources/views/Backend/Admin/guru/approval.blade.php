@@ -192,7 +192,7 @@
 
                 // Ambil data via AJAX
                 $.ajax({
-                    url: "{{ route('guru.log.rejected.ajax') }}",
+                    url: "{{ route('guru.log.rejected.ajax', ['slug' => request()->route('slug')]) }}",
                     type: 'GET',
                     dataType: 'json',
                     success: function(data) {
@@ -290,7 +290,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: "{{ route('guru.log.rejected.deleteAll') }}",
+                        url: "{{ route('guru.log.rejected.deleteAll', ['slug' => request()->route('slug')]) }}",
                         type: 'DELETE',
                         data: {
                             _token: "{{ csrf_token() }}"
