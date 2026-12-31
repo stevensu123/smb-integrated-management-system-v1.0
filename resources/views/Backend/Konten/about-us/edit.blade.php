@@ -375,7 +375,7 @@
     <script></script>
     <script>
         /* ================= Settings ================= */
-        const storeUrl = "{{ route('about-us.update') }}";
+        const storeUrl = "{{ route('about-us.update', ['slug' => request()->route('slug')]) }}";
         const submitBtn = document.getElementById("submitAbout");
         const fileList = document.querySelector(".file-list");
         const fileBrowseButton = document.querySelector(".file-browse-button");
@@ -462,7 +462,7 @@
             };
 
 
-            xhr.open("POST", "{{ route('about-us.upload-temp') }}", true);
+            xhr.open("POST", "{{ route('about-us.upload-temp', ['slug' => request()->route('slug')]) }}", true);
             xhr.setRequestHeader("X-CSRF-TOKEN", "{{ csrf_token() }}");
             xhr.send(formData);
 
@@ -543,7 +543,7 @@
             };
 
             try {
-                const res = await fetch("{{ route('about-us.update') }}", {
+                const res = await fetch("{{ route('about-us.update', ['slug' => request()->route('slug')]) }}", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
@@ -717,7 +717,7 @@
                     const formData = new FormData();
                     formData.append(`${name}_active`, toggle.checked ? 1 : 0);
 
-                    fetch("{{ route('about-us.toggle') }}", {
+                    fetch("{{ route('about-us.toggle', ['slug' => request()->route('slug')]) }}", {
                             method: "POST",
                             headers: {
                                 // Jangan pakai Content-Type JSON, biarkan browser set otomatis
