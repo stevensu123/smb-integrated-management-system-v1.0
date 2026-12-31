@@ -267,14 +267,14 @@
 
                             <div class="text-end" style="width:40%">
 
-                                <a href="{{ route('fonnte.contacts.create', ['device' => $device['device']]) }}"
+                                <a href="{{ route('fonnte.contacts.create', ['slug' => request()->route('slug'), 'device' => $device['device']]) }}"
                                     class="btn btn-soft btn-sm"
                                     style="background:linear-gradient(135deg,#8b5cf6,#a78bfa);color:white;">
                                     + Contact
                                 </a>
                                 
                                 <button class="btn btn-soft btn-sm btn-group"
-                                    data-url="{{ route('fonnte.devices.groups', $device['device']) }}">
+                                    data-url="{{ route('fonnte.devices.groups', ['slug' => request()->route('slug'), 'device' => $device['device']]) }}">
                                     Lihat Group
                                 </button>
 
@@ -340,7 +340,7 @@
                     @if (count($devices) > 0)
                         {{-- QR BUTTON --}}
                         <button class="btn btn-soft btn-connect w-100 mb-3"
-                            onclick="connectWithQR('{{ route('devices.qr', ['device' => $device['device']]) }}')">
+                            onclick="connectWithQR('{{ route('devices.qr', ['slug' => request()->route('slug'), 'device' => $device['device']]) }}')">
                             <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />
