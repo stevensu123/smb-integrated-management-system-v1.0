@@ -3,29 +3,67 @@
 @section('keterangan','Data induk, status operasional, dan identitas setiap cabang.')
 @section('konten')
 <style>
-.branch-page{display:grid;gap:18px}.branch-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.branch-stat{display:flex;align-items:center;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 4px 16px rgba(0,0,0,.035)}.branch-stat-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#edf5ef;color:#24794b;font-size:16px}.branch-stat:nth-child(2) .branch-stat-icon{background:#fff0f0;color:#dc4545}.branch-stat:nth-child(3) .branch-stat-icon{background:#edf4ff;color:#2872d8}.branch-stat:nth-child(4) .branch-stat-icon{background:#f4efff;color:#8052c8}.branch-stat strong{display:block;font:800 22px Manrope,sans-serif;color:var(--ink);line-height:1.1}.branch-stat small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.branch-table-card{border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 8px 26px rgba(0,0,0,.045);overflow:hidden}.branch-card-head{padding:22px 24px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line)}.branch-card-head h2{font:800 19px Manrope,sans-serif;color:var(--ink);margin:0}.branch-card-head p{font-size:12px;color:var(--muted);margin:5px 0 0}.branch-toolbar{padding:17px 22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.branch-toolbar .form-control,.branch-toolbar .form-select{height:42px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:12px;box-shadow:none}.branch-search{position:relative;flex:1 1 280px;max-width:420px}.branch-search i{position:absolute;left:14px;top:14px;color:var(--muted)}.branch-search input{padding-left:38px}.branch-toolbar .form-select{width:170px}.branch-toolbar .btn{height:42px;border-radius:10px;font-size:12px;font-weight:700;padding:0 16px}.branch-toolbar .btn-add{margin-left:auto;background:#0879ed;border-color:#0879ed}.branch-table-wrap{padding:0 18px}.branch-table{width:100%!important;border-collapse:separate!important;border-spacing:0!important;margin:0!important;color:var(--ink)!important}.branch-table thead th{padding:15px 13px!important;background:var(--surface-soft)!important;color:var(--muted)!important;border-top:0!important;border-bottom:1px solid var(--line)!important;font-size:10px!important;text-transform:uppercase;letter-spacing:.7px;font-weight:800!important;white-space:nowrap}.branch-table tbody td{padding:16px 13px!important;vertical-align:middle!important;border-bottom:1px solid var(--line)!important;font-size:12px;color:var(--ink)!important}.branch-cell{display:flex;align-items:center;gap:11px;min-width:180px}.branch-avatar{width:38px;height:38px;border-radius:11px;background:#f1eaff;color:#7950b7;display:grid;place-items:center;flex:0 0 38px}.branch-cell strong{display:block;font-size:12px;color:var(--ink)}.branch-cell small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.slug-pill{display:inline-flex;padding:5px 9px;border-radius:20px;background:#edf5ff;color:#1769c2;font-size:10px;font-weight:700}.account-count{font-weight:800;color:var(--ink)}.account-count i{color:var(--muted);margin-right:5px}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:30px;font-size:10px;font-weight:800}.status-pill>span{width:7px;height:7px;border-radius:50%;background:currentColor}.status-pill.active{background:#e8f8ee;color:#16834a}.status-pill.inactive{background:#fff1e8;color:#b65a21}.table-actions{display:flex;align-items:center;gap:6px}.table-actions form{margin:0}.table-action{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--muted);display:grid;place-items:center;text-decoration:none}.table-action.edit{color:#0879ed;border-color:#cfe2ff}.table-action:hover{background:var(--surface-soft);transform:translateY(-1px)}.branch-table-footer{padding:15px 22px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.dataTables_wrapper .dataTables_length,.dataTables_wrapper .dataTables_info{color:var(--muted)!important;font-size:11px!important}.dataTables_wrapper .dataTables_length select{border:1px solid var(--line);border-radius:8px;padding:5px 22px 5px 8px;background:var(--surface);color:var(--ink)}.dataTables_wrapper .dataTables_paginate .paginate_button{border:1px solid var(--line)!important;border-radius:8px!important;margin:0 2px!important;color:var(--ink)!important}.dataTables_wrapper .dataTables_paginate .paginate_button.current{background:#0879ed!important;color:#fff!important;border-color:#0879ed!important}.dataTables_wrapper .dataTables_processing{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px;box-shadow:0 5px 18px rgba(0,0,0,.1)}body[data-theme="dark"] .branch-stat,body[data-theme="dark"] .branch-table-card{background:#101010;border-color:#292929}body[data-theme="dark"] .branch-table tbody tr:hover{background:#191919}body[data-theme="dark"] .branch-table tbody td{border-color:#292929!important}body[data-theme="dark"] .branch-toolbar .form-control,body[data-theme="dark"] .branch-toolbar .form-select{background:#181818;color:#f5f5f5;border-color:#333}body[data-theme="dark"] .branch-table thead th{background:#181818!important}body[data-theme="dark"] .branch-stat-icon{filter:brightness(.82)}@media(max-width:900px){.branch-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.branch-card-head{align-items:flex-start;flex-direction:column}}@media(max-width:575px){.branch-summary{gap:8px}.branch-stat{padding:12px}.branch-stat-icon{width:34px;height:34px}.branch-stat strong{font-size:18px}.branch-toolbar .branch-search{max-width:none;flex-basis:100%}.branch-toolbar .form-select{flex:1;width:auto}.branch-toolbar .btn-add{margin-left:0;width:100%}.branch-table-wrap{padding:0 8px}}
+.branch-page{display:grid;gap:18px;color:#17191d}
+.branch-table-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(20,30,50,.055)}
+.branch-heading{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.branch-heading-main{display:flex;align-items:center;gap:16px;min-width:250px}
+.branch-heading-icon{width:62px;height:62px;display:grid;place-items:center;border-radius:17px;background:#e6f5ed;color:#18834b;font-size:26px;flex:0 0 auto}
+.branch-heading h1{font:800 25px Manrope,sans-serif;letter-spacing:-.6px;margin:0;color:var(--ink)}
+.branch-heading p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.branch-summary{display:grid;grid-template-columns:repeat(4,minmax(145px,1fr));gap:12px;flex:1;max-width:760px}
+.branch-stat{display:flex;align-items:center;gap:11px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 3px 10px rgba(20,30,50,.025)}
+.branch-stat-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e6f5ed;color:#16834b;font-size:17px;flex:0 0 auto}
+.branch-stat:nth-child(2) .branch-stat-icon{background:#ffeaed;color:#dc3545}.branch-stat:nth-child(3) .branch-stat-icon{background:#e8f1ff;color:#1769d2}.branch-stat:nth-child(4) .branch-stat-icon{background:#f2eaff;color:#8246c5}
+.branch-stat strong{display:block;font:800 23px Manrope,sans-serif;color:var(--ink);line-height:1.05}.branch-stat small{display:block;color:var(--muted);font-size:11px;margin-top:4px;white-space:nowrap}
+.branch-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:20px 24px;border-bottom:1px solid var(--line)}
+.branch-search{position:relative;flex:1 1 260px;max-width:440px}.branch-search i{position:absolute;left:16px;top:15px;color:#626b78;font-size:15px}.branch-toolbar .form-control,.branch-toolbar .form-select{height:48px;border:1px solid #dfe3e9;border-radius:11px;background:#fff;color:#252a32;font-size:13px;box-shadow:none;padding:0 14px}.branch-search input{padding-left:43px}.branch-toolbar .form-select{width:190px}.branch-toolbar .date-select{width:220px}
+.branch-toolbar .btn{height:48px;border-radius:11px;padding:0 18px;font-size:13px;font-weight:700}.branch-toolbar .btn-filter{border:1.5px solid #0879ed;color:#0879ed;background:#fff}.branch-toolbar .btn-add{margin-left:auto;background:#0879ed;border-color:#0879ed;min-width:190px}.branch-toolbar .btn-export{background:#fff;border:1px solid #dfe3e9;color:#252a32}
+.branch-table-wrap{padding:0 24px;overflow-x:auto}.branch-table{width:100%!important;min-width:850px;border-collapse:separate!important;border-spacing:0 0!important;margin:0!important;color:var(--ink)!important}
+.branch-table thead th{padding:18px 13px!important;background:#f7f8fa!important;color:#242a33!important;border-top:1px solid #e9edf2!important;border-bottom:1px solid #e9edf2!important;font-size:12px!important;font-weight:800!important;white-space:nowrap}
+.branch-table thead th:first-child{border-radius:12px 0 0 0}.branch-table thead th:last-child{border-radius:0 12px 0 0}
+.branch-table tbody td{padding:19px 13px!important;vertical-align:middle!important;border-bottom:1px solid #edf0f4!important;background:var(--surface)!important;font-size:13px;color:var(--ink)!important}
+.branch-table tbody tr:hover td{background:#fafcff!important}
+.branch-check{width:17px;height:17px;accent-color:#0879ed;cursor:pointer}
+.branch-cell{display:flex;align-items:center;gap:12px;min-width:185px}.branch-avatar{width:48px;height:48px;border-radius:13px;background:#f3eaff;color:#7c3fc2;display:grid;place-items:center;flex:0 0 48px;font-size:18px}.branch-cell strong{display:block;font-size:14px;font-weight:800;color:var(--ink)}.branch-cell small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+.slug-pill{display:inline-flex;padding:7px 12px;border-radius:22px;background:#e8f1ff;color:#1769c2;font-size:12px;font-weight:800}.account-count{font-weight:800;color:var(--ink);white-space:nowrap}.account-count i{color:#566273;margin-right:7px}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:30px;font-size:12px;font-weight:800;white-space:nowrap}.status-pill>span{width:8px;height:8px;border-radius:50%;background:currentColor}.status-pill.active{background:#e6f8ee;color:#13834a}.status-pill.inactive{background:#fff0e8;color:#b65a21}
+.table-actions{display:flex;align-items:center;gap:8px;white-space:nowrap}.table-actions form{margin:0}.table-action{width:42px;height:42px;border:1px solid #dfe3e9;border-radius:11px;background:#fff;color:#4d5968;display:grid;place-items:center;text-decoration:none;font-size:15px}.table-action.edit{color:#0879ed;border-color:#b9d8ff}.table-action.delete{color:#dc3545;border-color:#ffd0d4}.table-action:hover{background:#f5f8fc;transform:translateY(-1px)}
+.branch-table-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:19px 24px 22px;border-top:1px solid #edf0f4;color:#424b57;font-size:13px}
+.dataTables_wrapper .dataTables_length,.dataTables_wrapper .dataTables_info{color:#4b5563!important;font-size:13px!important;padding-top:0!important}.dataTables_wrapper .dataTables_length select{height:42px;border:1px solid #dfe3e9;border-radius:10px;padding:5px 25px 5px 10px;background:#fff;color:#20242b;margin:0 7px}
+.dataTables_wrapper .dataTables_paginate{padding-top:0!important}.dataTables_wrapper .dataTables_paginate .paginate_button{min-width:42px;height:42px;line-height:26px;border:1px solid #dfe3e9!important;border-radius:10px!important;margin:0 3px!important;color:#303744!important;background:#fff!important}.dataTables_wrapper .dataTables_paginate .paginate_button.current{background:#0879ed!important;color:#fff!important;border-color:#0879ed!important}.dataTables_wrapper .dataTables_paginate .paginate_button:hover{background:#edf5ff!important;color:#0879ed!important;border-color:#b9d8ff!important}
+.dataTables_wrapper .dataTables_processing{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:10px;box-shadow:0 5px 18px rgba(0,0,0,.1)}
+body[data-theme="dark"] .branch-table-card,body[data-theme="dark"] .branch-heading,body[data-theme="dark"] .branch-stat{background:#101010;border-color:#292929}body[data-theme="dark"] .branch-heading h1,body[data-theme="dark"] .branch-stat strong{color:#f5f5f5}body[data-theme="dark"] .branch-toolbar .form-control,body[data-theme="dark"] .branch-toolbar .form-select,body[data-theme="dark"] .branch-toolbar .btn-export{background:#181818;color:#f5f5f5;border-color:#333}body[data-theme="dark"] .branch-table thead th{background:#181818!important;color:#eee!important;border-color:#333!important}body[data-theme="dark"] .branch-table tbody td{background:#101010!important;color:#eee!important;border-color:#292929!important}body[data-theme="dark"] .branch-table tbody tr:hover td{background:#191919!important}body[data-theme="dark"] .dataTables_wrapper .dataTables_length select,body[data-theme="dark"] .dataTables_wrapper .paginate_button{background:#181818!important;color:#eee!important;border-color:#333!important}
+@media(max-width:1100px){.branch-heading{align-items:flex-start;flex-direction:column}.branch-summary{max-width:none;width:100%}}
+@media(max-width:700px){.branch-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.branch-heading{padding:18px}.branch-toolbar{padding:16px}.branch-search{flex-basis:100%;max-width:none}.branch-toolbar .form-select,.branch-toolbar .date-select{flex:1;width:auto}.branch-toolbar .btn-add{margin-left:0;flex:1}.branch-table-wrap{padding:0 10px}.branch-table-footer{align-items:flex-start;flex-direction:column;padding:16px}.branch-heading h1{font-size:21px}}
 </style>
 <div class="branch-page">
-    <div class="branch-summary">
-        <div class="branch-stat"><span class="branch-stat-icon"><i class="fas fa-building"></i></span><span><strong>{{ number_format($jumlahAktif) }}</strong><small>Cabang aktif</small></span></div>
-        <div class="branch-stat"><span class="branch-stat-icon"><i class="fas fa-building-circle-xmark"></i></span><span><strong>{{ number_format($jumlahNonaktif) }}</strong><small>Cabang nonaktif / ditangguhkan</small></span></div>
-        <div class="branch-stat"><span class="branch-stat-icon"><i class="fas fa-users"></i></span><span><strong>{{ number_format($jumlahAkun) }}</strong><small>Total keanggotaan akun</small></span></div>
-        <div class="branch-stat"><span class="branch-stat-icon"><i class="fas fa-sitemap"></i></span><span><strong>{{ number_format($jumlahCabang) }}</strong><small>Total cabang terdaftar</small></span></div>
-    </div>
     <section class="branch-table-card">
-        <div class="branch-card-head"><div><h2>Data Cabang</h2><p>Kelola identitas, status, dan akses seluruh cabang SMB.</p></div></div>
+        <div class="branch-heading">
+            <div class="branch-heading-main">
+                <span class="branch-heading-icon"><i class="fas fa-building"></i></span>
+                <div><h1>Data Cabang</h1><p>Kelola seluruh cabang SMB yang terdaftar pada sistem.</p></div>
+            </div>
+            <div class="branch-summary">
+                <div class="branch-stat"><span class="branch-stat-icon"><i class="fas fa-building"></i></span><span><strong>{{ number_format($jumlahAktif) }}</strong><small>Cabang Aktif</small></span></div>
+                <div class="branch-stat"><span class="branch-stat-icon"><i class="fas fa-building-circle-xmark"></i></span><span><strong>{{ number_format($jumlahNonaktif) }}</strong><small>Cabang Nonaktif</small></span></div>
+                <div class="branch-stat"><span class="branch-stat-icon"><i class="fas fa-users"></i></span><span><strong>{{ number_format($jumlahAkun) }}</strong><small>Total Akun</small></span></div>
+                <div class="branch-stat"><span class="branch-stat-icon"><i class="fas fa-share-nodes"></i></span><span><strong>{{ number_format($jumlahCabang) }}</strong><small>Total Cabang</small></span></div>
+            </div>
+        </div>
         <div class="branch-toolbar">
             <div class="branch-search"><i class="fas fa-search"></i><input id="branchSearch" class="form-control" type="search" placeholder="Cari kode, nama, slug, atau kota..."></div>
             <select id="branchStatus" class="form-select"><option value="">Semua status</option><option value="aktif">Aktif</option><option value="nonaktif">Nonaktif</option><option value="ditangguhkan">Ditangguhkan</option></select>
-            <button id="branchFilter" class="btn btn-outline-primary" type="button"><i class="fas fa-filter me-1"></i> Filter</button>
-            <a class="btn btn-primary btn-add" href="{{ route('pusat.cabang.create') }}"><i class="fas fa-plus me-1"></i> Tambah cabang</a>
+            <select id="branchDate" class="form-select date-select"><option value="">Semua tanggal daftar</option><option value="30">30 hari terakhir</option><option value="90">90 hari terakhir</option><option value="365">1 tahun terakhir</option></select>
+            <button id="branchFilter" class="btn btn-filter" type="button"><i class="fas fa-filter me-2"></i>Filter</button>
+            <a class="btn btn-primary btn-add" href="{{ route('pusat.cabang.create') }}"><i class="fas fa-plus me-2"></i>Tambah Cabang</a>
+            <button class="btn btn-export" id="branchExport" type="button"><i class="fas fa-download me-2"></i>Ekspor <i class="fas fa-chevron-down ms-2"></i></button>
         </div>
-        <div class="branch-table-wrap table-responsive">
+        <div class="branch-table-wrap">
             <table id="branchTable" class="table branch-table align-middle">
-                <thead><tr><th>Kode / Nama cabang</th><th>Slug</th><th>Kota</th><th>Akun</th><th>Status</th><th>Tindakan</th></tr></thead>
+                <thead><tr><th style="width:42px"><input type="checkbox" id="selectAllBranches" class="branch-check" aria-label="Pilih semua"></th><th>Kode</th><th>Nama Cabang</th><th>Slug</th><th>Kota</th><th>Akun</th><th>Status</th><th>Tanggal Daftar</th><th>Aksi</th></tr></thead>
             </table>
         </div>
-        <div class="branch-table-footer"><small><i class="fas fa-circle-info me-1"></i> Data dimuat langsung dari database melalui pemrosesan server-side.</small></div>
+        <div class="branch-table-footer"><small><i class="fas fa-database me-2"></i>Data cabang diproses langsung dari database secara server-side.</small></div>
     </section>
 </div>
 @endsection
@@ -39,24 +77,35 @@
 document.addEventListener('DOMContentLoaded',function(){
     if(!window.jQuery||!jQuery.fn.DataTable){console.error('DataTables gagal dimuat.');return;}
     const table=jQuery('#branchTable').DataTable({
-        processing:true,serverSide:true,searching:true,ordering:true,autoWidth:false,responsive:true,
+        processing:true,serverSide:true,searching:true,ordering:true,autoWidth:false,responsive:false,
         pageLength:10,lengthMenu:[[10,25,50,100],[10,25,50,100]],
-        ajax:{url:@json(route('pusat.cabang.data')),data:function(d){d.status=document.getElementById('branchStatus').value;}},
+        ajax:{url:@json(route('pusat.cabang.data')),data:function(d){d.status=document.getElementById('branchStatus').value;d.registered_days=document.getElementById('branchDate').value;}},
         columns:[
-            {data:'nama_tampilan',name:'nama_cabang',orderable:true,searchable:true},
-            {data:'slug',name:'slug',orderable:true,searchable:true},
-            {data:'kota',name:'kota',orderable:true,searchable:true},
+            {data:'select',name:'id',orderable:false,searchable:false},
+            {data:'kode_cabang',name:'kode_cabang'},
+            {data:'nama_tampilan',name:'nama_cabang'},
+            {data:'slug',name:'slug'},
+            {data:'kota',name:'kota'},
             {data:'keanggotaan_pengguna_count',name:'keanggotaan_pengguna_count',orderable:false,searchable:false},
-            {data:'status_label',name:'status',orderable:true,searchable:false},
+            {data:'status_label',name:'status'},
+            {data:'tanggal_daftar',name:'created_at'},
             {data:'aksi',name:'aksi',orderable:false,searchable:false}
         ],
-        order:[[0,'asc']],
-        language:{processing:'Memuat data...',lengthMenu:'Tampilkan _MENU_ data',zeroRecords:'Data cabang tidak ditemukan',info:'Menampilkan _START_–_END_ dari _TOTAL_ cabang',infoEmpty:'Belum ada data cabang',infoFiltered:'(disaring dari _MAX_ total data)',paginate:{first:'Awal',last:'Akhir',next:'Berikutnya',previous:'Sebelumnya'},emptyTable:'Belum ada cabang terdaftar'},
-        dom:'rt<"d-flex flex-wrap justify-content-between align-items-center gap-2 px-2 py-3"lip>'
+        order:[[7,'desc']],
+        language:{processing:'Memuat data...',lengthMenu:'Tampilkan _MENU_ data per halaman',zeroRecords:'Data cabang tidak ditemukan',info:'Menampilkan _START_ sampai _END_ dari _TOTAL_ data',infoEmpty:'Belum ada data cabang',infoFiltered:'(disaring dari _MAX_ total data)',paginate:{first:'«',last:'»',next:'›',previous:'‹'},emptyTable:'Belum ada cabang terdaftar'},
+        dom:'rt<"d-flex flex-wrap justify-content-between align-items-center gap-3 px-2 py-4"lip>'
     });
     let timer;document.getElementById('branchSearch').addEventListener('input',function(){clearTimeout(timer);const value=this.value;timer=setTimeout(()=>table.search(value).draw(),350);});
     document.getElementById('branchFilter').addEventListener('click',()=>table.ajax.reload());
     document.getElementById('branchStatus').addEventListener('change',()=>table.ajax.reload());
+    document.getElementById('branchDate').addEventListener('change',()=>table.ajax.reload());
+    document.getElementById('selectAllBranches').addEventListener('change',function(){document.querySelectorAll('#branchTable tbody .branch-check').forEach(cb=>cb.checked=this.checked);});
+    document.getElementById('branchExport').addEventListener('click',function(){
+        const rows=table.rows({search:'applied'}).data().toArray();
+        const clean=s=>String(s??'').replace(/<[^>]*>/g,' ').replace(/&mdash;/g,'-').replace(/\s+/g,' ').trim();
+        const csv=[['Kode','Nama Cabang','Slug','Kota','Akun','Status','Tanggal Daftar'],...rows.map(r=>[clean(r.kode_cabang),clean(r.nama_plain||r.nama_cabang),clean(r.slug),clean(r.kota),clean(r.keanggotaan_pengguna_count),clean(r.status),clean(r.tanggal_daftar)])].map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+        const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='data-cabang-smb.csv';a.click();URL.revokeObjectURL(url);
+    });
 });
 </script>
 @endpush
