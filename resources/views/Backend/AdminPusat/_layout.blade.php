@@ -336,6 +336,26 @@
             body.navbar-fixed .app-header{margin-left:8px!important;width:calc(100% - 16px)!important}
         }
 
+    
+        /* Ensure selected accent swatch is applied in every sidenav mode, including White */
+        body .app-sidebar .sidebar-menu .nav-link.active{
+            background:var(--sidebar-color,#252629)!important;
+            border-color:var(--sidebar-color,#252629)!important;
+            color:#fff!important;
+            box-shadow:0 5px 14px color-mix(in srgb,var(--sidebar-color,#252629) 25%,transparent)!important;
+        }
+        body .app-sidebar .sidebar-menu .nav-link.active *,
+        body .app-sidebar .sidebar-menu .nav-link.active .nav-icon{color:#fff!important}
+        body[data-sidebar-type="white"] .app-sidebar .sidebar-menu .nav-link.active{
+            background:var(--sidebar-color,#252629)!important;
+        }
+        body[data-sidebar-type="transparent"] .app-sidebar .sidebar-menu .nav-link.active{
+            background:var(--sidebar-color,#252629)!important;
+        }
+        body[data-sidebar-type="dark"] .app-sidebar .sidebar-menu .nav-link.active{
+            background:var(--sidebar-color,#252629)!important;
+        }
+
     </style>
     @stack('css')
 </head>
