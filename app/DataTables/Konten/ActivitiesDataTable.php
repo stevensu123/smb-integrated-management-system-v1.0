@@ -86,7 +86,7 @@ class ActivitiesDataTable extends BaseDataTables
 
     protected function ajaxRoute(): string
     {
-        return route('activities.index');
+        return route('activities.index', ['slug' => request()->route('slug')]);
     }
 
     protected function columns(): array
