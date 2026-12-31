@@ -225,7 +225,7 @@
     <div class="card card-info card-outline mb-4">
         <div class="card-header">
             <div class="card-title">Tambah Kelas</div>
-            <a href="{{ route('galleries.index') }}" class="btn btn-sm btn-secondary float-end">
+            <a href="{{ route('galleries.index', ['slug' => request()->route('slug')]) }}" class="btn btn-sm btn-secondary float-end">
                 <i class="bi bi-arrow-left"></i> Kembali
             </a>
         </div>
@@ -480,7 +480,7 @@
         /* ==========================================================
                                                        SETTINGS ROUTE & ELEMENTS
                                                     ========================================================== */
-        const storeUrl = "{{ route('galleries.store') }}"; // PASTIKAN store, bukan create
+        const storeUrl = "{{ route('galleries.store', ['slug' => request()->route('slug')]) }}"; // PASTIKAN store, bukan create
         const submitBtn = document.getElementById("submitGalleries");
         const fileList = document.querySelector(".file-list");
         const fileBrowseButton = document.querySelector(".file-browse-button");
@@ -590,7 +590,7 @@
                 }
             };
 
-            xhr.open("POST", "{{ route('galleries.upload-temp') }}", true);
+            xhr.open("POST", "{{ route('galleries.upload-temp', ['slug' => request()->route('slug')]) }}", true);
             xhr.setRequestHeader("X-CSRF-TOKEN", "{{ csrf_token() }}");
             xhr.send(formData);
 
@@ -726,7 +726,7 @@
                     return data;
                 })
                 .then(() => {
-                    window.location.href = "{{ route('galleries.index') }}";
+                    window.location.href = "{{ route('galleries.index', ['slug' => request()->route('slug')]) }}";
                 })
                 .catch(err => {
                     console.error(err);
@@ -756,7 +756,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             const orderInput = document.getElementById('orderNoInput');
 
-            fetch('{{ route('galleries.check-order-zero') }}', {
+            fetch('{{ route('galleries.check-order-zero', ['slug' => request()->route('slug')]) }}', {
                     headers: {
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest'
