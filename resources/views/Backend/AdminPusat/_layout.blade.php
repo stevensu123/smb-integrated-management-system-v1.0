@@ -59,8 +59,13 @@
         body[data-sidebar-type="white"] .app-sidebar .sidebar-section{color:#777!important}
         body[data-sidebar-type="white"] .app-sidebar .sidebar-menu .nav-link.active{background:#252629!important;color:#fff!important}
         body[data-sidebar-type="white"] .app-sidebar .sidebar-menu .nav-link.active *{color:#fff!important}
-        body.navbar-fixed .app-header{position:sticky;top:0;z-index:1030}
-        body:not(.navbar-fixed) .app-header{position:relative}
+        /* Fixed navbar becomes a floating Material-style surface; static navbar stays flush */
+        body.navbar-fixed .app-header{position:sticky;top:12px;z-index:1030;margin:12px 22px 0!important;width:calc(100% - 44px)!important;height:68px!important;border:1px solid #e8e8e8!important;border-radius:15px!important;background:rgba(255,255,255,.96)!important;box-shadow:0 8px 26px rgba(0,0,0,.07)!important;backdrop-filter:blur(14px)}
+        body:not(.navbar-fixed) .app-header{position:relative;top:auto;margin:0!important;width:100%!important;height:78px!important;border-radius:0!important;border:0!important;border-bottom:1px solid transparent!important;box-shadow:none!important}
+        body[data-theme="dark"].navbar-fixed .app-header{background:rgba(16,16,16,.97)!important;border-color:#303030!important;box-shadow:0 8px 26px rgba(0,0,0,.42)!important}
+        body[data-theme="dark"]:not(.navbar-fixed) .app-header{background:#080808!important;border:0!important;box-shadow:none!important}
+        @media(max-width:991.98px){body.navbar-fixed .app-header{margin:10px 12px 0!important;width:calc(100% - 24px)!important;top:10px;height:62px!important}}
+        @media(max-width:575px){body.navbar-fixed .app-header{margin:8px 8px 0!important;width:calc(100% - 16px)!important;height:58px!important;padding:0 12px!important}}
         body[data-theme="dark"] .app-sidebar .sidebar-menu .nav-link{color:#e7e7e7!important}
 
         /* True black Material dark mode */
