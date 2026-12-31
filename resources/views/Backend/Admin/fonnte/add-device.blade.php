@@ -5,7 +5,7 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Kirim Pesan</div>
-            <a href="{{ route('dashboard.index') }}" class="btn btn-primary float-end">Kembali</a>
+            <a href="{{ route('dashboard.index', ['slug' => request()->route('slug')]) }}" class="btn btn-primary float-end">Kembali</a>
         </div>
         <!--end::Header-->
         <!--begin::Body-->
@@ -41,7 +41,7 @@
                 <button id="submitBtn" class="btn btn-primary w-100">
                     Tambah Device
                 </button>
-                 <a href="{{ route('devices.index') }}" class="btn btn-secondary  w-100 mt-1">
+                 <a href="{{ route('devices.index', ['slug' => request()->route('slug')]) }}" class="btn btn-secondary  w-100 mt-1">
                                 <i class="bi bi-arrow-left"></i> Kembali
                             </a>
             </form>
@@ -95,7 +95,7 @@
             }
 
             try {
-                const response = await fetch("{{ route('fonnte.add-device') }}", {
+                const response = await fetch("{{ route('fonnte.add-device', ['slug' => request()->route('slug')]) }}", {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -154,7 +154,7 @@
 
             console.log('AKTIFKAN WEBHOOK:', deviceId);
 
-            fetch("{{ url('fonnte/set-webhook') }}", {
+            fetch("{{ url(request()->route('slug') . '/fonnte/set-webhook') }}", {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -178,7 +178,7 @@
                         );
 
                         modal.hide();
-                        window.location.href = "{{ route('devices.index') }}";
+                        window.location.href = "{{ route('devices.index', ['slug' => request()->route('slug')]) }}";
                     } else {
                         alert(res.message || 'Gagal set webhook');
                     }
