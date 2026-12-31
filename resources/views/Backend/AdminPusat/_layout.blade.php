@@ -225,6 +225,66 @@
         body[data-theme="dark"][data-sidebar-type="transparent"] .sidebar-section{color:#aaa!important}
         @media(max-width:575px){.topbar-kicker{display:none}.topbar-title{font-size:12px}.app-header{padding:0 12px!important}.appearance-trigger{height:34px;width:34px}.topbar-user{padding-left:9px}.app-header .ms-auto{gap:8px!important}}
         @media(max-width:991.98px){.app-header,.app-main,.app-footer{margin-left:0!important;width:auto!important;}.app-header{height:66px;padding:0 17px!important}.app-content{padding:18px 16px 28px!important}.app-sidebar{width:264px!important;transform:translateX(-264px);z-index:1050}.sidebar-open .app-sidebar{transform:translateX(0)}}
+    
+        /* Material Dashboard 3-inspired appearance system */
+        :root{--md-accent:#252629;--md-accent-rgb:37,38,41}
+        body[style*="--sidebar-color: #e91e63"]{--md-accent:#e91e63;--md-accent-rgb:233,30,99}
+        body[style*="--sidebar-color: #03a9f4"]{--md-accent:#03a9f4;--md-accent-rgb:3,169,244}
+        body[style*="--sidebar-color: #4caf50"]{--md-accent:#4caf50;--md-accent-rgb:76,175,80}
+        body[style*="--sidebar-color: #ff9800"]{--md-accent:#ff9800;--md-accent-rgb:255,152,0}
+        body[style*="--sidebar-color: #f44336"]{--md-accent:#f44336;--md-accent-rgb:244,67,54}
+        .app-sidebar{background:#fff!important;border:1px solid #e7e7e7!important;border-radius:13px!important;box-shadow:0 4px 18px rgba(0,0,0,.045)!important;margin:8px 0 8px 8px!important;height:calc(100vh - 16px)!important;overflow:hidden}
+        .sidebar-brand{border-bottom:1px solid #f0f0f0!important;padding:0 20px!important}
+        .brand-mark{background:#f0f0f0!important;color:#303236!important;box-shadow:none!important;border-radius:10px!important}
+        .brand-link,.brand-copy strong{color:#252629!important}.brand-copy small{color:#777!important}
+        .sidebar-wrapper{height:calc(100% - 78px);overflow-y:auto;padding:14px 12px 20px!important}
+        .sidebar-section{color:#999!important;font-size:9px!important;letter-spacing:1.25px!important;padding:18px 12px 7px!important}
+        .sidebar-menu .nav-link{color:#555!important;border-radius:9px!important;margin:3px 0!important;padding:10px 12px!important;font-size:12px!important;font-weight:600!important}
+        .sidebar-menu .nav-link .nav-icon{color:#858585!important}
+        .sidebar-menu .nav-link:hover{background:#f3f3f3!important;color:#222!important}
+        .sidebar-menu .nav-link.active{background:var(--md-accent)!important;color:#fff!important;box-shadow:0 4px 12px rgba(var(--md-accent-rgb),.22)!important}
+        .sidebar-menu .nav-link.active .nav-icon,.sidebar-menu .nav-link.active *{color:#fff!important}
+        /* Dark sidenav: charcoal surface with selected accent on active item */
+        body[data-sidebar-type="dark"] .app-sidebar{background:linear-gradient(155deg,#34363b 0%,#25272b 100%)!important;border-color:#303236!important;box-shadow:5px 0 22px rgba(0,0,0,.10)!important}
+        body[data-sidebar-type="dark"] .sidebar-brand{border-bottom-color:rgba(255,255,255,.08)!important}
+        body[data-sidebar-type="dark"] .brand-mark{background:rgba(255,255,255,.12)!important;color:#fff!important}
+        body[data-sidebar-type="dark"] .brand-link,body[data-sidebar-type="dark"] .brand-copy strong{color:#fff!important}
+        body[data-sidebar-type="dark"] .brand-copy small,body[data-sidebar-type="dark"] .sidebar-section{color:rgba(255,255,255,.55)!important}
+        body[data-sidebar-type="dark"] .sidebar-menu .nav-link{color:rgba(255,255,255,.82)!important}
+        body[data-sidebar-type="dark"] .sidebar-menu .nav-link .nav-icon{color:rgba(255,255,255,.62)!important}
+        body[data-sidebar-type="dark"] .sidebar-menu .nav-link:hover{background:rgba(255,255,255,.09)!important;color:#fff!important}
+        body[data-sidebar-type="dark"] .sidebar-menu .nav-link.active{background:var(--md-accent)!important;color:#fff!important;box-shadow:0 5px 14px rgba(var(--md-accent-rgb),.25)!important}
+        /* Transparent sidenav follows workspace surface; accent only marks current page */
+        body[data-sidebar-type="transparent"] .app-sidebar{background:var(--canvas)!important;border-color:transparent!important;box-shadow:none!important}
+        body[data-sidebar-type="transparent"] .sidebar-brand{border-bottom-color:var(--line)!important}
+        body[data-sidebar-type="transparent"] .brand-mark{background:var(--surface-soft)!important;color:var(--ink)!important}
+        body[data-sidebar-type="transparent"] .brand-link,body[data-sidebar-type="transparent"] .brand-copy strong,body[data-sidebar-type="transparent"] .sidebar-menu .nav-link{color:var(--ink)!important}
+        body[data-sidebar-type="transparent"] .brand-copy small,body[data-sidebar-type="transparent"] .sidebar-section{color:var(--muted)!important}
+        body[data-sidebar-type="transparent"] .sidebar-menu .nav-link .nav-icon{color:var(--muted)!important}
+        body[data-sidebar-type="transparent"] .sidebar-menu .nav-link:hover{background:rgba(127,127,127,.10)!important}
+        body[data-sidebar-type="transparent"] .sidebar-menu .nav-link.active{background:var(--md-accent)!important;color:#fff!important}
+        /* White sidenav is independent of Light/Dark workspace */
+        body[data-sidebar-type="white"] .app-sidebar{background:#fff!important;border-color:#e7e7e7!important}
+        body[data-sidebar-type="white"] .sidebar-menu .nav-link.active{background:var(--md-accent)!important;color:#fff!important}
+        body[data-sidebar-type="white"] .sidebar-menu .nav-link.active *{color:#fff!important}
+        /* Workspace surfaces and dashboard cards */
+        .app-main{background:var(--canvas)!important}
+        .app-content{padding:24px 26px 38px!important}
+        .app-content .metric-card,.app-content .panel-card{border:1px solid var(--line)!important;border-radius:13px!important;background:var(--surface)!important;box-shadow:0 3px 12px rgba(0,0,0,.035)!important}
+        .app-content .metric-card:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(0,0,0,.07)!important}
+        .app-content .panel-head{border-bottom-color:var(--line)!important}
+        .app-content .quick-link{border-color:var(--line)!important;border-radius:10px!important}
+        body[data-theme="dark"] .app-content .metric-card,body[data-theme="dark"] .app-content .panel-card{background:#1d1d1d!important;border-color:#2b2b2b!important}
+        body[data-theme="dark"] .app-content .panel-head,body[data-theme="dark"] .app-content .activity-item{border-color:#303030!important}
+        body[data-theme="dark"] .app-content .metric-label,body[data-theme="dark"] .app-content .metric-foot,body[data-theme="dark"] .app-content .panel-caption,body[data-theme="dark"] .app-content .branch-code,body[data-theme="dark"] .app-content .activity-meta{color:#aaa!important}
+        body[data-theme="dark"] .app-content .metric-value,body[data-theme="dark"] .app-content .panel-title,body[data-theme="dark"] .app-content .branch-name,body[data-theme="dark"] .app-content .section-heading{color:#f5f5f5!important}
+        /* Material-style floating fixed navbar */
+        body.navbar-fixed .app-header{position:sticky!important;top:18px!important;margin:18px 22px 0!important;width:calc(100% - 44px)!important;height:68px!important;border:1px solid var(--line)!important;border-radius:13px!important;background:var(--surface)!important;box-shadow:0 5px 18px rgba(0,0,0,.055)!important;backdrop-filter:blur(12px)}
+        body:not(.navbar-fixed) .app-header{position:relative!important;top:auto!important;margin:0!important;width:100%!important;height:78px!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+        body[data-theme="dark"].navbar-fixed .app-header{background:#171717!important;border-color:#303030!important;box-shadow:0 5px 18px rgba(0,0,0,.3)!important}
+        @media(max-width:991.98px){.app-sidebar{margin:6px!important;height:calc(100vh - 12px)!important}.app-content{padding:20px 16px 30px!important}body.navbar-fixed .app-header{top:10px!important;margin:10px 12px 0!important;width:calc(100% - 24px)!important}}
+        @media(max-width:575.98px){.app-content{padding:16px 12px 24px!important}.app-sidebar{border-radius:0!important;margin:0!important;height:100vh!important}body.navbar-fixed .app-header{top:8px!important;margin:8px!important;width:calc(100% - 16px)!important;height:58px!important;padding:0 12px!important}}
+
     </style>
     @stack('css')
 </head>
