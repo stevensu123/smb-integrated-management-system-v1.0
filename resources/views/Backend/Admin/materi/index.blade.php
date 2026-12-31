@@ -78,7 +78,7 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Daftar Jadwal Guru</div>
-            <a href="{{ route('materi.create') }}" class="btn btn-primary float-end">Tambah Materi</a>
+            <a href="{{ route('materi.create', ['slug' => request()->route('slug')]) }}" class="btn btn-primary float-end">Tambah Materi</a>
         </div>
         <!--end::Header-->
         <!--begin::Body-->
