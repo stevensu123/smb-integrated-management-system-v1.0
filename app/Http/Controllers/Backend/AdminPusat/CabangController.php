@@ -11,19 +11,56 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\Facades\DataTables;
 
 class CabangController extends Controller
 {
-    public function index(Request $request): View
+    public function index(): View
     {
-        $cabang = Cabang::query()->withCount('keanggotaanPengguna')
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
-            ->when($request->filled('cari'), function ($q) use ($request) {
-                $kata = '%' . $request->string('cari') . '%';
-                $q->where(fn ($sub) => $sub->where('nama_cabang', 'like', $kata)->orWhere('kode_cabang', 'like', $kata)->orWhere('kota', 'like', $kata));
-            })->latest()->paginate(15)->withQueryString();
+        return view('Backend.AdminPusat.cabang.index', [
+            'jumlahAktif' => Cabang::where('status', 'aktif')->count(),
+            'jumlahNonaktif' => Cabang::where('status', '!=', 'aktif')->count(),
+            'jumlahAkun' => DB::table('keanggotaan_pengguna')->count(),
+            'jumlahCabang' => Cabang::count(),
+        ]);
+    }
 
-        return view('Backend.AdminPusat.cabang.index', compact('cabang'));
+    public function data(Request $request)
+    {
+        $query = Cabang::query()->withCount('keanggotaanPengguna')
+            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')->toString()));
+
+        return DataTables::eloquent($query)
+            ->filter(function ($query) use ($request) {
+                if ($term = trim((string) $request->input('search.value'))) {
+                    $query->where(function ($sub) use ($term) {
+                        $like = '%' . $term . '%';
+                        $sub->where('kode_cabang', 'like', $like)
+                            ->orWhere('nama_cabang', 'like', $like)
+                            ->orWhere('slug', 'like', $like)
+                            ->orWhere('kota', 'like', $like);
+                    });
+                }
+            })
+            ->addColumn('nama_tampilan', function (Cabang $cabang) {
+                return '<div class="branch-cell"><span class="branch-avatar"><i class="fas fa-school"></i></span><span><strong>'.e($cabang->nama_cabang).'</strong><small>'.e($cabang->kode_cabang).'</small></span></div>';
+            })
+            ->editColumn('slug', fn (Cabang $cabang) => '<span class="slug-pill">'.e($cabang->slug).'</span>')
+            ->editColumn('kota', fn (Cabang $cabang) => e($cabang->kota ?: '—'))
+            ->editColumn('keanggotaan_pengguna_count', fn (Cabang $cabang) => '<span class="account-count"><i class="fas fa-users"></i> '.(int) $cabang->keanggotaan_pengguna_count.'</span>')
+            ->addColumn('status_label', function (Cabang $cabang) {
+                $class = $cabang->status === 'aktif' ? 'active' : 'inactive';
+                return '<span class="status-pill '.$class.'"><span></span>'.e(ucfirst($cabang->status)).'</span>';
+            })
+            ->addColumn('aksi', function (Cabang $cabang) {
+                $edit = route('pusat.cabang.edit', $cabang);
+                $statusUrl = route('pusat.cabang.status', $cabang);
+                $next = $cabang->status === 'aktif' ? 'nonaktif' : 'aktif';
+                $label = $cabang->status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan';
+                return '<div class="table-actions"><a class="table-action edit" href="'.$edit.'" title="Ubah cabang" aria-label="Ubah cabang"><i class="fas fa-pen"></i></a><form method="POST" action="'.$statusUrl.'">'.csrf_field().'<input type="hidden" name="_method" value="PATCH"><input type="hidden" name="status" value="'.$next.'"><button class="table-action toggle" type="submit" title="'.$label.'" aria-label="'.$label.'"><i class="fas fa-power-off"></i></button></form></div>';
+            })
+            ->rawColumns(['nama_tampilan', 'slug', 'keanggotaan_pengguna_count', 'status_label', 'aksi'])
+            ->toJson();
     }
 
     public function create(): View
@@ -89,15 +126,9 @@ class CabangController extends Controller
     private function catat(string $aksi, Cabang $cabang, ?array $sebelum, ?array $sesudah): void
     {
         CatatanAudit::create([
-            'user_id' => auth()->id(),
-            'cabang_id' => $cabang->id,
-            'aksi' => $aksi,
-            'modul' => 'cabang',
-            'data_sebelum' => $sebelum,
-            'data_sesudah' => $sesudah,
-            'alamat_ip' => request()->ip(),
-            'agen_pengguna' => request()->userAgent(),
-            'terjadi_pada' => now(),
+            'user_id' => auth()->id(), 'cabang_id' => $cabang->id, 'aksi' => $aksi,
+            'modul' => 'cabang', 'data_sebelum' => $sebelum, 'data_sesudah' => $sesudah,
+            'alamat_ip' => request()->ip(), 'agen_pengguna' => request()->userAgent(), 'terjadi_pada' => now(),
         ]);
     }
 }
