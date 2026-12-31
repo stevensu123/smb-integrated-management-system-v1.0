@@ -285,6 +285,57 @@
         @media(max-width:991.98px){.app-sidebar{margin:6px!important;height:calc(100vh - 12px)!important}.app-content{padding:20px 16px 30px!important}body.navbar-fixed .app-header{top:10px!important;margin:10px 12px 0!important;width:calc(100% - 24px)!important}}
         @media(max-width:575.98px){.app-content{padding:16px 12px 24px!important}.app-sidebar{border-radius:0!important;margin:0!important;height:100vh!important}body.navbar-fixed .app-header{top:8px!important;margin:8px!important;width:calc(100% - 16px)!important;height:58px!important;padding:0 12px!important}}
 
+    
+        /* Final layout corrections: pinned full-height sidenav and complete status footer */
+        .app-sidebar{
+            position:fixed!important;left:8px!important;top:8px!important;bottom:8px!important;
+            width:250px!important;height:auto!important;min-height:0!important;margin:0!important;
+            display:flex!important;flex-direction:column!important;overflow:hidden!important;
+            border-radius:14px!important;z-index:1035!important;
+        }
+        .sidebar-brand{flex:0 0 78px!important;min-height:78px!important}
+        .sidebar-wrapper{
+            display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+            min-height:0!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;
+            padding:14px 12px 12px!important;scrollbar-width:thin;
+        }
+        .sidebar-wrapper nav{flex:0 0 auto!important}
+        .sidebar-status{
+            display:block!important;flex:0 0 auto!important;width:100%!important;
+            margin:18px 0 0!important;padding:14px!important;box-sizing:border-box!important;
+            border-radius:12px!important;min-height:66px!important;
+        }
+        .sidebar-status .status-caption{font-size:9px;letter-spacing:1.15px;font-weight:800;line-height:1.4}
+        .sidebar-status .status-line{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:11px;white-space:normal;line-height:1.4}
+        .sidebar-status .status-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#48c6a0;box-shadow:0 0 0 4px rgba(72,198,160,.12)}
+        /* Reserve space for fixed sidenav while keeping the main workspace fluid */
+        .app-header,.app-main,.app-footer{margin-left:266px!important;width:calc(100% - 266px)!important}
+        body.navbar-fixed .app-header{margin-left:284px!important;width:calc(100% - 306px)!important}
+        body:not(.navbar-fixed) .app-header{margin-left:266px!important;width:calc(100% - 266px)!important}
+        /* White sidenav means a white fixed navbar too, even in dark workspace mode */
+        body[data-theme="dark"][data-sidebar-type="white"].navbar-fixed .app-header{
+            background:#fff!important;color:#171717!important;border:1px solid #e7e7e7!important;
+            box-shadow:0 5px 18px rgba(0,0,0,.08)!important;
+        }
+        body[data-theme="dark"][data-sidebar-type="white"].navbar-fixed .app-header .topbar-kicker,
+        body[data-theme="dark"][data-sidebar-type="white"].navbar-fixed .app-header .topbar-title,
+        body[data-theme="dark"][data-sidebar-type="white"].navbar-fixed .app-header .topbar-user,
+        body[data-theme="dark"][data-sidebar-type="white"].navbar-fixed .app-header .topbar-user div,
+        body[data-theme="dark"][data-sidebar-type="white"].navbar-fixed .app-header .btn-link{color:#171717!important}
+        body[data-theme="dark"][data-sidebar-type="white"].navbar-fixed .app-header .appearance-trigger,
+        body[data-theme="dark"][data-sidebar-type="white"].navbar-fixed .app-header .btn-logout{background:#fff!important;color:#252629!important;border-color:#dedede!important}
+        @media(max-width:991.98px){
+            .app-sidebar{left:6px!important;top:6px!important;bottom:6px!important;width:240px!important}
+            .app-header,.app-main,.app-footer{margin-left:0!important;width:100%!important}
+            body.navbar-fixed .app-header{margin-left:12px!important;width:calc(100% - 24px)!important}
+        }
+        @media(max-width:767.98px){
+            .app-sidebar{width:250px!important;transform:translateX(-110%);transition:transform .25s ease}
+            body.sidebar-open .app-sidebar{transform:translateX(0)}
+            .app-header,.app-main,.app-footer{margin-left:0!important;width:100%!important}
+            body.navbar-fixed .app-header{margin-left:8px!important;width:calc(100% - 16px)!important}
+        }
+
     </style>
     @stack('css')
 </head>
@@ -318,9 +369,9 @@
                     <li class="nav-item"><a href="{{ route('pusat.audit.index') }}" class="nav-link {{ request()->routeIs('pusat.audit.*') ? 'active' : '' }}"><i class="nav-icon fas fa-shield-alt"></i><p>Audit sistem</p></a></li>
                 </ul>
             </nav>
-            <div class="mt-4 mx-2 p-3" style="border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(255,255,255,.045)">
-                <div style="font-size:9px;letter-spacing:1.2px;color:#8da99d;font-weight:800">SYSTEM STATUS</div>
-                <div class="d-flex align-items-center mt-2" style="gap:8px;color:#dce9e2;font-size:11px"><span style="width:7px;height:7px;border-radius:50%;background:#6cc59b;box-shadow:0 0 0 4px rgba(108,197,155,.12)"></span>Portal pusat aktif</div>
+            <div class="sidebar-status" style="border:1px solid rgba(127,127,127,.22);background:rgba(127,127,127,.07)">
+                <div class="status-caption" style="color:var(--muted)">SYSTEM STATUS</div>
+                <div class="status-line" style="color:var(--ink)"><span class="status-dot"></span>Portal pusat aktif</div>
             </div>
         </div>
     </aside>
