@@ -45,7 +45,7 @@
                                     🚫 Kelas Berakhir
                                 </button>
                             @else
-                                <a href="{{ route('jadwalguru.start', $item->id) }}" target="_blank"
+                                <a href="{{ route('jadwalguru.start', ['slug' => request()->route('slug'), 'id' => $item->id]) }}" target="_blank"
                                     class="btn btn-primary w-100">
                                     🚀 Mulai Kelas
                                 </a>
