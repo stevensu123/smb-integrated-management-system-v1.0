@@ -170,6 +170,19 @@
         body[data-sidebar="dark"] .sidebar-menu .nav-link{color:#c1d0c9!important}
         body[data-sidebar="dark"] .sidebar-menu .nav-link.active{background:linear-gradient(100deg,rgba(214,173,98,.22),rgba(214,173,98,.08));color:#f5d99e!important;box-shadow:inset 3px 0 var(--gold)}
         body.no-motion *,body.no-motion *:before,body.no-motion *:after{transition:none!important;animation:none!important}
+        /* Material sidebar color behavior:
+           Transparent = selected swatch colors only the active navigation item.
+           Dark = selected swatch colors the sidebar surface (toned down) and active item. */
+        body[data-sidebar-type="transparent"] .app-sidebar{background:var(--canvas)!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
+        body[data-sidebar-type="transparent"] .app-sidebar .sidebar-menu .nav-link.active{background:var(--sidebar-color,#252629)!important;color:#fff!important;box-shadow:0 5px 14px color-mix(in srgb,var(--sidebar-color,#252629) 28%,transparent)!important}
+        body[data-sidebar-type="transparent"] .app-sidebar .sidebar-menu .nav-link.active *,
+        body[data-sidebar-type="transparent"] .app-sidebar .sidebar-menu .nav-link.active .nav-icon{color:#fff!important}
+        body[data-sidebar-type="dark"] .app-sidebar{background:linear-gradient(155deg,color-mix(in srgb,var(--sidebar-color,#252629) 35%,#172033) 0%,color-mix(in srgb,var(--sidebar-color,#252629) 22%,#111827) 100%)!important;border-right:1px solid rgba(255,255,255,.08)!important}
+        body[data-sidebar-type="dark"] .app-sidebar .sidebar-menu .nav-link.active{background:var(--sidebar-color,#252629)!important;color:#fff!important;box-shadow:0 5px 16px color-mix(in srgb,var(--sidebar-color,#252629) 30%,transparent)!important}
+        body[data-sidebar-type="dark"] .app-sidebar .sidebar-menu .nav-link.active *,
+        body[data-sidebar-type="dark"] .app-sidebar .sidebar-menu .nav-link.active .nav-icon{color:#fff!important}
+        body[data-theme="dark"][data-sidebar-type="transparent"] .app-sidebar{background:#050505!important}
+        body[data-theme="light"][data-sidebar-type="transparent"] .app-sidebar{background:#fff!important}
         /* Sidebar type is independent from workspace theme, matching Material UI configurator.
            Dark workspace + White sidenav must keep a genuinely white navigation rail. */
         body[data-sidebar-type="white"] .app-sidebar,
