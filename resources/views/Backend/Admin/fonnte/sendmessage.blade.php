@@ -6,7 +6,7 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Kirim Pesan</div>
-            <a href="{{ route('dashboard.index') }}" class="btn btn-primary float-end">Kembali</a>
+            <a href="{{ route('dashboard.index', ['slug' => request()->route('slug')]) }}" class="btn btn-primary float-end">Kembali</a>
         </div>
         <!--end::Header-->
         <!--begin::Body-->
@@ -145,7 +145,7 @@
                     <button type="button" class="btn btn-primary w-100" onclick="sendMessage()">
                         Send Message
                     </button>
-                     <a href="{{ route('devices.index') }}" class="btn btn-secondary">
+                     <a href="{{ route('devices.index', ['slug' => request()->route('slug')]) }}" class="btn btn-secondary">
                                 <i class="bi bi-arrow-left"></i> Kembali
                             </a>
                 </div>
@@ -339,7 +339,7 @@
 
                     ajax: {
 
-                        url: "{{ route('fonnte.devices.contacts') }}",
+                        url: "{{ route('fonnte.devices.contacts', ['slug' => request()->route('slug')]) }}",
 
                         dataType: 'json',
 
@@ -394,7 +394,7 @@
                 try {
 
                     const res =
-                        await fetch(`/fonnte/devices/${device}/groups`);
+                        await fetch(`/${@json(request()->route('slug'))}/fonnte/devices/${device}/groups`);
 
                     const json =
                         await res.json();
@@ -613,7 +613,7 @@
                 try {
 
                     const res =
-                        await fetch("{{ route('fonnte.send.group') }}", {
+                        await fetch("{{ route('fonnte.send.group', ['slug' => request()->route('slug')]) }}", {
 
                             method: 'POST',
 
