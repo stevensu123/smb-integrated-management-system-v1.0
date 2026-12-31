@@ -347,7 +347,7 @@
 
                 if (!confirm('Yakin ingin unassign siswa ini?')) return;
 
-                fetch(`/jadwalguru/${jadwalId}/unassign-siswa/${siswaId}`, {
+                fetch(`${@json(url(request()->route('slug') . '/jadwal'))}/${jadwalId}/unassign-siswa/${siswaId}`, {
                         method: 'DELETE',
                         headers: {
                             'X-CSRF-TOKEN': token,
