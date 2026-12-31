@@ -59,7 +59,7 @@ class GalleriesDataTable extends BaseDataTables
             ->addColumn('action', function ($row) {
                 return '
                     <div class="d-flex gap-1 justify-content-center">
-                        <a href="' . route('galleries.edit', $row->id) . '"
+                        <a href="' . route('galleries.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'gallery' => $row->id]) . '"
                            class="btn btn-warning btn-sm">
                             <i class="bi bi-pencil"></i>
                         </a>
@@ -89,7 +89,7 @@ class GalleriesDataTable extends BaseDataTables
 
     protected function ajaxRoute(): string
     {
-        return route('galleries.index');
+        return route('galleries.index', ['slug' => request()->route('slug')]);
     }
 
     protected function columns(): array
