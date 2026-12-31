@@ -603,7 +603,7 @@
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 // Hapus siswa
-                                fetch(`/jadwal/${guruId}/delete-siswa`, {
+                                fetch(`${@json(url(request()->route('slug') . '/jadwal'))}/${guruId}/delete-siswa`, {
                                         method: 'DELETE',
                                         headers: {
                                             'X-CSRF-TOKEN': '{{ csrf_token() }}',
