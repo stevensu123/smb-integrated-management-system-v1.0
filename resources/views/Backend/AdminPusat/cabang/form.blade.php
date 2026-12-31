@@ -156,17 +156,12 @@ document.addEventListener('DOMContentLoaded', function () {
             panels[i].classList.toggle('show', open);
             triggers[i].classList.toggle('collapsed', !open);
             triggers[i].setAttribute('aria-expanded', open ? 'true' : 'false');
-            triggers[i].disabled = i > unlockedThrough;
+            // Header accordion hanya indikator tahap; navigasi wajib melalui tombol Next/Kembali.
+            triggers[i].disabled = true;
         });
         const heading = items[index].querySelector('.accordion-button');
         if (heading) heading.focus({ preventScroll: true });
     }
-
-    triggers.forEach((button, index) => {
-        button.addEventListener('click', function () {
-            if (index <= unlockedThrough) showStep(index);
-        });
-    });
 
     form.querySelectorAll('[data-next]').forEach(button => {
         button.addEventListener('click', function () {
