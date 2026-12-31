@@ -413,7 +413,7 @@
                 }
             });
 
-            fetch(`/filter-absensi?${params.toString()}`)
+            fetch(`${@json(url(request()->route('slug') . '/filter-absensi'))}?${params.toString()}`)
                 .then(res => res.json())
                 .then(data => {
                     console.log("DATA:", data);
@@ -549,7 +549,7 @@
                 if (val) params.append(id, val);
             });
 
-            fetch(`/filter-absensi?${params.toString()}`)
+            fetch(`${@json(url(request()->route('slug') . '/filter-absensi'))}?${params.toString()}`)
                 .then(res => res.json())
                 .then(data => {
 
