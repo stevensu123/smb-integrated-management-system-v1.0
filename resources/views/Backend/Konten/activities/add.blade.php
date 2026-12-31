@@ -6,13 +6,13 @@
         <!-- Header -->
         <div class="card-header">
             <div class="card-title">Daftar Activities</div>
-            <a href="{{ route('activities.index') }}" class="btn btn-sm btn-secondary float-end">
+            <a href="{{ route('activities.index', ['slug' => request()->route('slug')]) }}" class="btn btn-sm btn-secondary float-end">
                 <i class="bi bi-arrow-left"></i> Kembali
             </a>
         </div>
         <!-- Body -->
         <div class="card-body">
-            <form action="{{ route('activities.store') }}" method="POST">
+            <form action="{{ route('activities.store', ['slug' => request()->route('slug')]) }}" method="POST">
                 @csrf
                 <div class="mb-3">
                     <label class="form-label">Title</label>
@@ -93,7 +93,7 @@
             iconResults.innerHTML = '<div class="text-muted">Loading...</div>';
 
             try {
-                const res = await axios.get('{{ route('activities.icons') }}', {
+                const res = await axios.get('{{ route('activities.icons', ['slug' => request()->route('slug')]) }}', {
                     params: {
                         q: query
                     }
@@ -150,7 +150,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             const orderInput = document.getElementById('order_no');
 
-            fetch('{{ route('activities.check-order-zero') }}', {
+            fetch('{{ route('activities.check-order-zero', ['slug' => request()->route('slug')]) }}', {
                     headers: {
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest'
