@@ -76,7 +76,7 @@
         <div class="card-header">
             <div class="card-title">Daftar Galleries</div>
             @if ($galleriesCount < 8)
-                <a href="{{ route('galleries.create') }}" class="btn btn-primary float-end">
+                <a href="{{ route('galleries.create', ['slug' => request()->route('slug')]) }}" class="btn btn-primary float-end">
                     Tambah Galleries
                 </a>
             @else
@@ -191,7 +191,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: '{{ route('galleries.destroy', ':id') }}'.replace(':id', id),
+                        url: '{{ route('galleries.destroy', ['slug' => request()->route('slug'), 'gallery' => ':id']) }}'.replace(':id', id),
                         type: 'DELETE',
                         data: {
                             _token: '{{ csrf_token() }}'
