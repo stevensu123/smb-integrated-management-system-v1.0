@@ -157,13 +157,13 @@
          <!--begin::Header-->
          <div class="card-header">
              <div class="card-title">Form Tambah Siswa</div>
-             <a href="{{ route('guru.index') }}" class="btn btn-secondary btn-sm float-end">Back</a>
+             <a href="{{ route('guru.index', ['slug' => request()->route('slug')]) }}" class="btn btn-secondary btn-sm float-end">Back</a>
          </div>
          <!--end::Header-->
          <!--begin::Form-->
 
 
-         <form action="{{ route('guru.update', $guru->id) }}" method="POST" class="needs-validation" novalidate>
+         <form action="{{ route('guru.update', ['slug' => request()->route('slug'), 'guru' => $guru->id]) }}" method="POST" class="needs-validation" novalidate>
              @csrf
              @method('PUT')
              <div class="card-body">
