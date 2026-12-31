@@ -40,6 +40,28 @@
         .accent-options{display:flex;gap:10px;flex-wrap:wrap}.accent-swatch{width:29px;height:29px;border-radius:50%;border:3px solid var(--surface);outline:1px solid var(--line);cursor:pointer}.accent-swatch.active{outline:2px solid var(--ink)}.accent-green{background:#28634f}.accent-blue{background:#2865a8}.accent-violet{background:#7256a5}.accent-teal{background:#168477}.accent-amber{background:#b77a28}
         .setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px;font-weight:700}.setting-row small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
         .setting-switch{appearance:none;width:39px;height:22px;border-radius:20px;background:#c5d0c8;position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.setting-switch:checked{background:var(--green)}.setting-switch:after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s;box-shadow:0 1px 4px #0002}.setting-switch:checked:after{transform:translateX(17px)}
+        .sidebar-colors{gap:12px;margin:14px 0 24px}.sidebar-colors .accent-swatch{width:24px;height:24px;border:2px solid var(--surface);outline:1px solid transparent}.sidebar-colors .accent-swatch.active{outline:2px solid var(--ink)}
+        .sidenav-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0 22px}.sidenav-option{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:11px 4px;font-size:11px;font-weight:700}.sidenav-option.active{background:#252629;border-color:#252629;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+        body[data-sidebar-type="dark"] .app-sidebar{background:var(--sidebar-color,#252629)!important}
+        body[data-sidebar-type="dark"] .app-sidebar .sidebar-menu .nav-link{color:rgba(255,255,255,.82)!important}
+        body[data-sidebar-type="dark"] .app-sidebar .sidebar-menu .nav-link .nav-icon{color:rgba(255,255,255,.7)!important}
+        body[data-sidebar-type="dark"] .app-sidebar .sidebar-menu .nav-link.active{background:rgba(255,255,255,.2)!important;color:#fff!important;box-shadow:inset 3px 0 rgba(255,255,255,.9)}
+        body[data-sidebar-type="dark"] .app-sidebar .sidebar-menu .nav-link.active .nav-icon{color:#fff!important}
+        body[data-sidebar-type="dark"] .app-sidebar .brand-link,body[data-sidebar-type="dark"] .app-sidebar .brand-copy strong{color:#fff!important}
+        body[data-sidebar-type="dark"] .app-sidebar .brand-copy small,body[data-sidebar-type="dark"] .app-sidebar .sidebar-section{color:rgba(255,255,255,.68)!important}
+        body[data-sidebar-type="transparent"] .app-sidebar{background:var(--canvas)!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
+        body[data-sidebar-type="transparent"] .app-sidebar .brand-link,body[data-sidebar-type="transparent"] .app-sidebar .brand-copy strong,body[data-sidebar-type="transparent"] .app-sidebar .sidebar-menu .nav-link{color:var(--ink)!important}
+        body[data-sidebar-type="transparent"] .app-sidebar .sidebar-section{color:var(--muted)!important}
+        body[data-sidebar-type="transparent"] .app-sidebar .sidebar-menu .nav-link.active{background:#252629!important;color:#fff!important}
+        body[data-sidebar-type="transparent"] .app-sidebar .sidebar-menu .nav-link.active *{color:#fff!important}
+        body[data-sidebar-type="white"] .app-sidebar{background:#fff!important;border-right:1px solid #e7e7e7!important;box-shadow:4px 0 24px rgba(0,0,0,.04)!important}
+        body[data-sidebar-type="white"] .app-sidebar .brand-link,body[data-sidebar-type="white"] .app-sidebar .brand-copy strong,body[data-sidebar-type="white"] .app-sidebar .sidebar-menu .nav-link{color:#171717!important}
+        body[data-sidebar-type="white"] .app-sidebar .sidebar-section{color:#777!important}
+        body[data-sidebar-type="white"] .app-sidebar .sidebar-menu .nav-link.active{background:#252629!important;color:#fff!important}
+        body[data-sidebar-type="white"] .app-sidebar .sidebar-menu .nav-link.active *{color:#fff!important}
+        body.navbar-fixed .app-header{position:sticky;top:0;z-index:1030}
+        body:not(.navbar-fixed) .app-header{position:relative}
+        body[data-theme="dark"] .app-sidebar .sidebar-menu .nav-link{color:#e7e7e7!important}
         /* High-contrast typography for the default light workspace */
         body[data-theme="light"]{color:#111!important}
         body[data-theme="light"] .app-content,
@@ -169,50 +191,48 @@
 <div class="appearance-backdrop" id="appearanceBackdrop"></div>
 <aside class="appearance-panel" id="appearancePanel" aria-label="Pengaturan tampilan" aria-hidden="true">
     <div class="appearance-head"><div><h3>Pengaturan tampilan</h3><p>Atur suasana kerja portal Admin Pusat.</p></div><button class="appearance-close" id="closeAppearance" aria-label="Tutup"><i class="fas fa-times"></i></button></div>
-    <div class="setting-label">Mode tampilan</div><div class="setting-help">Pilih tema yang nyaman untuk aktivitas Anda.</div>
-    <div class="theme-options">
-        <button class="theme-option" data-theme-choice="light"><i class="fas fa-sun"></i>Terang</button>
-        <button class="theme-option" data-theme-choice="dark"><i class="fas fa-moon"></i>Gelap</button>
-        <button class="theme-option" data-theme-choice="system"><i class="fas fa-desktop"></i>Sistem</button>
+    <div class="setting-label">Warna sidebar</div>
+    <div class="accent-options sidebar-colors">
+        <button class="accent-swatch" style="background:#e91e63" data-sidebar-color="#e91e63" aria-label="Pink"></button>
+        <button class="accent-swatch" style="background:#252629" data-sidebar-color="#252629" aria-label="Charcoal"></button>
+        <button class="accent-swatch" style="background:#03a9f4" data-sidebar-color="#03a9f4" aria-label="Blue"></button>
+        <button class="accent-swatch" style="background:#4caf50" data-sidebar-color="#4caf50" aria-label="Green"></button>
+        <button class="accent-swatch" style="background:#ff9800" data-sidebar-color="#ff9800" aria-label="Orange"></button>
+        <button class="accent-swatch" style="background:#f44336" data-sidebar-color="#f44336" aria-label="Red"></button>
     </div>
-    <div class="setting-label">Warna aksen</div><div class="setting-help">Warna aksen digunakan pada elemen interaktif.</div>
-    <div class="accent-options">
-        <button class="accent-swatch active" style="background:#252629" data-accent="#252629" aria-label="Charcoal"></button>
-        <button class="accent-swatch accent-blue" data-accent="#2865a8" aria-label="Blue"></button>
-        <button class="accent-swatch accent-violet" data-accent="#7256a5" aria-label="Violet"></button>
-        <button class="accent-swatch" style="background:#858b91" data-accent="#858b91" aria-label="Slate gray"></button>
-        <button class="accent-swatch" style="background:#b8b8b8" data-accent="#b8b8b8" aria-label="Silver"></button>
+    <div class="setting-label">Tipe sidebar</div><div class="setting-help">Pilih karakter navigasi Admin Pusat.</div>
+    <div class="sidenav-options">
+        <button class="sidenav-option" data-sidenav="dark">Gelap</button>
+        <button class="sidenav-option" data-sidenav="transparent">Transparan</button>
+        <button class="sidenav-option" data-sidenav="white">Putih</button>
     </div>
-    <div class="setting-label">Preferensi workspace</div>
-    <div class="setting-row"><div>Animasi antarmuka<small>Transisi halus saat membuka panel.</small></div><input class="setting-switch" type="checkbox" id="motionSetting" checked></div>
-    <div class="setting-row"><div>Sidebar selalu gelap<small>Menjaga navigasi tetap kontras.</small></div><input class="setting-switch" type="checkbox" id="sidebarSetting"></div>
+    <div class="setting-row"><div>Navbar fixed<small>Menjaga header tetap terlihat saat scroll.</small></div><input class="setting-switch" type="checkbox" id="navbarFixedSetting" checked></div>
+    <div class="setting-row"><div>Light / Dark<small>Ganti tema seluruh area kerja.</small></div><input class="setting-switch" type="checkbox" id="darkModeSetting"></div>
     <button type="button" id="resetAppearance" class="btn btn-block mt-4" style="border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:11px;font-weight:700;padding:10px"><i class="fas fa-undo me-2"></i> Kembalikan pengaturan awal</button>
 </aside>
 <script src="{{ asset('Admin_Dashboard/dist/js/adminlte.js') }}"></script>
 <script>
 (function(){
     const body=document.body,panel=document.getElementById('appearancePanel'),backdrop=document.getElementById('appearanceBackdrop');
-    const themeButtons=[...document.querySelectorAll('[data-theme-choice]')],accentButtons=[...document.querySelectorAll('[data-accent]')];
-    const motion=document.getElementById('motionSetting'),sidebar=document.getElementById('sidebarSetting');
+    const colorButtons=[...document.querySelectorAll('[data-sidebar-color]')],typeButtons=[...document.querySelectorAll('[data-sidenav]')];
+    const darkToggle=document.getElementById('darkModeSetting'),fixedToggle=document.getElementById('navbarFixedSetting');
     const saved=(key,fallback)=>{try{return localStorage.getItem(key)||fallback}catch(e){return fallback}};
-    function applyTheme(mode){
-        const actual=mode==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode;
-        body.dataset.theme=actual;localStorage.setItem('smb-pusat-theme-mode',mode);
-        themeButtons.forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===mode));
-    }
-    function applyAccent(color){document.documentElement.style.setProperty('--green',color);document.documentElement.style.setProperty('--accent',color);localStorage.setItem('smb-pusat-accent-v2',color);accentButtons.forEach(b=>b.classList.toggle('active',b.dataset.accent===color))}
+    function setTheme(dark){body.dataset.theme=dark?'dark':'light';darkToggle.checked=dark;localStorage.setItem('smb-pusat-theme-mode-v3',dark?'dark':'light')}
+    function setSidebarColor(color){body.style.setProperty('--sidebar-color',color);localStorage.setItem('smb-pusat-sidebar-color-v3',color);colorButtons.forEach(b=>b.classList.toggle('active',b.dataset.sidebarColor===color))}
+    function setSidebarType(type){body.dataset.sidebarType=type;localStorage.setItem('smb-pusat-sidebar-type-v3',type);typeButtons.forEach(b=>b.classList.toggle('active',b.dataset.sidenav===type))}
+    function setFixed(value){body.classList.toggle('navbar-fixed',value);fixedToggle.checked=value;localStorage.setItem('smb-pusat-navbar-fixed-v3',value?'on':'off')}
     function open(){panel.classList.add('open');backdrop.classList.add('open');panel.setAttribute('aria-hidden','false')}
     function close(){panel.classList.remove('open');backdrop.classList.remove('open');panel.setAttribute('aria-hidden','true')}
     document.getElementById('openAppearance').addEventListener('click',open);document.getElementById('closeAppearance').addEventListener('click',close);backdrop.addEventListener('click',close);
-    themeButtons.forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice)));
-    accentButtons.forEach(b=>b.addEventListener('click',()=>applyAccent(b.dataset.accent)));
-    motion.checked=saved('smb-pusat-motion','on')==='on';motion.addEventListener('change',()=>{localStorage.setItem('smb-pusat-motion',motion.checked?'on':'off');body.classList.toggle('no-motion',!motion.checked)});
-    sidebar.checked=saved('smb-pusat-sidebar-v2','off')==='on';document.body.dataset.sidebar=sidebar.checked?'dark':'light';sidebar.addEventListener('change',()=>{localStorage.setItem('smb-pusat-sidebar-v2',sidebar.checked?'on':'off');document.body.dataset.sidebar=sidebar.checked?'dark':'light'});
-    document.getElementById('resetAppearance').addEventListener('click',()=>{applyTheme('light');applyAccent('#252629');motion.checked=true;sidebar.checked=true;localStorage.setItem('smb-pusat-motion','on');localStorage.setItem('smb-pusat-sidebar-v2','off');body.dataset.sidebar='light';body.classList.remove('no-motion')});
-    applyTheme(saved('smb-pusat-theme-mode','light'));applyAccent(saved('smb-pusat-accent-v2','#252629'));
-    body.classList.toggle('no-motion',!motion.checked);
-    body.dataset.sidebar=sidebar.checked?'dark':'light';
-    if(window.matchMedia){const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?.('change',()=>{if(saved('smb-pusat-theme-mode','light')==='system')applyTheme('system')})}
+    colorButtons.forEach(b=>b.addEventListener('click',()=>setSidebarColor(b.dataset.sidebarColor)));
+    typeButtons.forEach(b=>b.addEventListener('click',()=>setSidebarType(b.dataset.sidenav)));
+    darkToggle.addEventListener('change',()=>setTheme(darkToggle.checked));
+    fixedToggle.addEventListener('change',()=>setFixed(fixedToggle.checked));
+    document.getElementById('resetAppearance').addEventListener('click',()=>{setTheme(false);setSidebarColor('#252629');setSidebarType('white');setFixed(true)});
+    setTheme(saved('smb-pusat-theme-mode-v3','light')==='dark');
+    setSidebarColor(saved('smb-pusat-sidebar-color-v3','#252629'));
+    setSidebarType(saved('smb-pusat-sidebar-type-v3','white'));
+    setFixed(saved('smb-pusat-navbar-fixed-v3','on')==='on');
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
