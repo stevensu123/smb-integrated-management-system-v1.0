@@ -10,6 +10,7 @@ use App\Http\Controllers\Backend\AdminPusat\LaporanPusatController;
 
 Route::middleware(['web', 'auth', 'peran.pusat'])->prefix('pusat')->name('pusat.')->group(function () {
     Route::get('/dashboard', [DashboardPusatController::class, 'index'])->name('dashboard');
+    Route::get('/cabang/data', [CabangController::class, 'data'])->name('cabang.data');
     Route::resource('/cabang', CabangController::class)->except(['show', 'destroy']);
     Route::patch('/cabang/{cabang}/status', [CabangController::class, 'ubahStatus'])->name('cabang.status');
     Route::get('/pengguna-cabang', [PenggunaCabangController::class, 'index'])->name('pengguna.index');
