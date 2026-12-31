@@ -356,6 +356,24 @@
             background:var(--sidebar-color,#252629)!important;
         }
 
+    
+        /* Fixed navbar remains a clean white Material surface in dark and transparent sidenav modes */
+        body.navbar-fixed[data-sidebar-type="dark"] .app-header,
+        body.navbar-fixed[data-sidebar-type="transparent"] .app-header{
+            background:#fff!important;color:#171717!important;border:1px solid #e7e7e7!important;
+            box-shadow:0 8px 26px rgba(0,0,0,.09)!important;backdrop-filter:blur(14px)!important;
+        }
+        body.navbar-fixed[data-sidebar-type="dark"] .app-header *,
+        body.navbar-fixed[data-sidebar-type="transparent"] .app-header *{
+            color:#242424!important;
+        }
+        body.navbar-fixed[data-sidebar-type="dark"] .app-header .btn-logout,
+        body.navbar-fixed[data-sidebar-type="dark"] .app-header .appearance-trigger,
+        body.navbar-fixed[data-sidebar-type="transparent"] .app-header .btn-logout,
+        body.navbar-fixed[data-sidebar-type="transparent"] .app-header .appearance-trigger{
+            background:#fff!important;color:#242424!important;border-color:#dedede!important;
+        }
+
     </style>
     @stack('css')
 </head>
