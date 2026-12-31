@@ -49,6 +49,14 @@
     .section-heading-stack .section-sub{display:block;margin:0!important;color:#555!important;font-size:11px;font-weight:600}
     body[data-theme="dark"] .section-heading-stack .section-heading-title{color:#f5f5f5!important}
     body[data-theme="dark"] .section-heading-stack .section-sub{color:#bdbdbd!important}
+
+    .metrics-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:16px!important;width:100%!important;align-items:stretch!important}
+    .metrics-grid>.col,.metrics-grid>[class*="col-"]{width:auto!important;max-width:none!important;flex:none!important;padding:0!important}
+    .metrics-grid .metric-card{height:100%!important;min-height:190px!important}
+    @media(max-width:1199.98px){.metrics-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+    @media(max-width:767.98px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
+    @media(max-width:420px){.metrics-grid{grid-template-columns:1fr!important}}
+
 </style>
 <div class="dashboard-intro">
     <div class="intro-eyebrow"><i class="fas fa-landmark me-1"></i> Government control center</div>
@@ -58,7 +66,7 @@
 </div>
 
 <div class="section-heading-stack"><div class="section-heading-title">Ikhtisar sistem</div><div class="section-sub">Data agregat seluruh cabang</div></div>
-<div class="row g-3">
+<div class="metrics-grid">
     @foreach([
         ['Cabang aktif',$jumlah_cabang_aktif,'fa-building','green','Cabang berstatus aktif'],
         ['Cabang nonaktif',$jumlah_cabang_nonaktif,'fa-building','gold','Perlu pemantauan'],
