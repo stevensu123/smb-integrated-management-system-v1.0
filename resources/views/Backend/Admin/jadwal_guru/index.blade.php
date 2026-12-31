@@ -32,7 +32,7 @@
 
                             {{-- Jika ada jadwal, tampil tombol --}}
                             @if ($adaData)
-                                <a href="{{ route('jadwalguru.bulan', $b) }}" class="stretched-link"></a>
+                                <a href="{{ route('jadwalguru.bulan', ['slug' => request()->route('slug'), 'bulan' => $b]) }}" class="stretched-link"></a>
                             @endif
                         </div>
                     </div>
