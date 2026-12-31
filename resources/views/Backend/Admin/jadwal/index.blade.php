@@ -237,7 +237,7 @@
             if (e.target.classList.contains('showJadwalBtn')) {
                 let id = e.target.getAttribute('data-id');
 
-                fetch(`/jadwal/${id}`)
+                fetch(`${@json(url(request()->route('slug') . '/jadwal'))}/${id}`)
                     .then(response => response.json())
                     .then(data => {
                         document.getElementById('showGuru').textContent = data.guru;
@@ -376,7 +376,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: '/jadwal/' + id, // Ganti dengan route yang benar jika berbeda
+                        url: `${@json(url(request()->route('slug') . '/jadwal'))}/${id}`,
                         type: 'DELETE',
                         data: {
                             _token: '{{ csrf_token() }}'
