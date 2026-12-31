@@ -5,14 +5,14 @@
 <div class="card card-info card-outline mb-4">
     <div class="card-header">
         <div class="card-title">Edit Activity</div>
-        <a href="{{ route('activities.index') }}"
+        <a href="{{ route('activities.index', ['slug' => request()->route('slug')]) }}"
            class="btn btn-sm btn-secondary float-end">
             Kembali
         </a>
     </div>
 
     <div class="card-body">
-        <form action="{{ route('activities.update', $activity) }}"
+        <form action="{{ route('activities.update', ['slug' => request()->route('slug'), 'activity' => $activity]) }}"
               method="POST">
             @csrf
             @method('PUT')
@@ -172,7 +172,7 @@ iconSearch.addEventListener('input', async function () {
         return;
     }
 
-    const res = await axios.get('{{ route('activities.icons') }}', {
+    const res = await axios.get('{{ route('activities.icons', ['slug' => request()->route('slug')]) }}', {
         params: { q: query }
     });
 
