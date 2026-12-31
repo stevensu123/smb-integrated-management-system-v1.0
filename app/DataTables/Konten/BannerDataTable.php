@@ -57,7 +57,7 @@ class BannerDataTable extends BaseDataTables
                 <div class="d-flex gap-1 justify-content-center">
 
                     <!-- Tombol Edit Banner -->
-                    <a href="' . route('banner.edit', $row->id) . '"
+                    <a href="' . route('banner.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'banner' => $row->id]) . '"
                     class="btn btn-warning btn-sm"
                     title="Edit Banner">
                         <i class="bi bi-pencil"></i> Edit Banner
@@ -102,7 +102,7 @@ class BannerDataTable extends BaseDataTables
 
     protected function ajaxRoute(): string
     {
-        return route('banner.index');
+        return route('banner.index', ['slug' => request()->route('slug')]);
     }
 
     /**
