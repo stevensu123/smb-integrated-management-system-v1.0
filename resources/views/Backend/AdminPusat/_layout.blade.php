@@ -170,6 +170,46 @@
         body[data-sidebar="dark"] .sidebar-menu .nav-link{color:#c1d0c9!important}
         body[data-sidebar="dark"] .sidebar-menu .nav-link.active{background:linear-gradient(100deg,rgba(214,173,98,.22),rgba(214,173,98,.08));color:#f5d99e!important;box-shadow:inset 3px 0 var(--gold)}
         body.no-motion *,body.no-motion *:before,body.no-motion *:after{transition:none!important;animation:none!important}
+        /* Sidebar type is independent from workspace theme, matching Material UI configurator.
+           Dark workspace + White sidenav must keep a genuinely white navigation rail. */
+        body[data-sidebar-type="white"] .app-sidebar,
+        body[data-theme="dark"][data-sidebar-type="white"] .app-sidebar{
+            background:#fff!important;color:#202124!important;border-right:1px solid #e5e5e5!important;
+            box-shadow:4px 0 24px rgba(0,0,0,.055)!important
+        }
+        body[data-sidebar-type="white"] .sidebar-brand,
+        body[data-theme="dark"][data-sidebar-type="white"] .sidebar-brand{border-bottom:1px solid #ededed!important}
+        body[data-sidebar-type="white"] .brand-link,
+        body[data-sidebar-type="white"] .brand-copy strong,
+        body[data-theme="dark"][data-sidebar-type="white"] .brand-link,
+        body[data-theme="dark"][data-sidebar-type="white"] .brand-copy strong{color:#202124!important}
+        body[data-sidebar-type="white"] .brand-copy small,
+        body[data-theme="dark"][data-sidebar-type="white"] .brand-copy small{color:#777!important}
+        body[data-sidebar-type="white"] .brand-mark,
+        body[data-theme="dark"][data-sidebar-type="white"] .brand-mark{background:#ededed!important;color:#303236!important;box-shadow:none!important}
+        body[data-sidebar-type="white"] .sidebar-section,
+        body[data-theme="dark"][data-sidebar-type="white"] .sidebar-section{color:#929292!important}
+        body[data-sidebar-type="white"] .sidebar-menu .nav-link,
+        body[data-theme="dark"][data-sidebar-type="white"] .sidebar-menu .nav-link{color:#343434!important}
+        body[data-sidebar-type="white"] .sidebar-menu .nav-link .nav-icon,
+        body[data-theme="dark"][data-sidebar-type="white"] .sidebar-menu .nav-link .nav-icon{color:#777!important}
+        body[data-sidebar-type="white"] .sidebar-menu .nav-link:hover,
+        body[data-theme="dark"][data-sidebar-type="white"] .sidebar-menu .nav-link:hover{background:#f1f1f1!important;color:#111!important}
+        body[data-sidebar-type="white"] .sidebar-menu .nav-link.active,
+        body[data-theme="dark"][data-sidebar-type="white"] .sidebar-menu .nav-link.active{background:#252629!important;color:#fff!important;box-shadow:0 5px 12px rgba(0,0,0,.14)!important}
+        body[data-sidebar-type="white"] .sidebar-menu .nav-link.active *,
+        body[data-theme="dark"][data-sidebar-type="white"] .sidebar-menu .nav-link.active *{color:#fff!important}
+        body[data-sidebar-type="white"] .app-sidebar .mt-4.mx-2,
+        body[data-theme="dark"][data-sidebar-type="white"] .app-sidebar .mt-4.mx-2{background:#f7f7f7!important;border-color:#e9e9e9!important}
+        body[data-sidebar-type="white"] .app-sidebar .mt-4.mx-2 div,
+        body[data-theme="dark"][data-sidebar-type="white"] .app-sidebar .mt-4.mx-2 div{color:#666!important}
+        body[data-sidebar-type="dark"] .app-sidebar{background:var(--sidebar-color,#252629)!important}
+        body[data-sidebar-type="transparent"] .app-sidebar{background:var(--canvas)!important;border-right:1px solid var(--line)!important;box-shadow:none!important}
+        body[data-theme="dark"][data-sidebar-type="transparent"] .app-sidebar{background:#050505!important;border-color:#292929!important}
+        body[data-theme="dark"][data-sidebar-type="transparent"] .brand-link,
+        body[data-theme="dark"][data-sidebar-type="transparent"] .brand-copy strong,
+        body[data-theme="dark"][data-sidebar-type="transparent"] .sidebar-menu .nav-link{color:#f0f0f0!important}
+        body[data-theme="dark"][data-sidebar-type="transparent"] .sidebar-section{color:#aaa!important}
         @media(max-width:575px){.topbar-kicker{display:none}.topbar-title{font-size:12px}.app-header{padding:0 12px!important}.appearance-trigger{height:34px;width:34px}.topbar-user{padding-left:9px}.app-header .ms-auto{gap:8px!important}}
         @media(max-width:991.98px){.app-header,.app-main,.app-footer{margin-left:0!important;width:auto!important;}.app-header{height:66px;padding:0 17px!important}.app-content{padding:18px 16px 28px!important}.app-sidebar{width:264px!important;transform:translateX(-264px);z-index:1050}.sidebar-open .app-sidebar{transform:translateX(0)}}
     </style>
