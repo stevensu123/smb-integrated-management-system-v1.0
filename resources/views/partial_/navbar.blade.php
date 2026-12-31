@@ -183,7 +183,7 @@
                 @endphp
 
                 @if ($unreadCount > 0 && $totalCount > 10)
-                    <form action="{{ route('notifications.readAll') }}" method="POST" class="ms-auto">
+                    <form action="{{ route('notifications.readAll', ['slug' => request()->route('slug')]) }}" method="POST" class="ms-auto">
                         @csrf
                         <button type="submit" class="btn btn-outline-primary btn-sm">
                             <i class="bi bi-check2-circle me-1"></i> Tandai Semua Telah Dibaca
