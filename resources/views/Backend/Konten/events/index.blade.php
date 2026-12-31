@@ -76,7 +76,7 @@
         <div class="card-header">
             <div class="card-title">Daftar Events</div>
             @if ($eventsCount < 3)
-                <a href="{{ route('events.create') }}" class="btn btn-primary float-end">
+                <a href="{{ route('events.create', ['slug' => request()->route('slug')]) }}" class="btn btn-primary float-end">
                     Tambah Events
                 </a>
             @else
@@ -192,7 +192,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: '{{ route('classes.destroy', ':id') }}'.replace(':id', id),
+                        url: '{{ route('events.destroy', ['slug' => request()->route('slug'), 'event' => ':id']) }}'.replace(':id', id),
                         type: 'DELETE',
                         data: {
                             _token: '{{ csrf_token() }}'
