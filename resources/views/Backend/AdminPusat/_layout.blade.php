@@ -9,7 +9,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('Admin_Dashboard/dist/css/adminlte.css') }}">
-    <link rel="stylesheet" href="{{ asset('Admin_Dashboard/plugins/fontawesome-free/css/all.min.css') }}">
+    <!-- Font Awesome: icon font for Admin Pusat navigation, actions, and dashboard cards -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
     <style>
         :root{--navy:#202124;--navy-2:#303236;--green:#252629;--gold:#8b9290;--ink:#202124;--muted:#73777d;--canvas:#f5f5f5;--surface:#fff;--surface-soft:#f8f8f8;--line:#e7e7e7;--shadow:0 12px 35px rgba(0,0,0,.055)}
         body[data-theme='dark']{--ink:#e5eee8;--muted:#9aada2;--canvas:#111b18;--surface:#192722;--surface-soft:#203129;--line:#2c4036;--shadow:0 12px 35px rgba(0,0,0,.2)}
