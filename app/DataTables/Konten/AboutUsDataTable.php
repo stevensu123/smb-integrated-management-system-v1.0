@@ -28,7 +28,7 @@ class AboutUsDataTable extends BaseDataTables
 
     protected function ajaxRoute(): string
     {
-        return route('about-us.index');
+        return route('about-us.index', ['slug' => request()->route('slug')]);
     }
 
     protected function columns(): array
