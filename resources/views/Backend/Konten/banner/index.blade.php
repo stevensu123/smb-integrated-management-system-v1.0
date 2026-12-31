@@ -81,7 +81,7 @@
         <div class="card-header">
             <div class="card-title">Daftar Banner</div>
             @if ($bannerCount < 3)
-                <a href="{{ route('banner.create') }}" class="btn btn-primary float-end">
+                <a href="{{ route('banner.create', ['slug' => request()->route('slug')]) }}" class="btn btn-primary float-end">
                     Tambah Banner
                 </a>
             @else
@@ -194,7 +194,7 @@
             }).then((result) => {
                 if (result.isConfirmed) {
                     $.ajax({
-                        url: '{{ route('banner.destroy', ':id') }}'.replace(':id',
+                        url: '{{ route('banner.destroy', ['slug' => request()->route('slug'), 'banner' => ':id']) }}'.replace(':id',
                             id), // route delete banner
                         type: 'DELETE',
                         data: {
