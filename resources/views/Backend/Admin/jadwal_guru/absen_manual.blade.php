@@ -49,7 +49,7 @@
             </span>
         </div>
 
-        <form action="{{ route('jadwal.absen.store', $jadwal->id) }}" method="POST">
+        <form action="{{ route('jadwal.absen.store', ['slug' => request()->route('slug'), 'id' => $jadwal->id]) }}" method="POST">
             @csrf
 
             <table class="table table-bordered rounded bg-white shadow-sm">
@@ -92,7 +92,7 @@
             💾 Simpan Absensi
         </button>
 
-      <a href="{{ route('jadwalguru.start', $jadwal->id) }}" class="btn btn-secondary btn-lg shadow">
+      <a href="{{ route('jadwalguru.start', ['slug' => request()->route('slug'), 'id' => $jadwal->id]) }}" class="btn btn-secondary btn-lg shadow">
     ⬅️ Kembali
 </a>
 
