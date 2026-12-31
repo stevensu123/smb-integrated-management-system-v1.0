@@ -182,7 +182,7 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Daftar Kelas</div>
-            <a href="{{ route('banner.index') }}" class="btn btn-sm btn-secondary float-end">
+            <a href="{{ route('banner.index', ['slug' => request()->route('slug')]) }}" class="btn btn-sm btn-secondary float-end">
                 <i class="bi bi-arrow-left"></i> Kembali
             </a>
         </div>
@@ -299,7 +299,7 @@
         /* ==========================================================
        SETTINGS ROUTE & ELEMENTS
     ========================================================== */
-        const storeUrl = "{{ route('banner.store') }}"; // PASTIKAN store, bukan create
+        const storeUrl = "{{ route('banner.store', ['slug' => request()->route('slug')]) }}"; // PASTIKAN store, bukan create
         const submitBtn = document.getElementById("submitBanner");
         const fileList = document.querySelector(".file-list");
         const fileBrowseButton = document.querySelector(".file-browse-button");
@@ -389,7 +389,7 @@
                 }
             };
 
-            xhr.open("POST", "{{ route('banner.upload-temp') }}", true);
+            xhr.open("POST", "{{ route('banner.upload-temp', ['slug' => request()->route('slug')]) }}", true);
             xhr.setRequestHeader("X-CSRF-TOKEN", "{{ csrf_token() }}");
             xhr.send(formData);
 
@@ -486,7 +486,7 @@
                     return data;
                 })
                 .then(() => {
-                    window.location.href = "{{ route('banner.index') }}";
+                    window.location.href = "{{ route('banner.index', ['slug' => request()->route('slug')]) }}";
                 })
                 .catch(err => {
                     console.error(err);
@@ -517,7 +517,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             const orderInput = document.getElementById('order');
 
-            fetch('{{ route('banner.check-order-zero') }}', {
+            fetch('{{ route('banner.check-order-zero', ['slug' => request()->route('slug')]) }}', {
                     headers: {
                         'Accept': 'application/json',
                         'X-Requested-With': 'XMLHttpRequest'
