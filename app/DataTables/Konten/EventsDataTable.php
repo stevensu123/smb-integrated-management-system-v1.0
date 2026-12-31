@@ -89,7 +89,7 @@ class EventsDataTable extends BaseDataTables
             ->addColumn('action', function ($row) {
                 return '
                     <div class="d-flex gap-1 justify-content-center">
-                        <a href="' . route('events.edit', $row->id) . '"
+                        <a href="' . route('events.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'event' => $row->id]) . '"
                            class="btn btn-warning btn-sm">
                             <i class="bi bi-pencil"></i>
                         </a>
@@ -119,7 +119,7 @@ class EventsDataTable extends BaseDataTables
 
     protected function ajaxRoute(): string
     {
-        return route('events.index');
+        return route('events.index', ['slug' => request()->route('slug')]);
     }
 
     protected function columns(): array
