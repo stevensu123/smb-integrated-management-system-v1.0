@@ -63,7 +63,10 @@ class SiswaDataTable extends DataTable
             })
 
             ->addColumn('action', function ($row) {
-                $editUrl = route('students.edit', $row->id);
+                $editUrl = route('students.edit', [
+                    'slug' => request()->route('slug'),
+                    'student' => $row->id,
+                ]);
                 return '
                 <a href="' . $editUrl . '" class="btn btn-warning btn-sm">
                     <i class="bi bi-pencil-square"></i> Edit
@@ -108,7 +111,9 @@ class SiswaDataTable extends DataTable
         return $this->builder()
             ->setTableId('siswa-table')
             ->columns($this->getColumns())
-            ->ajax(route('students.index')) // true memaksa HTTPS
+            ->ajax(route('students.index', [
+                'slug' => request()->route('slug'),
+            ]))
             ->dom('<"row mb-3"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6 text-end"f>>' .
                 '<"row"<"col-sm-12"tr>>' .
                 '<"row mt-3"<"col-sm-12 text-end d-flex flex-column align-items-end"<"mb-2"i>p>>')
