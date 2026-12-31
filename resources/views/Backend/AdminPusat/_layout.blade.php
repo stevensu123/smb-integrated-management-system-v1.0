@@ -376,6 +376,7 @@
 
     </style>
     @stack('css')
+    @stack('styles')
 </head>
 <body class="layout-fixed sidebar-expand-lg">
 <div class="app-wrapper">
@@ -460,6 +461,7 @@
     <div class="setting-row"><div>Light / Dark<small>Ganti tema seluruh area kerja.</small></div><input class="setting-switch" type="checkbox" id="darkModeSetting"></div>
     <button type="button" id="resetAppearance" class="btn btn-block mt-4" style="border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:11px;font-weight:700;padding:10px"><i class="fas fa-undo me-2"></i> Kembalikan pengaturan awal</button>
 </aside>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 <script src="{{ asset('Admin_Dashboard/dist/js/adminlte.js') }}"></script>
 <script>
 (function(){
