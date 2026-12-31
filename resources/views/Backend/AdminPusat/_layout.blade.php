@@ -39,6 +39,25 @@
         .accent-options{display:flex;gap:10px;flex-wrap:wrap}.accent-swatch{width:29px;height:29px;border-radius:50%;border:3px solid var(--surface);outline:1px solid var(--line);cursor:pointer}.accent-swatch.active{outline:2px solid var(--ink)}.accent-green{background:#28634f}.accent-blue{background:#2865a8}.accent-violet{background:#7256a5}.accent-teal{background:#168477}.accent-amber{background:#b77a28}
         .setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px;font-weight:700}.setting-row small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
         .setting-switch{appearance:none;width:39px;height:22px;border-radius:20px;background:#c5d0c8;position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.setting-switch:checked{background:var(--green)}.setting-switch:after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s;box-shadow:0 1px 4px #0002}.setting-switch:checked:after{transform:translateX(17px)}
+        /* Default appearance: clean Material-style light workspace */
+        body[data-sidebar="light"] .app-sidebar{background:#fff!important;box-shadow:4px 0 24px rgba(20,35,28,.06)!important;border-right:1px solid #edf0ed}
+        body[data-sidebar="light"] .sidebar-brand{border-bottom:1px solid #edf0ed}
+        body[data-sidebar="light"] .brand-link{color:#27332d!important}
+        body[data-sidebar="light"] .brand-copy small{color:#8a968f}
+        body[data-sidebar="light"] .brand-mark{background:linear-gradient(145deg,#dceee1,#a9d0b3);color:#28634f;box-shadow:none}
+        body[data-sidebar="light"] .sidebar-section{color:#9aa59e}
+        body[data-sidebar="light"] .sidebar-menu .nav-link{color:#5d6962!important}
+        body[data-sidebar="light"] .sidebar-menu .nav-link .nav-icon{color:#8c9890}
+        body[data-sidebar="light"] .sidebar-menu .nav-link:hover{background:#f1f4f1;color:#26332b!important}
+        body[data-sidebar="light"] .sidebar-menu .nav-link.active{background:linear-gradient(105deg,#303236,#202226);color:#fff!important;box-shadow:0 5px 12px rgba(28,32,29,.15)}
+        body[data-sidebar="light"] .sidebar-menu .nav-link.active .nav-icon{color:#a8d6b4}
+        body[data-sidebar="light"] .app-sidebar .mt-4.mx-2{background:#f7faf7!important;border-color:#e8eee9!important}
+        body[data-sidebar="light"] .app-sidebar .mt-4.mx-2 div{color:#829087!important}
+        body[data-sidebar="dark"] .app-sidebar{background:linear-gradient(165deg,#142b27 0%,#19372f 58%,#10251f 100%)!important}
+        body[data-sidebar="dark"] .brand-link{color:#fff!important}
+        body[data-sidebar="dark"] .sidebar-menu .nav-link{color:#c1d0c9!important}
+        body[data-sidebar="dark"] .sidebar-menu .nav-link.active{background:linear-gradient(100deg,rgba(214,173,98,.22),rgba(214,173,98,.08));color:#f5d99e!important;box-shadow:inset 3px 0 var(--gold)}
+        body.no-motion *,body.no-motion *:before,body.no-motion *:after{transition:none!important;animation:none!important}
         @media(max-width:575px){.topbar-kicker{display:none}.topbar-title{font-size:12px}.app-header{padding:0 12px!important}.appearance-trigger{height:34px;width:34px}.topbar-user{padding-left:9px}.app-header .ms-auto{gap:8px!important}}
         @media(max-width:991.98px){.app-header,.app-main,.app-footer{margin-left:0!important;width:auto!important;}.app-header{height:66px;padding:0 17px!important}.app-content{padding:18px 16px 28px!important}.app-sidebar{width:264px!important;transform:translateX(-264px);z-index:1050}.sidebar-open .app-sidebar{transform:translateX(0)}}
     </style>
@@ -124,7 +143,7 @@
     </div>
     <div class="setting-label">Preferensi workspace</div>
     <div class="setting-row"><div>Animasi antarmuka<small>Transisi halus saat membuka panel.</small></div><input class="setting-switch" type="checkbox" id="motionSetting" checked></div>
-    <div class="setting-row"><div>Sidebar selalu gelap<small>Menjaga navigasi tetap kontras.</small></div><input class="setting-switch" type="checkbox" id="sidebarSetting" checked></div>
+    <div class="setting-row"><div>Sidebar selalu gelap<small>Menjaga navigasi tetap kontras.</small></div><input class="setting-switch" type="checkbox" id="sidebarSetting"></div>
     <button type="button" id="resetAppearance" class="btn btn-block mt-4" style="border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:11px;font-weight:700;padding:10px"><i class="fas fa-undo me-2"></i> Kembalikan pengaturan awal</button>
 </aside>
 <script src="{{ asset('Admin_Dashboard/dist/js/adminlte.js') }}"></script>
@@ -146,11 +165,11 @@
     themeButtons.forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice)));
     accentButtons.forEach(b=>b.addEventListener('click',()=>applyAccent(b.dataset.accent)));
     motion.checked=saved('smb-pusat-motion','on')==='on';motion.addEventListener('change',()=>{localStorage.setItem('smb-pusat-motion',motion.checked?'on':'off');body.classList.toggle('no-motion',!motion.checked)});
-    sidebar.checked=saved('smb-pusat-sidebar','on')==='on';sidebar.addEventListener('change',()=>{localStorage.setItem('smb-pusat-sidebar',sidebar.checked?'on':'off');document.querySelector('.app-sidebar').style.background=sidebar.checked?'linear-gradient(165deg,#142b27 0%,#19372f 58%,#10251f 100%)':'var(--surface)'});
-    document.getElementById('resetAppearance').addEventListener('click',()=>{applyTheme('light');applyAccent('#28634f');motion.checked=true;sidebar.checked=true;localStorage.setItem('smb-pusat-motion','on');localStorage.setItem('smb-pusat-sidebar','on');document.querySelector('.app-sidebar').style.background='';body.classList.remove('no-motion')});
+    sidebar.checked=saved('smb-pusat-sidebar','off')==='on';document.body.dataset.sidebar=sidebar.checked?'dark':'light';sidebar.addEventListener('change',()=>{localStorage.setItem('smb-pusat-sidebar',sidebar.checked?'on':'off');document.body.dataset.sidebar=sidebar.checked?'dark':'light'});
+    document.getElementById('resetAppearance').addEventListener('click',()=>{applyTheme('light');applyAccent('#28634f');motion.checked=true;sidebar.checked=true;localStorage.setItem('smb-pusat-motion','on');localStorage.setItem('smb-pusat-sidebar','off');body.dataset.sidebar='light';body.classList.remove('no-motion')});
     applyTheme(saved('smb-pusat-theme-mode','light'));applyAccent(saved('smb-pusat-accent','#28634f'));
     body.classList.toggle('no-motion',!motion.checked);
-    if(!sidebar.checked)document.querySelector('.app-sidebar').style.background='var(--surface)';
+    body.dataset.sidebar=sidebar.checked?'dark':'light';
     if(window.matchMedia){const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?.('change',()=>{if(saved('smb-pusat-theme-mode','light')==='system')applyTheme('system')})}
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
