@@ -110,11 +110,11 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Form Tambah Siswa</div>
-            <a href="{{ route('students.index') }}" class="btn btn-secondary btn-sm float-end">Back</a>
+            <a href="{{ route('students.index', ['slug' => request()->route('slug')]) }}" class="btn btn-secondary btn-sm float-end">Back</a>
         </div>
         <!--end::Header-->
         <!--begin::Form-->
-        <form action="{{ secure_url(route('students.store')) }}" method="POST" class="needs-validation" novalidate>
+        <form action="{{ secure_url(route('students.store', ['slug' => request()->route('slug')])) }}" method="POST" class="needs-validation" novalidate>
             @csrf
             <!--begin::Body-->
             <div class="card-body">
