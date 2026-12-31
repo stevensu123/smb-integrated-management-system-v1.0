@@ -182,7 +182,7 @@
     <div class="card card-info card-outline mb-4">
         <div class="card-header">
             <div class="card-title">Edit Kelas</div>
-            <a href="{{ route('classes.index') }}" class="btn btn-sm btn-secondary float-end">
+            <a href="{{ route('classes.index', ['slug' => request()->route('slug')]) }}" class="btn btn-sm btn-secondary float-end">
                 <i class="bi bi-arrow-left"></i> Kembali
             </a>
         </div>
@@ -278,7 +278,7 @@
 
                 {{-- ACTION --}}
                 <div class="d-flex justify-content-end gap-2">
-                    <a href="{{ route('classes.index') }}" class="btn btn-light">Batal</a>
+                    <a href="{{ route('classes.index', ['slug' => request()->route('slug')]) }}" class="btn btn-light">Batal</a>
                     <button type="button" id="updateClasses" class="btn btn-warning">
                         Update
                     </button>
@@ -289,7 +289,7 @@
 @endsection
 @push('scripts')
     <script>
-        const updateUrl = "{{ route('classes.update', $class->id) }}";
+        const updateUrl = "{{ route('classes.update', ['slug' => request()->route('slug'), 'class' => $class->id]) }}";
         const submitBtn = document.getElementById("updateClasses");
 
         const fileList = document.querySelector(".file-list");
@@ -384,7 +384,7 @@
                 }
             };
 
-            xhr.open("POST", "{{ route('classes.upload-temp') }}", true);
+            xhr.open("POST", "{{ route('classes.upload-temp', ['slug' => request()->route('slug')]) }}", true);
             xhr.setRequestHeader("X-CSRF-TOKEN", "{{ csrf_token() }}");
             xhr.send(formData);
 
@@ -484,7 +484,7 @@
                     return data;
                 })
                 .then(() => {
-                    window.location.href = "{{ route('classes.index') }}";
+                    window.location.href = "{{ route('classes.index', ['slug' => request()->route('slug')]) }}";
                 })
                 .catch(err => console.error(err));
         });
@@ -513,7 +513,7 @@
 
             // Cek apakah ini create (data-auto-order ada)
             if (orderInput.dataset.autoOrder) {
-                fetch('{{ route('classes.check-order-zero') }}', {
+                fetch('{{ route('classes.check-order-zero', ['slug' => request()->route('slug')]) }}', {
                         headers: {
                             'Accept': 'application/json',
                             'X-Requested-With': 'XMLHttpRequest'
