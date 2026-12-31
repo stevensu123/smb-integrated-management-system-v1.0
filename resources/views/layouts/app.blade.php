@@ -177,6 +177,15 @@
             }
         });
     </script>
+    @php
+        $currentBranchSlug = request()->route('slug');
+        $notificationLatestUrl = $currentBranchSlug
+            ? route('notifications.latest', ['slug' => $currentBranchSlug])
+            : null;
+        $notificationReadAllUrl = $currentBranchSlug
+            ? route('notifications.readAll', ['slug' => $currentBranchSlug])
+            : null;
+    @endphp
     @auth
     <script>
         (() => {
@@ -197,8 +206,11 @@
                 if (markAllButton) markAllButton.disabled = unread === 0;
             };
 
+            const notificationLatestUrl = @json($notificationLatestUrl);
+            const notificationReadAllUrl = @json($notificationReadAllUrl);
+
             const refreshNotifications = async () => {
-                if (!list) return;
+                if (!list || !notificationLatestUrl) return;
                 try {
                     const response = await fetch(@json(route('notifications.latest', [
                 'slug' => request()->route('slug')
@@ -249,6 +261,7 @@
             });
 
             markAllButton?.addEventListener('click', async () => {
+                if (!notificationReadAllUrl) return;
                 markAllButton.disabled = true;
                 try {
                     const response = await fetch(@json(route('notifications.readAll', [
