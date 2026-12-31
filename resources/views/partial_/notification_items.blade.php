@@ -6,7 +6,7 @@
     <a href="#"
         class="dropdown-item notification-item {{ $isRead ? '' : 'fw-semibold' }}"
         data-id="{{ $notification->id }}"
-        data-url="{{ route('notifications.read', $notification->id) }}"
+        data-url="{{ route('notifications.read', ['slug' => request()->route('slug'), 'id' => $notification->id]) }}"
         id="notif-{{ $notification->id }}"
         role="button"
         aria-label="Tandai notifikasi sebagai dibaca">
