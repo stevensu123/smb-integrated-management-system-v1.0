@@ -20,7 +20,7 @@ class CabangController extends Controller
         return view('Backend.AdminPusat.cabang.index', [
             'jumlahAktif' => Cabang::where('status', 'aktif')->count(),
             'jumlahNonaktif' => Cabang::where('status', '!=', 'aktif')->count(),
-            'jumlahAkun' => DB::table('keanggotaan_pengguna')->count(),
+            'jumlahAkun' => DB::table('keanggotaan_pengguna_cabang')->count(),
             'jumlahCabang' => Cabang::count(),
         ]);
     }
