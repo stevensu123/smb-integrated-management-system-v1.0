@@ -91,11 +91,11 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Form Tambah Siswa</div>
-            <a href="{{ route('students.index') }}" class="btn btn-secondary btn-sm float-end">Back</a>
+            <a href="{{ route('students.index', ['slug' => request()->route('slug')]) }}" class="btn btn-secondary btn-sm float-end">Back</a>
         </div>
         <!--end::Header-->
         <!--begin::Form-->
-        <form action="{{ secure_url(route('students.update', $siswa->id)) }}" method="POST" class="needs-validation"
+        <form action="{{ secure_url(route('students.update', ['slug' => request()->route('slug'), 'student' => $siswa->id])) }}" method="POST" class="needs-validation"
             novalidate>
             @csrf
             @method('PATCH')
