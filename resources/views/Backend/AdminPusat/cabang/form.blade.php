@@ -86,8 +86,8 @@ body[data-theme="dark"] .branch-form-slug{background:#20242b!important}
                     <div class="branch-form-grid">
                         <div class="branch-form-field"><label for="kode_cabang">Kode Cabang <span class="required">*</span></label><input id="kode_cabang" name="kode_cabang" value="{{ old('kode_cabang', $cabang->kode_cabang) }}" class="form-control @error('kode_cabang') is-invalid @enderror" placeholder="Contoh: SMB-001" maxlength="30" required>@error('kode_cabang')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
                         <div class="branch-form-field"><label for="nama_cabang">Nama Cabang <span class="required">*</span></label><input id="nama_cabang" name="nama_cabang" value="{{ old('nama_cabang', $cabang->nama_cabang) }}" class="form-control @error('nama_cabang') is-invalid @enderror" placeholder="Contoh: SMB Jaya Manggala" maxlength="180" required>@error('nama_cabang')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
-                        <div class="branch-form-field"><label for="slug">Alamat Singkat (Slug)</label><input id="slug" name="slug" value="{{ old('slug', $cabang->slug ?: \Illuminate\Support\Str::slug($cabang->nama_cabang ?? '')) }}" class="form-control branch-form-slug @error('slug') is-invalid @enderror" placeholder="Slug dibuat otomatis" maxlength="180" readonly aria-readonly="true"><div class="branch-form-hint"><i class="fas fa-lock me-1"></i> Slug dibuat otomatis dari nama cabang dan tidak dapat diubah manual.</div>@error('slug')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
-                        <div class="branch-form-field"><label for="tanggal_bergabung">Tanggal Bergabung</label><input id="tanggal_bergabung" type="date" name="tanggal_bergabung" value="{{ $joinedDate }}" class="form-control @error('tanggal_bergabung') is-invalid @enderror">@error('tanggal_bergabung')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+                        <div class="branch-form-field"><label for="slug">Alamat Singkat (Slug)</label><input id="slug" name="slug" value="{{ old('slug', $cabang->slug ?: \Illuminate\Support\Str::slug($cabang->nama_cabang ?? '')) }}" class="form-control branch-form-slug @error('slug') is-invalid @enderror" placeholder="Slug dibuat otomatis" maxlength="180" required readonly aria-readonly="true"><div class="branch-form-hint"><i class="fas fa-lock me-1"></i> Slug dibuat otomatis dari nama cabang dan tidak dapat diubah manual.</div>@error('slug')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
+                        <div class="branch-form-field"><label for="tanggal_bergabung">Tanggal Bergabung</label><input id="tanggal_bergabung" type="date" name="tanggal_bergabung" value="{{ $joinedDate }}" class="form-control @error('tanggal_bergabung') is-invalid @enderror" required>@error('tanggal_bergabung')<div class="invalid-feedback">{{ $message }}</div>@enderror</div>
                     </div>
                     <div class="branch-form-step-actions"><button type="button" class="btn btn-primary" data-next="1">Next <i class="fas fa-arrow-right"></i></button></div>
                 </div></div>
@@ -136,6 +136,7 @@ body[data-theme="dark"] .branch-form-slug{background:#20242b!important}
     <footer class="branch-form-footer"><span class="branch-form-footer-note"><i class="fas fa-info-circle me-1"></i> Kolom bertanda <span class="text-danger">*</span> wajib diisi.</span><div class="branch-form-actions"><a href="{{ route('pusat.cabang.index') }}" class="btn btn-light border"><i class="fas fa-arrow-left"></i>Kembali ke daftar</a></div></footer>
 </form>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const form = document.getElementById('branchForm');
@@ -170,10 +171,50 @@ document.addEventListener('DOMContentLoaded', function () {
     form.querySelectorAll('[data-next]').forEach(button => {
         button.addEventListener('click', function () {
             const next = Number(button.dataset.next);
+
+            // Semua kolom pada Informasi Utama Cabang wajib diisi sebelum lanjut.
+            if (activeStep === 0) {
+                const requiredFields = [
+                    document.getElementById('kode_cabang'),
+                    document.getElementById('nama_cabang'),
+                    document.getElementById('slug'),
+                    document.getElementById('tanggal_bergabung')
+                ];
+                const emptyFields = requiredFields.filter(field => !field || !field.value.trim());
+
+                if (emptyFields.length) {
+                    emptyFields.forEach(field => {
+                        if (field) field.classList.add('is-invalid');
+                    });
+
+                    if (window.Swal) {
+                        Swal.fire({
+                            icon: 'warning',
+                            title: 'Data belum lengkap',
+                            text: 'Wajib mengisi semua data utama cabang sebelum melanjutkan.',
+                            confirmButtonText: 'Mengerti',
+                            confirmButtonColor: '#0879ed'
+                        }).then(() => {
+                            const firstEmpty = emptyFields[0];
+                            if (firstEmpty) firstEmpty.focus();
+                        });
+                    } else {
+                        window.alert('Wajib mengisi semua data utama cabang sebelum melanjutkan.');
+                        if (emptyFields[0]) emptyFields[0].focus();
+                    }
+                    return;
+                }
+            }
+
             unlockedThrough = Math.max(unlockedThrough, next);
             showStep(next);
             items[next].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         });
+    });
+
+    form.querySelectorAll('#kode_cabang, #nama_cabang, #slug, #tanggal_bergabung').forEach(field => {
+        field.addEventListener('input', () => field.classList.remove('is-invalid'));
+        field.addEventListener('change', () => field.classList.remove('is-invalid'));
     });
 
     form.querySelectorAll('[data-prev]').forEach(button => {
