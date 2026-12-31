@@ -40,9 +40,9 @@ class MateriAjarDataTable extends DataTable
                     : '-';
             })
             ->addColumn('action', function ($row) {
-                $editUrl = route('materi_ajars.edit', $row->id);
+                $editUrl = route('materi_ajars.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'jurnal_mengajar' => $row->id]);
                 $deleteForm = '
-                <form action="' . route('materi_ajars.destroy', $row->id) . '" method="POST" style="display:inline;">
+                <form action="' . route('materi_ajars.destroy', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'jurnal_mengajar' => $row->id]) . '" method="POST" style="display:inline;">
                     ' . csrf_field() . method_field('DELETE') . '
                     <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm(\'Hapus data?\')">Hapus</button>
                 </form>
@@ -72,7 +72,7 @@ class MateriAjarDataTable extends DataTable
         return $this->builder()
             ->setTableId('materi-ajar-table')
             ->columns($this->getColumns())
-            ->ajax(route('jurnal-mengajar.index')) // true memaksa HTTPS
+            ->ajax(route('jurnal-mengajar.index', ['slug' => request()->route('slug')])) // true memaksa HTTPS
             ->dom('<"row mb-3"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6 text-end"f>>' .
                 '<"row"<"col-sm-12"tr>>' .
                 '<"row mt-3"<"col-sm-12 text-end d-flex flex-column align-items-end"<"mb-2"i>p>>')
