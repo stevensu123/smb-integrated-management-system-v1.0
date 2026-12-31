@@ -339,7 +339,7 @@
             };
 
             try {
-                const res = await fetch("{{ route('contact_information.store') }}", {
+                const res = await fetch("{{ route('contact_information.store', ['slug' => request()->route('slug')]) }}", {
                     method: "POST",
                     headers: {
                          "Content-Type": "application/json",   // wajib JSON
@@ -379,7 +379,7 @@
                     const formData = new FormData();
                     formData.append(`${name}_active`, toggle.checked ? 1 : 0);
 
-                    fetch("{{ route('contact_info.toggle') }}", {
+                    fetch("{{ route('contact_info.toggle', ['slug' => request()->route('slug')]) }}", {
                             method: "POST",
                             headers: {
                                 // Jangan pakai Content-Type JSON, biarkan browser set otomatis
