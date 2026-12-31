@@ -143,7 +143,7 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Daftar Siswa</div>
-            <a class="btn btn-primary float-end" href="{{ route('students.create') }}">Tambah Kelas</a>
+            <a class="btn btn-primary float-end" href="{{ route('students.create', ['slug' => request()->route('slug')]) }}">Tambah Kelas</a>
         </div>
         <!--end::Header-->
         <!--begin::Body-->
@@ -532,7 +532,7 @@
             let status = $(this).data('status');
 
             $.ajax({
-                url: '{{ route('siswa.update-status') }}',
+                url: '{{ route('siswa.update-status', ['slug' => request()->route('slug')]) }}',
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',
