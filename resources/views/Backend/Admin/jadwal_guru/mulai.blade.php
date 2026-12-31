@@ -84,7 +84,7 @@
                     <button id="mulaiMengajar" class="btn btn-success w-100 mb-3 btn-custom">
                         🚀 Mulai Mengajar
                     </button>
-                    <a href="{{ route('jadwal.absen.view', $jadwal->id) }}" target="_blank"
+                    <a href="{{ route('jadwal.absen.view', ['slug' => request()->route('slug'), 'id' => $jadwal->id]) }}" target="_blank"
                         class="btn btn-warning w-100 btn-custom">
                         🧾 Absen Siswa
                     </a>
@@ -103,7 +103,7 @@
                 <div id="progressContainer" class="card shadow-sm p-3" style="display:none;">
                     <h5 class="fw-bold mb-3">🧠 Input Progress Mengajar</h5>
 
-                    <form method="POST" action="{{ route('jadwalguru.progress.store', $jadwal->id) }}">
+                    <form method="POST" action="{{ route('jadwalguru.progress.store', ['slug' => request()->route('slug'), 'jadwal' => $jadwal->id]) }}">
                         @csrf
                         <div class="mb-3">
                             <label>Bab Terakhir</label>
@@ -151,7 +151,7 @@
 
     <script>
 function loadTimeline() {
-    fetch("{{ route('jadwalguru.progress.load', $jadwal->id) }}")
+    fetch("{{ route('jadwalguru.progress.load', ['slug' => request()->route('slug'), 'jadwal' => $jadwal->id]) }}")
         .then(res => res.json())
         .then(data => {
             let list = document.getElementById("timelineList");
