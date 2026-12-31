@@ -327,12 +327,12 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Form Tambah Siswa</div>
-            <a href="{{ route('jadwalguru.index') }}" class="btn btn-secondary btn-sm float-end">Back</a>
+            <a href="{{ route('jadwalguru.index', ['slug' => request()->route('slug')]) }}" class="btn btn-secondary btn-sm float-end">Back</a>
         </div>
         <!--end::Header-->
         <!--begin::Form-->
 
-        <form action="{{ route('materi.update', $materi->id) }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('materi.update', ['slug' => request()->route('slug'), 'materi' => $materi->id]) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT') {{-- Method PUT untuk update --}}
 
@@ -620,7 +620,7 @@
                     formData.append('ppt_file', fileObj.file);
 
                     const xhr = new XMLHttpRequest();
-                    xhr.open('POST', "{{ route('upload.ppt') }}");
+                    xhr.open('POST', "{{ route('upload.ppt', ['slug' => request()->route('slug')]) }}");
                     xhr.setRequestHeader('X-CSRF-TOKEN', '{{ csrf_token() }}');
 
                     xhr.upload.onprogress = function(e) {
@@ -754,7 +754,7 @@
                     formData.append('ppt_file', fileObj.file);
 
                     const xhr = new XMLHttpRequest();
-                    xhr.open('POST', "{{ route('upload.ppt') }}");
+                    xhr.open('POST', "{{ route('upload.ppt', ['slug' => request()->route('slug')]) }}");
                     xhr.setRequestHeader('X-CSRF-TOKEN', '{{ csrf_token() }}');
 
                     xhr.upload.onprogress = function(e) {
