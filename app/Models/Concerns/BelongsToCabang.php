@@ -14,10 +14,9 @@ trait BelongsToCabang
                 if (auth()->check()) $builder->whereRaw('1 = 0');
                 return;
             }
+            // Admin Pusat boleh membaca data lintas cabang.
+            // Validasi cabang untuk proses create dilakukan pada event creating.
             if (app('smb.akses_lintas_cabang') === true) {
-                if (! $model->getAttribute('cabang_id')) {
-                    throw new LogicException('Admin Pusat wajib menetapkan cabang saat membuat data operasional.');
-                }
                 return;
             }
             $cabangId = app()->bound('smb.cabang_id') ? app('smb.cabang_id') : null;
@@ -30,7 +29,12 @@ trait BelongsToCabang
                 if (auth()->check()) throw new LogicException('Konteks cabang wajib tersedia.');
                 return;
             }
-            if (app('smb.akses_lintas_cabang') === true) return;
+            if (app('smb.akses_lintas_cabang') === true) {
+                if (! $model->getAttribute('cabang_id')) {
+                    throw new LogicException('Admin Pusat wajib menetapkan cabang saat membuat data operasional.');
+                }
+                return;
+            }
             $cabangId = app()->bound('smb.cabang_id') ? app('smb.cabang_id') : null;
             if (! $cabangId) throw new LogicException('Konteks cabang tidak tersedia.');
             if ($model->getAttribute('cabang_id') && (int) $model->getAttribute('cabang_id') !== (int) $cabangId) {
