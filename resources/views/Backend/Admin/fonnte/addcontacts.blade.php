@@ -37,7 +37,7 @@
                 {{-- MANUAL --}}
                 <div class="tab-pane fade show active" id="manualTab">
 
-                    <form method="POST" action="{{ route('fonnte.contacts.store') }}">
+                    <form method="POST" action="{{ route('fonnte.contacts.store', ['slug' => request()->route('slug')]) }}">
                         @csrf
 
                         <input type="hidden" name="device_id" value="{{ $device->id }}">
@@ -70,7 +70,7 @@
                             <button class="btn btn-primary">
                                 Save Contact
                             </button>
-                            <a href="{{ route('devices.index') }}" class="btn btn-secondary">
+                            <a href="{{ route('devices.index', ['slug' => request()->route('slug')]) }}" class="btn btn-secondary">
                                 <i class="bi bi-arrow-left"></i> Kembali
                             </a>
                         </div>
@@ -80,7 +80,7 @@
                 {{-- IMPORT --}}
                 <div class="tab-pane fade" id="importTab">
 
-                    <form method="POST" action="{{ route('fonnte.contacts.import') }}" enctype="multipart/form-data">
+                    <form method="POST" action="{{ route('fonnte.contacts.import', ['slug' => request()->route('slug')]) }}" enctype="multipart/form-data">
 
                         @csrf
 
@@ -103,7 +103,7 @@
                 {{-- IMPORT DATA SISWA --}}
                 <div class="tab-pane fade" id="studentTab">
 
-                    <form method="POST" action="{{ route('fonnte.contacts.import.selected') }}" id="studentImportForm">
+                    <form method="POST" action="{{ route('fonnte.contacts.import.selected', ['slug' => request()->route('slug')]) }}" id="studentImportForm">
                         @csrf
 
                         <input type="hidden" name="device_id" value="{{ $device->id }}">
@@ -192,7 +192,7 @@
         }
 
         function openStudentModal() {
-            fetch("{{ route('fonnte.contacts.students.list') }}")
+            fetch("{{ route('fonnte.contacts.students.list', ['slug' => request()->route('slug')]) }}")
                 .then(res => res.json())
                 .then(data => {
 
@@ -241,7 +241,7 @@
         }
 
         function openParentModal(id, studentName) {
-            let urlTemplate = "{{ route('fonnte.contacts.students.detail', ':id') }}";
+            let urlTemplate = "{{ route('fonnte.contacts.students.detail', ['slug' => request()->route('slug'), 'id' => ':id']) }}";
             let url = urlTemplate.replace(':id', id);
 
             fetch(url)
