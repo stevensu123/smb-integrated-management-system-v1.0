@@ -40,6 +40,47 @@
         .accent-options{display:flex;gap:10px;flex-wrap:wrap}.accent-swatch{width:29px;height:29px;border-radius:50%;border:3px solid var(--surface);outline:1px solid var(--line);cursor:pointer}.accent-swatch.active{outline:2px solid var(--ink)}.accent-green{background:#28634f}.accent-blue{background:#2865a8}.accent-violet{background:#7256a5}.accent-teal{background:#168477}.accent-amber{background:#b77a28}
         .setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px;font-weight:700}.setting-row small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
         .setting-switch{appearance:none;width:39px;height:22px;border-radius:20px;background:#c5d0c8;position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.setting-switch:checked{background:var(--green)}.setting-switch:after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s;box-shadow:0 1px 4px #0002}.setting-switch:checked:after{transform:translateX(17px)}
+        /* High-contrast typography for the default light workspace */
+        body[data-theme="light"]{color:#111!important}
+        body[data-theme="light"] .app-content,
+        body[data-theme="light"] .app-content h1,
+        body[data-theme="light"] .app-content h2,
+        body[data-theme="light"] .app-content h3,
+        body[data-theme="light"] .app-content h4,
+        body[data-theme="light"] .app-content h5,
+        body[data-theme="light"] .app-content p,
+        body[data-theme="light"] .app-content label,
+        body[data-theme="light"] .app-content td,
+        body[data-theme="light"] .app-content th,
+        body[data-theme="light"] .app-content span,
+        body[data-theme="light"] .app-content small,
+        body[data-theme="light"] .app-content a:not(.btn):not(.quick-link),
+        body[data-theme="light"] .topbar-kicker,
+        body[data-theme="light"] .topbar-title,
+        body[data-theme="light"] .topbar-user,
+        body[data-theme="light"] .topbar-user div,
+        body[data-theme="light"] .app-footer,
+        body[data-theme="light"] .app-footer strong{color:#111!important}
+        body[data-theme="light"] .app-content .dashboard-intro,
+        body[data-theme="light"] .app-content .dashboard-intro *,
+        body[data-theme="light"] .app-content .dashboard-intro .intro-eyebrow,
+        body[data-theme="light"] .app-content .dashboard-intro .intro-copy,
+        body[data-theme="light"] .app-content .dashboard-intro .intro-date{color:#fff!important}
+        body[data-theme="light"] .app-content .dashboard-intro .intro-eyebrow{color:#e4d2a7!important}
+        body[data-theme="light"] .app-content .dashboard-intro .intro-copy{color:#f0f0f0!important}
+        body[data-theme="light"] .app-content .dashboard-intro .intro-date{color:#fff!important}
+        body[data-theme="light"] .app-content .metric-foot,
+        body[data-theme="light"] .app-content .panel-caption,
+        body[data-theme="light"] .app-content .section-sub,
+        body[data-theme="light"] .app-content .activity-meta,
+        body[data-theme="light"] .app-content .branch-code{color:#454545!important}
+        body[data-theme="light"] .sidebar-section{color:#555!important}
+        body[data-theme="light"] .sidebar-menu .nav-link{color:#171717!important}
+        body[data-theme="light"] .sidebar-menu .nav-link .nav-icon{color:#555!important}
+        body[data-theme="light"] .sidebar-menu .nav-link.active,
+        body[data-theme="light"] .sidebar-menu .nav-link.active *{color:#fff!important}
+        body[data-theme="light"] .brand-link,body[data-theme="light"] .brand-copy strong{color:#111!important}
+        body[data-theme="light"] .brand-copy small{color:#555!important}
         /* Default appearance: clean Material-style light workspace */
         body[data-sidebar="light"] .app-sidebar{background:#fff!important;box-shadow:4px 0 24px rgba(20,35,28,.06)!important;border-right:1px solid #edf0ed}
         body[data-sidebar="light"] .sidebar-brand{border-bottom:1px solid #edf0ed}
