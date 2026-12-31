@@ -68,7 +68,7 @@ class GuruDataTable extends DataTable
 
         // 🔴 Aksi tombol edit/show/delete
         ->addColumn('action', function ($row) {
-            $editUrl = route('guru.edit', $row->id);
+            $editUrl = route('guru.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'guru' => $row->id]);
             return '
                 <a href="' . $editUrl . '" class="btn btn-warning btn-sm">
                     <i class="bi bi-pencil-square"></i> Edit
@@ -105,7 +105,7 @@ class GuruDataTable extends DataTable
         return $this->builder()
             ->setTableId('guru-table')
             ->columns($this->getColumns())
-            ->ajax(route('guru.index')) // true memaksa HTTPS
+            ->ajax(route('guru.index', ['slug' => request()->route('slug')])) // true memaksa HTTPS
             ->dom('<"row mb-3"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6 text-end"f>>' .
                 '<"row"<"col-sm-12"tr>>' .
                 '<"row mt-3"<"col-sm-12 text-end d-flex flex-column align-items-end"<"mb-2"i>p>>')
