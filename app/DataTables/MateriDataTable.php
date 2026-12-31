@@ -35,7 +35,7 @@ class MateriDataTable extends DataTable
                 return $row->mapel ? $row->mapel->nama_mapel : '-';
             })
             ->addColumn('action', function ($row) {
-                $editUrl = route('materi.edit', $row->id);
+                $editUrl = route('materi.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'materi' => $row->id]);
                 return ' <a href="' . $editUrl . '" 
                     class="btn btn-sm btn-warning mb-1 "
                     data-judul="' . $row->judul . '" >
@@ -69,7 +69,7 @@ class MateriDataTable extends DataTable
         return $this->builder()
             ->setTableId('materi-table')
             ->columns($this->getColumns())
-            ->ajax(route('materi.index')) // true memaksa HTTPS
+            ->ajax(route('materi.index', ['slug' => request()->route('slug')])) // true memaksa HTTPS
             ->dom('<"row mb-3"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6 text-end"f>>' .
                 '<"row"<"col-sm-12"tr>>' .
                 '<"row mt-3"<"col-sm-12 text-end d-flex flex-column align-items-end"<"mb-2"i>p>>')
