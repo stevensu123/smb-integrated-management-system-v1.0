@@ -34,10 +34,12 @@
 
     <!-- Main Content -->
     <div class="main-container">
-        
+
         <div class="login-container">
-              <img src="{{ smart_asset('Admin_Login/images/flower.jpg') }}" alt="Flower Top Right" class="flower-decor top-right">
-    <img src="{{ smart_asset('Admin_Login/images/flower.jpg') }}" alt="Flower Bottom Left" class="flower-decor bottom-left">
+            <img src="{{ smart_asset('Admin_Login/images/flower.jpg') }}" alt="Flower Top Right"
+                class="flower-decor top-right">
+            <img src="{{ smart_asset('Admin_Login/images/flower.jpg') }}" alt="Flower Bottom Left"
+                class="flower-decor bottom-left">
             <!-- Left Panel -->
             <div class="left-panel">
                 <div class="left-image-wrapper">
@@ -58,15 +60,17 @@
                         <span class="stroke-white">Welcome to</span>
                         <strong class="stroke-red">SMB VPM</strong>
                     </h4>
-                    <form method="POST" action="{{ route('login') }}">
-                         @csrf
+                    <form method="POST" action="{{ route('login.submit') }}">
+                        @csrf
                         <div class="form-floating-custom mb-3">
-                            <input type="text" id="username" name="username" class="form-control-custom" placeholder=" " required>
+                            <input type="text" id="username" name="username" class="form-control-custom" placeholder=" "
+                                required>
                             <label for="username">Username </label>
                         </div>
 
                         <div class="form-floating-custom mb-3">
-                            <input type="password" id="password" name="password" class="form-control-custom" placeholder=" " required>
+                            <input type="password" id="password" name="password" class="form-control-custom"
+                                placeholder=" " required>
                             <label for="password">Password</label>
                         </div>
                         <div class="mb-3 text-end">
@@ -92,7 +96,7 @@
     <!-- Swiper JS -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             new Swiper('.bg-swiper', {
                 effect: 'fade',
                 loop: true,
@@ -110,17 +114,17 @@
             });
         });
     </script>
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @if(session('status'))
-<script>
-    Swal.fire({
-        icon: 'warning',
-        title: 'Perhatian!',
-        text: '{{ session('status') }}',
-        confirmButtonText: 'OK'
-    });
-</script>
-@endif
+        <script>
+            Swal.fire({
+                icon: 'warning',
+                title: 'Perhatian!',
+                text: '{{ session('status') }}',
+                confirmButtonText: 'OK'
+            });
+        </script>
+    @endif
 </body>
 
 </html>

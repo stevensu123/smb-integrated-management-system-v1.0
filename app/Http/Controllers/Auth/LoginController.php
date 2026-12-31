@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
-
+use App\Models\Pusat\Cabang;
 class LoginController extends Controller
 {
     /*
@@ -21,91 +21,200 @@ class LoginController extends Controller
     |
     */
 
-    use AuthenticatesUsers;
-public function username()
-{
-    return 'username';
-}
-    /**
-     * Where to redirect users after login.
-     *
-     * @var string
-     */
-    protected $redirectTo = '/dashboard';
+     use AuthenticatesUsers;
 
-    /**
-     * Create a new controller instance.
-     *
-     * @return void
-     */
+    public function username()
+    {
+        return 'username';
+    }
+
+    // Redirect ditentukan oleh method authenticated()
+    protected $redirectTo = '/login';
+
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
     }
 
+    public function showLoginForm()
+    {
+        return view('auth.login');
+    }
+
     protected function authenticated(Request $request, $user)
     {
-        Log::info("LOGIN CHECK START", ['user_id' => $user->id, 'role' => $user->getRoleNames()]);
+        Log::info('LOGIN CHECK START', [
+            'user_id' => $user->id,
+            'roles' => $user->getRoleNames(),
+        ]);
 
-        // Siswa
+        /*
+        |--------------------------------------------------------------------------
+        | SUPERADMIN / ADMIN PUSAT
+        |--------------------------------------------------------------------------
+        */
+
+        if ($user->hasRole('SuperAdmin')) {
+
+            return redirect()->route('pusat.dashboard')
+                ->with('status', 'Login berhasil.');
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | VALIDASI SISWA
+        |--------------------------------------------------------------------------
+        */
+
         if ($user->hasRole('Siswa')) {
-            if (!$user->siswa) {
-                Log::error("LOGIN FAILED — Siswa data not found");
-                Auth::logout();
-                return redirect()->route('login')->with('status', 'Akun Siswa Anda belum disetujui oleh Admin.');
+
+            if (
+                !$user->siswa ||
+                $user->siswa->verifikasi_status !== 'approved'
+            ) {
+                return $this->rejectLogin(
+                    'Akun Siswa Anda belum disetujui oleh Admin.'
+                );
             }
 
-            if ($user->siswa->verifikasi_status !== 'approved') {
-                Log::error("LOGIN FAILED — Siswa not approved");
-                Auth::logout();
-                return redirect()->route('login')->with('status', 'Akun Siswa Anda belum disetujui oleh Admin.');
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | VALIDASI GURU
+        |--------------------------------------------------------------------------
+        */
+
+        elseif ($user->hasRole('Guru')) {
+
+            if (
+                !$user->guru ||
+                $user->guru->verifikasi_status !== 'approved'
+            ) {
+                return $this->rejectLogin(
+                    'Akun Guru Anda belum disetujui oleh Admin.'
+                );
             }
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | VALIDASI ADMIN CABANG
+        |--------------------------------------------------------------------------
+        */
+
+        elseif ($user->hasRole('Admin')) {
+
+            if (!$user->admin) {
+                return $this->rejectLogin(
+                    'Data Admin tidak ditemukan.'
+                );
+            }
+
+            if (
+                strtolower($user->admin->level) !== 'admin' ||
+                $user->admin->verifikasi_status !== 'approved'
+            ) {
+                return $this->rejectLogin(
+                    'Akun Admin belum disetujui atau level tidak valid.'
+                );
+            }
+
+        }
+
+        else {
+
+            return $this->rejectLogin(
+                'Role pengguna tidak dikenal.'
+            );
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | AMBIL KEANGGOTAAN CABANG AKTIF
+        |--------------------------------------------------------------------------
+        */
+
+        $keanggotaan = $user->keanggotaanCabang()
+            ->where('status', 'aktif')
+            ->with('cabang')
+            ->first();
+
+        if (!$keanggotaan || !$keanggotaan->cabang) {
+
+            return $this->rejectLogin(
+                'Akun Anda belum memiliki keanggotaan cabang aktif.'
+            );
+
+        }
+
+        $slug = $keanggotaan->cabang->slug;
+
+        if (!$slug) {
+
+            return $this->rejectLogin(
+                'Slug cabang pengguna belum tersedia.'
+            );
+
+        }
+
+        /*
+        |--------------------------------------------------------------------------
+        | REDIRECT BERDASARKAN ROLE
+        |--------------------------------------------------------------------------
+        */
+
+        // Admin Cabang
+        if ($user->hasRole('Admin')) {
+
+            return redirect()->route('dashboard.index', [
+                'slug' => $slug,
+            ])->with('status', 'Login berhasil.');
+
         }
 
         // Guru
-        else if ($user->hasRole('Guru')) {
-            if (!$user->guru) {
-                Log::error("LOGIN FAILED — Guru data not found");
-                Auth::logout();
-                return redirect()->route('login')->with('status', 'Akun Guru Anda belum disetujui oleh Admin.');
-            }
+        if ($user->hasRole('Guru')) {
 
-            if ($user->guru->verifikasi_status !== 'approved') {
-                Log::error("LOGIN FAILED — Guru not approved");
-                Auth::logout();
-                return redirect()->route('login')->with('status', 'Akun Guru Anda belum disetujui oleh Admin.');
-            }
+            return redirect()->route('jadwalguru.index', [
+                'slug' => $slug,
+            ])->with('status', 'Login berhasil.');
+
         }
 
-        // Admin & SuperAdmin
-        else if ($user->hasRole('Admin') || $user->hasRole('SuperAdmin')) {
-            if (!$user->admin) {
-                Log::error("LOGIN FAILED — admin record missing");
-                Auth::logout();
-                return redirect()->route('login')->with('status', 'Data Admin/Superadmin tidak ditemukan.');
-            }
+        // Siswa
+        if ($user->hasRole('Siswa')) {
 
-            $level = strtolower($user->admin->level);
-            Log::info("ADMIN LEVEL CHECK", ['level_in_db' => $level]);
+            // Pastikan route siswa.dashboard sudah dibuat
+            return redirect()->route('siswa.dashboard', [
+                'slug' => $slug,
+            ])->with('status', 'Login berhasil.');
 
-            if (!in_array($level, ['admin', 'superadmin'])) {
-                Log::error("LOGIN FAILED — invalid admin level", ['required' => 'admin/superadmin', 'got' => $level]);
-                Auth::logout();
-                return redirect()->route('login')->with('status', 'Level Admin/Superadmin tidak valid.');
-            }
-
-            if ($user->admin->verifikasi_status !== 'approved') {
-                Log::error("LOGIN FAILED — admin not approved");
-                Auth::logout();
-                return redirect()->route('login')->with('status', 'Akun Admin/Superadmin belum disetujui.');
-            }
-        } else {
-            Log::error("LOGIN FAILED — UNKNOWN ROLE");
-            Auth::logout();
-            return redirect()->route('login')->with('status', 'Role tidak dikenal.');
         }
 
-        Log::info("LOGIN SUCCESS — passed all validation", ['user_id' => $user->id]);
-        return redirect()->route('dashboard.index')->with('status', 'Login berhasil');
+        return $this->rejectLogin(
+            'Role pengguna tidak dikenal.'
+        );
     }
+
+    /*
+    |--------------------------------------------------------------------------
+    | PENOLAKAN LOGIN
+    |--------------------------------------------------------------------------
+    */
+
+    private function rejectLogin(string $message)
+    {
+        Auth::logout();
+
+        request()->session()->invalidate();
+        request()->session()->regenerateToken();
+
+        return redirect()->route('login')
+            ->with('status', $message);
+    }
+    
 }

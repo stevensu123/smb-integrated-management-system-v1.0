@@ -200,7 +200,9 @@
             const refreshNotifications = async () => {
                 if (!list) return;
                 try {
-                    const response = await fetch(@json(route('notifications.latest')), {
+                    const response = await fetch(@json(route('notifications.latest', [
+                'slug' => request()->route('slug')
+            ])), {
                         headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
                         credentials: 'same-origin'
                     });
@@ -249,7 +251,9 @@
             markAllButton?.addEventListener('click', async () => {
                 markAllButton.disabled = true;
                 try {
-                    const response = await fetch(@json(route('notifications.readAll')), {
+                    const response = await fetch(@json(route('notifications.readAll', [
+        'slug' => request()->route('slug')
+    ])), {
                         method: 'POST',
                         credentials: 'same-origin',
                         headers: {

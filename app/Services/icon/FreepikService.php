@@ -12,7 +12,7 @@ class FreepikService
 
     public function __construct()
     {
-        $this->apiKey = env('FREEPIK_API_KEY');
+        $this->apiKey = (string) config('services.freepik.api_key', '');
     }
 
     /**
@@ -47,10 +47,9 @@ class FreepikService
                     'preview_url' => $icon['thumbnails'][0]['url'] ?? null,
                 ];
             })->toArray();
-
         } catch (\Exception $e) {
             // Bisa juga log error di sini
-            Log::error('Freepik API Error: '.$e->getMessage());
+            Log::error('Freepik API Error: ' . $e->getMessage());
 
             return [];
         }
