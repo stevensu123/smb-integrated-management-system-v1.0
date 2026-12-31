@@ -1181,7 +1181,7 @@
                 if (!isValidUrl(url)) return showWebError("URL harus valid https://");
 
                 // 🔥 ambil gradient dari Laravel helper
-                fetch("{{ route('generate.gradient') }}") // route helper
+                fetch("{{ route('generate.gradient', ['slug' => request()->route('slug')]) }}") // route helper
                     .then(res => res.json())
                     .then(data => {
 
@@ -1421,7 +1421,7 @@
 
         <script>
             /* ================= Settings ================= */
-            const storeUrl = "{{ route('topbarfooter.store') }}";
+            const storeUrl = "{{ route('topbarfooter.store', ['slug' => request()->route('slug')]) }}";
             const submitBtn = document.getElementById("submitAccordion2");
             const fileList = document.querySelector(".file-list");
             const fileBrowseButton = document.querySelector(".file-browse-button");
@@ -1508,7 +1508,7 @@
                 };
 
 
-                xhr.open("POST", "{{ route('topbarfooter.upload-temp') }}", true);
+                xhr.open("POST", "{{ route('topbarfooter.upload-temp', ['slug' => request()->route('slug')]) }}", true);
                 xhr.setRequestHeader("X-CSRF-TOKEN", "{{ csrf_token() }}");
                 xhr.send(formData);
 
@@ -1625,7 +1625,7 @@
                 };
 
                 try {
-                    const res = await fetch("{{ route('topbarfooter.store') }}", {
+                    const res = await fetch("{{ route('topbarfooter.store', ['slug' => request()->route('slug')]) }}", {
                         method: "POST",
                         headers: {
                             "Content-Type": "application/json",
@@ -2116,7 +2116,7 @@ document.getElementById("simpanAccordion2")
                         const formData = new FormData();
                         formData.append(`${name}_active`, this.checked ? 1 : 0);
 
-                        fetch("{{ route('topbarfooter.toggle') }}", {
+                        fetch("{{ route('topbarfooter.toggle', ['slug' => request()->route('slug')]) }}", {
                                 method: "POST",
                                 headers: {
                                     "X-CSRF-TOKEN": document.querySelector(
