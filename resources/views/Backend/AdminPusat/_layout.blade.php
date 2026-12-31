@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="{{ asset('Admin_Dashboard/dist/css/adminlte.css') }}">
     <link rel="stylesheet" href="{{ asset('Admin_Dashboard/plugins/fontawesome-free/css/all.min.css') }}">
     <style>
-        :root{--navy:#142b27;--navy-2:#1c3b34;--green:#28634f;--gold:#d6ad62;--ink:#1d2c29;--muted:#71817b;--canvas:#f4f7f5;--surface:#fff;--surface-soft:#f8faf8;--line:#e5ece8;--shadow:0 12px 35px rgba(25,55,40,.07)}
+        :root{--navy:#202124;--navy-2:#303236;--green:#252629;--gold:#8b9290;--ink:#202124;--muted:#73777d;--canvas:#f5f5f5;--surface:#fff;--surface-soft:#f8f8f8;--line:#e7e7e7;--shadow:0 12px 35px rgba(0,0,0,.055)}
         body[data-theme='dark']{--ink:#e5eee8;--muted:#9aada2;--canvas:#111b18;--surface:#192722;--surface-soft:#203129;--line:#2c4036;--shadow:0 12px 35px rgba(0,0,0,.2)}
         body[data-theme='dark'] .app-header,body[data-theme='dark'] .app-footer{background:var(--surface)!important;color:var(--muted)!important;border-color:var(--line)!important}body[data-theme='dark'] .topbar-title,body[data-theme='dark'] .app-footer strong{color:var(--ink)!important}body[data-theme='dark'] .btn-logout,body[data-theme='dark'] .appearance-trigger{background:var(--surface-soft);color:var(--ink);border-color:var(--line)}body[data-theme='dark'] .app-main{background:var(--canvas)!important}body[data-theme='dark'] .app-content .card,body[data-theme='dark'] .app-content .management-card,body[data-theme='dark'] .app-content .card-header,body[data-theme='dark'] .app-content .card-footer{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}body[data-theme='dark'] .app-content .table{color:var(--ink)}body[data-theme='dark'] .app-content .table thead th{background:var(--surface-soft)!important;color:#a8b9ae!important;border-color:var(--line)!important}body[data-theme='dark'] .app-content .table td{border-color:var(--line)!important}body[data-theme='dark'] .app-content input,body[data-theme='dark'] .app-content select,body[data-theme='dark'] .app-content textarea{background:var(--surface-soft);color:var(--ink);border-color:var(--line)}body[data-theme='dark'] .app-content .text-muted{color:var(--muted)!important}body[data-theme='dark'] .app-content .management-card{box-shadow:var(--shadow)}
         *{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--canvas);color:var(--ink)}.app-wrapper{min-height:100vh}
@@ -44,15 +44,15 @@
         body[data-sidebar="light"] .sidebar-brand{border-bottom:1px solid #edf0ed}
         body[data-sidebar="light"] .brand-link{color:#27332d!important}
         body[data-sidebar="light"] .brand-copy small{color:#8a968f}
-        body[data-sidebar="light"] .brand-mark{background:linear-gradient(145deg,#dceee1,#a9d0b3);color:#28634f;box-shadow:none}
+        body[data-sidebar="light"] .brand-mark{background:linear-gradient(145deg,#e8e8e8,#cfd1d2);color:#252629;box-shadow:none}
         body[data-sidebar="light"] .sidebar-section{color:#9aa59e}
         body[data-sidebar="light"] .sidebar-menu .nav-link{color:#5d6962!important}
         body[data-sidebar="light"] .sidebar-menu .nav-link .nav-icon{color:#8c9890}
         body[data-sidebar="light"] .sidebar-menu .nav-link:hover{background:#f1f4f1;color:#26332b!important}
         body[data-sidebar="light"] .sidebar-menu .nav-link.active{background:linear-gradient(105deg,#303236,#202226);color:#fff!important;box-shadow:0 5px 12px rgba(28,32,29,.15)}
-        body[data-sidebar="light"] .sidebar-menu .nav-link.active .nav-icon{color:#a8d6b4}
-        body[data-sidebar="light"] .app-sidebar .mt-4.mx-2{background:#f7faf7!important;border-color:#e8eee9!important}
-        body[data-sidebar="light"] .app-sidebar .mt-4.mx-2 div{color:#829087!important}
+        body[data-sidebar="light"] .sidebar-menu .nav-link.active .nav-icon{color:#fff}
+        body[data-sidebar="light"] .app-sidebar .mt-4.mx-2{background:#f7f7f7!important;border-color:#e9e9e9!important}
+        body[data-sidebar="light"] .app-sidebar .mt-4.mx-2 div{color:#73777d!important}
         body[data-sidebar="dark"] .app-sidebar{background:linear-gradient(165deg,#142b27 0%,#19372f 58%,#10251f 100%)!important}
         body[data-sidebar="dark"] .brand-link{color:#fff!important}
         body[data-sidebar="dark"] .sidebar-menu .nav-link{color:#c1d0c9!important}
@@ -135,11 +135,11 @@
     </div>
     <div class="setting-label">Warna aksen</div><div class="setting-help">Warna aksen digunakan pada elemen interaktif.</div>
     <div class="accent-options">
-        <button class="accent-swatch accent-green active" data-accent="#28634f" aria-label="Forest green"></button>
-        <button class="accent-swatch accent-blue" data-accent="#2865a8" aria-label="Ocean blue"></button>
-        <button class="accent-swatch accent-violet" data-accent="#7256a5" aria-label="Royal violet"></button>
-        <button class="accent-swatch accent-teal" data-accent="#168477" aria-label="Teal"></button>
-        <button class="accent-swatch accent-amber" data-accent="#b77a28" aria-label="Amber"></button>
+        <button class="accent-swatch active" style="background:#252629" data-accent="#252629" aria-label="Charcoal"></button>
+        <button class="accent-swatch accent-blue" data-accent="#2865a8" aria-label="Blue"></button>
+        <button class="accent-swatch accent-violet" data-accent="#7256a5" aria-label="Violet"></button>
+        <button class="accent-swatch" style="background:#858b91" data-accent="#858b91" aria-label="Slate gray"></button>
+        <button class="accent-swatch" style="background:#b8b8b8" data-accent="#b8b8b8" aria-label="Silver"></button>
     </div>
     <div class="setting-label">Preferensi workspace</div>
     <div class="setting-row"><div>Animasi antarmuka<small>Transisi halus saat membuka panel.</small></div><input class="setting-switch" type="checkbox" id="motionSetting" checked></div>
@@ -158,25 +158,22 @@
         body.dataset.theme=actual;localStorage.setItem('smb-pusat-theme-mode',mode);
         themeButtons.forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===mode));
     }
-    function applyAccent(color){document.documentElement.style.setProperty('--green',color);document.documentElement.style.setProperty('--accent',color);localStorage.setItem('smb-pusat-accent',color);accentButtons.forEach(b=>b.classList.toggle('active',b.dataset.accent===color))}
+    function applyAccent(color){document.documentElement.style.setProperty('--green',color);document.documentElement.style.setProperty('--accent',color);localStorage.setItem('smb-pusat-accent-v2',color);accentButtons.forEach(b=>b.classList.toggle('active',b.dataset.accent===color))}
     function open(){panel.classList.add('open');backdrop.classList.add('open');panel.setAttribute('aria-hidden','false')}
     function close(){panel.classList.remove('open');backdrop.classList.remove('open');panel.setAttribute('aria-hidden','true')}
     document.getElementById('openAppearance').addEventListener('click',open);document.getElementById('closeAppearance').addEventListener('click',close);backdrop.addEventListener('click',close);
     themeButtons.forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice)));
     accentButtons.forEach(b=>b.addEventListener('click',()=>applyAccent(b.dataset.accent)));
     motion.checked=saved('smb-pusat-motion','on')==='on';motion.addEventListener('change',()=>{localStorage.setItem('smb-pusat-motion',motion.checked?'on':'off');body.classList.toggle('no-motion',!motion.checked)});
-    sidebar.checked=saved('smb-pusat-sidebar','off')==='on';document.body.dataset.sidebar=sidebar.checked?'dark':'light';sidebar.addEventListener('change',()=>{localStorage.setItem('smb-pusat-sidebar',sidebar.checked?'on':'off');document.body.dataset.sidebar=sidebar.checked?'dark':'light'});
-    document.getElementById('resetAppearance').addEventListener('click',()=>{applyTheme('light');applyAccent('#28634f');motion.checked=true;sidebar.checked=true;localStorage.setItem('smb-pusat-motion','on');localStorage.setItem('smb-pusat-sidebar','off');body.dataset.sidebar='light';body.classList.remove('no-motion')});
-    applyTheme(saved('smb-pusat-theme-mode','light'));applyAccent(saved('smb-pusat-accent','#28634f'));
+    sidebar.checked=saved('smb-pusat-sidebar-v2','off')==='on';document.body.dataset.sidebar=sidebar.checked?'dark':'light';sidebar.addEventListener('change',()=>{localStorage.setItem('smb-pusat-sidebar-v2',sidebar.checked?'on':'off');document.body.dataset.sidebar=sidebar.checked?'dark':'light'});
+    document.getElementById('resetAppearance').addEventListener('click',()=>{applyTheme('light');applyAccent('#252629');motion.checked=true;sidebar.checked=true;localStorage.setItem('smb-pusat-motion','on');localStorage.setItem('smb-pusat-sidebar-v2','off');body.dataset.sidebar='light';body.classList.remove('no-motion')});
+    applyTheme(saved('smb-pusat-theme-mode','light'));applyAccent(saved('smb-pusat-accent-v2','#252629'));
     body.classList.toggle('no-motion',!motion.checked);
     body.dataset.sidebar=sidebar.checked?'dark':'light';
     if(window.matchMedia){const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?.('change',()=>{if(saved('smb-pusat-theme-mode','light')==='system')applyTheme('system')})}
     document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
-@stack('scripts')
-</body>
-</html>
 @stack('scripts')
 </body>
 </html>
