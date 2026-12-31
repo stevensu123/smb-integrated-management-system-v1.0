@@ -173,7 +173,7 @@
         document.getElementById('switch-toggle').addEventListener('change', function() {
             let isChecked = this.checked;
 
-            fetch("{{ route('settings.toggle-wa') }}", {
+            fetch("{{ route('settings.toggle-wa', ['slug' => request()->route('slug')]) }}", {
                     method: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': "{{ csrf_token() }}",
@@ -212,7 +212,7 @@
             let isChecked = this.checked;
 
             // Kirim ke server
-            fetch("{{ route('settings.toggle-converter') }}", {
+            fetch("{{ route('settings.toggle-converter', ['slug' => request()->route('slug')]) }}", {
                     method: 'POST',
                     headers: {
                         'X-CSRF-TOKEN': "{{ csrf_token() }}",
