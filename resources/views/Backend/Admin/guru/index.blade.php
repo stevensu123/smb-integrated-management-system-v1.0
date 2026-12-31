@@ -150,7 +150,7 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Daftar Siswa</div>
-            <a href="{{ route('guru.create') }}" class="btn btn-primary float-end">Tambah Guru</a>
+            <a href="{{ route('guru.create', ['slug' => request()->route('slug')]) }}" class="btn btn-primary float-end">Tambah Guru</a>
         </div>
         <!--end::Header-->
         <!--begin::Body-->
@@ -347,7 +347,7 @@
 
     <script>
         window.routes = {
-            guruDestroy: @json(route('guru.destroy', ':id'))
+            guruDestroy: @json(route('guru.destroy', ['slug' => request()->route('slug'), 'guru' => ':id']))
         };
         $(document).on('click', '.deleteButton', function(e) {
             e.preventDefault();
@@ -528,7 +528,7 @@
             let status = $(this).data('status');
 
             $.ajax({
-                url: '{{ route('guru.update-status') }}',
+                url: '{{ route('guru.update-status', ['slug' => request()->route('slug')]) }}',
                 method: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}',
