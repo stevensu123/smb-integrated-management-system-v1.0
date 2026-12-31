@@ -59,7 +59,7 @@
                 <ul class="nav sidebar-menu flex-column" role="menu">
                     <li class="nav-item"><a href="{{ route('pusat.pengajuan.index') }}" class="nav-link {{ request()->routeIs('pusat.pengajuan.*') ? 'active' : '' }}"><i class="nav-icon fas fa-clipboard-check"></i><p>Pengajuan cabang</p></a></li>
                     <li class="nav-item"><a href="{{ route('pusat.periode.index') }}" class="nav-link {{ request()->routeIs('pusat.periode.*') ? 'active' : '' }}"><i class="nav-icon fas fa-calendar-alt"></i><p>Periode laporan</p></a></li>
-                    <li class="nav-item"><a href="{{ route('pusat.laporan.*') }}" class="nav-link {{ request()->routeIs('pusat.laporan.*') ? 'active' : '' }}"><i class="nav-icon fas fa-chart-line"></i><p>Laporan pemerintah</p></a></li>
+                    <li class="nav-item"><a href="{{ route('pusat.laporan.index') }}" class="nav-link {{ request()->routeIs('pusat.laporan.*') ? 'active' : '' }}"><i class="nav-icon fas fa-chart-line"></i><p>Laporan pemerintah</p></a></li>
                     <li class="nav-item"><a href="{{ route('pusat.audit.index') }}" class="nav-link {{ request()->routeIs('pusat.audit.*') ? 'active' : '' }}"><i class="nav-icon fas fa-shield-alt"></i><p>Audit sistem</p></a></li>
                 </ul>
             </nav>
