@@ -168,7 +168,7 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Form Tambah Assign Siswa</div>
-            <a href="{{ route('jadwal.index') }}" class="btn btn-secondary btn-sm float-end">Back</a>
+            <a href="{{ route('jadwal.index', ['slug' => request()->route('slug')]) }}" class="btn btn-secondary btn-sm float-end">Back</a>
         </div>
         <!--end::Header-->
         <!--begin::Form-->
@@ -180,7 +180,7 @@
                 <strong>Sesi:</strong> {{ $jadwal->sesi->nama }} ({{ $jadwal->sesi->jam_mulai }} -
                 {{ $jadwal->sesi->jam_selesai }})
             </div>
-            <form method="POST" action="{{ route('jadwal.assignsiswa.store', $jadwal->id) }}">
+            <form method="POST" action="{{ route('jadwal.assignsiswa.store', ['slug' => request()->route('slug'), 'id' => $jadwal->id]) }}">
                 @csrf
                 <div class="row p-3">
                     <!-- Available Siswa -->
@@ -233,7 +233,7 @@
                 </div>
                 <div class="mt-4">
                     <button class="btn btn-primary" type="submit">Simpan</button>
-                    <a href="{{ route('jadwal.index') }}" class="btn btn-secondary">Kembali</a>
+                    <a href="{{ route('jadwal.index', ['slug' => request()->route('slug')]) }}" class="btn btn-secondary">Kembali</a>
                 </div>
             </form>
         </div>
