@@ -69,15 +69,24 @@ class CabangController extends Controller
 
     public function create(): View
     {
-        return view('Backend.AdminPusat.cabang.form', ['cabang' => new Cabang()]);
+        return view('Backend.AdminPusat.cabang.form', [
+            'cabang' => new Cabang(),
+            'nextKodeCabang' => $this->kodeCabangBerikutnya(),
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
-        $data = $this->validasi($request);
+        $data = $this->validasi($request, null, true);
+        unset($data['kode_cabang']);
         $data['slug'] = Str::slug(($data['slug'] ?? null) ?: $data['nama_cabang']);
 
-        $cabang = DB::transaction(fn () => Cabang::create($data));
+        $cabang = DB::transaction(function () use ($data) {
+            // Lock baris cabang terakhir agar dua admin tidak mengambil nomor yang sama.
+            Cabang::query()->orderByDesc('id')->lockForUpdate()->first();
+            $data['kode_cabang'] = $this->kodeCabangBerikutnya();
+            return Cabang::create($data);
+        });
         $this->catat('cabang.dibuat', $cabang, null, $cabang->toArray());
 
         return redirect()->route('pusat.cabang.index')->with('success', 'Data SMB cabang berhasil ditambahkan.');
@@ -91,7 +100,8 @@ class CabangController extends Controller
     public function update(Request $request, Cabang $cabang): RedirectResponse
     {
         $sebelum = $cabang->toArray();
-        $data = $this->validasi($request, $cabang);
+        $data = $this->validasi($request, $cabang, true);
+        unset($data['kode_cabang']);
         $data['slug'] = Str::slug(($data['slug'] ?? null) ?: $data['nama_cabang']);
 
         DB::transaction(fn () => $cabang->update($data));
@@ -110,10 +120,12 @@ class CabangController extends Controller
         return back()->with('success', 'Status cabang berhasil diperbarui.');
     }
 
-    private function validasi(Request $request, ?Cabang $cabang = null): array
+    private function validasi(Request $request, ?Cabang $cabang = null, bool $kodeDibuatOtomatis = false): array
     {
         return $request->validate([
-            'kode_cabang' => ['required', 'string', 'max:30', Rule::unique('cabang_smb', 'kode_cabang')->ignore($cabang?->id)],
+            'kode_cabang' => $kodeDibuatOtomatis
+                ? ['nullable', 'string', 'max:30']
+                : ['required', 'string', 'max:30', Rule::unique('cabang_smb', 'kode_cabang')->ignore($cabang?->id)],
             'nama_cabang' => ['required', 'string', 'max:180'],
             'slug' => ['nullable', 'string', 'max:180', Rule::unique('cabang_smb', 'slug')->ignore($cabang?->id)],
             'alamat' => ['nullable', 'string', 'max:2000'],
@@ -125,6 +137,13 @@ class CabangController extends Controller
             'tanggal_bergabung' => ['nullable', 'date'],
             'catatan' => ['nullable', 'string', 'max:3000'],
         ]);
+    }
+
+    private function kodeCabangBerikutnya(): string
+    {
+        $nomorBerikutnya = ((int) Cabang::query()->max('id')) + 1;
+
+        return 'SMB-' . str_pad((string) $nomorBerikutnya, 3, '0', STR_PAD_LEFT);
     }
 
     private function catat(string $aksi, Cabang $cabang, ?array $sebelum, ?array $sesudah): void
