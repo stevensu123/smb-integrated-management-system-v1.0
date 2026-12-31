@@ -103,7 +103,7 @@
         <!--begin::Header-->
         <div class="card-header">
             <div class="card-title">Daftar Jadwal Guru</div>
-            <a href="{{ route('jadwal.create') }}" class="btn btn-primary float-end">Tambah Jadwal</a>
+            <a href="{{ route('jadwal.create', ['slug' => request()->route('slug')]) }}" class="btn btn-primary float-end">Tambah Jadwal</a>
         </div>
         <!--end::Header-->
         <!--begin::Body-->
