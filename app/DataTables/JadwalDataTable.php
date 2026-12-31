@@ -100,8 +100,8 @@ class JadwalDataTable extends DataTable
                 return '<span class="badge bg-primary">' . $count . ' Siswa</span>';
             })
             ->addColumn('action', function ($row) {
-                $url = route('jadwal.assignsiswa', $row->id);
-                $editUrl = route('jadwal.edit', $row->id);
+                $url = route('jadwal.assignsiswa', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'id' => $row->id]);
+                $editUrl = route('jadwal.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'jadwal' => $row->id]);
 
                 return '
                     <a href="' . $url . '" class="btn btn-sm btn-success">
@@ -166,7 +166,7 @@ class JadwalDataTable extends DataTable
         return $this->builder()
             ->setTableId('jadwal-guru-table')
             ->columns($this->getColumns())
-            ->ajax(route('jadwal.index')) // true memaksa HTTPS
+            ->ajax(route('jadwal.index', ['slug' => request()->route('slug')])) // true memaksa HTTPS
             ->dom('<"row mb-3"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6 text-end"f>>' .
                 '<"row"<"col-sm-12"tr>>' .
                 '<"row mt-3"<"col-sm-12 text-end d-flex flex-column align-items-end"<"mb-2"i>p>>')
