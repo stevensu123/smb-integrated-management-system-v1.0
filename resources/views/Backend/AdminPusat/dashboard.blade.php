@@ -44,6 +44,11 @@
         .branch-table td{font-size:11px}
     }
 
+    .section-heading-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:25px 0 15px!important;line-height:1.35}
+    .section-heading-stack .section-heading-title{display:block;color:#111;font:800 15px 'Manrope',sans-serif}
+    .section-heading-stack .section-sub{display:block;margin:0!important;color:#555!important;font-size:11px;font-weight:600}
+    body[data-theme="dark"] .section-heading-stack .section-heading-title{color:#f5f5f5!important}
+    body[data-theme="dark"] .section-heading-stack .section-sub{color:#bdbdbd!important}
 </style>
 <div class="dashboard-intro">
     <div class="intro-eyebrow"><i class="fas fa-landmark me-1"></i> Government control center</div>
@@ -52,7 +57,7 @@
     <div class="intro-date"><i class="far fa-calendar-alt"></i>{{ now()->translatedFormat('l, d F Y') }} <span style="opacity:.5">·</span> Portal pusat aktif</div>
 </div>
 
-<div class="section-heading">Ikhtisar sistem <span class="section-sub">Data agregat seluruh cabang</span></div>
+<div class="section-heading section-heading-stack"><span class="section-heading-title">Ikhtisar sistem</span><span class="section-sub">Data agregat seluruh cabang</span></div>
 <div class="row g-3">
     @foreach([
         ['Cabang aktif',$jumlah_cabang_aktif,'fa-building','green','Cabang berstatus aktif'],
