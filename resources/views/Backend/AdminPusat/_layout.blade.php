@@ -11,7 +11,9 @@
     <link rel="stylesheet" href="{{ asset('Admin_Dashboard/dist/css/adminlte.css') }}">
     <link rel="stylesheet" href="{{ asset('Admin_Dashboard/plugins/fontawesome-free/css/all.min.css') }}">
     <style>
-        :root{--navy:#142b27;--navy-2:#1c3b34;--green:#28634f;--gold:#d6ad62;--ink:#1d2c29;--muted:#71817b;--canvas:#f4f7f5;--line:#e5ece8}
+        :root{--navy:#142b27;--navy-2:#1c3b34;--green:#28634f;--gold:#d6ad62;--ink:#1d2c29;--muted:#71817b;--canvas:#f4f7f5;--surface:#fff;--surface-soft:#f8faf8;--line:#e5ece8;--shadow:0 12px 35px rgba(25,55,40,.07)}
+        body[data-theme='dark']{--ink:#e5eee8;--muted:#9aada2;--canvas:#111b18;--surface:#192722;--surface-soft:#203129;--line:#2c4036;--shadow:0 12px 35px rgba(0,0,0,.2)}
+        body[data-theme='dark'] .app-header,body[data-theme='dark'] .app-footer{background:var(--surface)!important;color:var(--muted)!important;border-color:var(--line)!important}body[data-theme='dark'] .topbar-title,body[data-theme='dark'] .app-footer strong{color:var(--ink)!important}body[data-theme='dark'] .btn-logout,body[data-theme='dark'] .appearance-trigger{background:var(--surface-soft);color:var(--ink);border-color:var(--line)}body[data-theme='dark'] .app-main{background:var(--canvas)!important}body[data-theme='dark'] .app-content .card,body[data-theme='dark'] .app-content .management-card,body[data-theme='dark'] .app-content .card-header,body[data-theme='dark'] .app-content .card-footer{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--line)!important}body[data-theme='dark'] .app-content .table{color:var(--ink)}body[data-theme='dark'] .app-content .table thead th{background:var(--surface-soft)!important;color:#a8b9ae!important;border-color:var(--line)!important}body[data-theme='dark'] .app-content .table td{border-color:var(--line)!important}body[data-theme='dark'] .app-content input,body[data-theme='dark'] .app-content select,body[data-theme='dark'] .app-content textarea{background:var(--surface-soft);color:var(--ink);border-color:var(--line)}body[data-theme='dark'] .app-content .text-muted{color:var(--muted)!important}body[data-theme='dark'] .app-content .management-card{box-shadow:var(--shadow)}
         *{box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:var(--canvas);color:var(--ink)}.app-wrapper{min-height:100vh}
         .app-sidebar{width:264px!important;background:linear-gradient(165deg,#142b27 0%,#19372f 58%,#10251f 100%)!important;box-shadow:8px 0 30px rgba(18,43,35,.08)!important}
         .sidebar-brand{height:78px!important;border-bottom:1px solid rgba(255,255,255,.09);display:flex;align-items:center;padding:0 22px!important}
@@ -29,6 +31,15 @@
         .app-main{margin-left:0!important;width:auto!important;min-width:0;min-height:calc(100vh - 126px);background:var(--canvas)}.app-content{padding:24px 30px 36px!important}.app-footer{margin-left:0!important;width:auto!important;background:#fff;border-top:1px solid var(--line);padding:17px 30px;color:#8a9892;font-size:11px}.app-footer strong{color:#52645c}
         .btn-logout{border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:#fff;color:#61716a;font-size:11px;font-weight:700}.btn-logout:hover{background:#f5f8f6;color:#18372e}
         .alert{border:0;border-radius:12px;box-shadow:0 5px 18px rgba(25,50,40,.05)}
+        .appearance-trigger{height:38px;width:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:#526b5d;display:grid;place-items:center;transition:.2s}.appearance-trigger:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(20,50,35,.1)}
+        .appearance-backdrop{position:fixed;inset:0;background:rgba(8,20,15,.25);z-index:1090;opacity:0;visibility:hidden;transition:.25s}.appearance-backdrop.open{opacity:1;visibility:visible}
+        .appearance-panel{position:fixed;right:0;top:0;height:100vh;width:min(370px,92vw);z-index:1100;background:var(--surface);color:var(--ink);box-shadow:-20px 0 60px rgba(0,0,0,.16);padding:26px;transform:translateX(105%);transition:transform .28s ease;overflow-y:auto}.appearance-panel.open{transform:translateX(0)}
+        .appearance-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}.appearance-head h3{font:800 18px 'Manrope',sans-serif;margin:0 0 5px}.appearance-head p{font-size:11px;color:var(--muted);margin:0}.appearance-close{border:0;background:transparent;color:var(--muted);font-size:18px}
+        .setting-label{font-size:12px;font-weight:800;margin:22px 0 10px}.setting-help{font-size:10px;color:var(--muted);margin-top:-5px;margin-bottom:12px}.theme-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.theme-option{border:1px solid var(--line);background:var(--surface-soft);border-radius:11px;padding:12px 6px;color:var(--ink);font-size:10px;font-weight:700}.theme-option i{display:block;font-size:16px;margin-bottom:7px}.theme-option.active{border-color:#6d9b7b;box-shadow:0 0 0 2px rgba(77,133,91,.13);color:var(--green)}body[data-theme='dark'] .theme-option.active{color:#a7d4b3}
+        .accent-options{display:flex;gap:10px;flex-wrap:wrap}.accent-swatch{width:29px;height:29px;border-radius:50%;border:3px solid var(--surface);outline:1px solid var(--line);cursor:pointer}.accent-swatch.active{outline:2px solid var(--ink)}.accent-green{background:#28634f}.accent-blue{background:#2865a8}.accent-violet{background:#7256a5}.accent-teal{background:#168477}.accent-amber{background:#b77a28}
+        .setting-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px;font-weight:700}.setting-row small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+        .setting-switch{appearance:none;width:39px;height:22px;border-radius:20px;background:#c5d0c8;position:relative;cursor:pointer;transition:.2s;flex:0 0 auto}.setting-switch:checked{background:var(--green)}.setting-switch:after{content:'';position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s;box-shadow:0 1px 4px #0002}.setting-switch:checked:after{transform:translateX(17px)}
+        @media(max-width:575px){.topbar-kicker{display:none}.topbar-title{font-size:12px}.app-header{padding:0 12px!important}.appearance-trigger{height:34px;width:34px}.topbar-user{padding-left:9px}.app-header .ms-auto{gap:8px!important}}
         @media(max-width:991.98px){.app-header,.app-main,.app-footer{margin-left:0!important;width:auto!important;}.app-header{height:66px;padding:0 17px!important}.app-content{padding:18px 16px 28px!important}.app-sidebar{width:264px!important;transform:translateX(-264px);z-index:1050}.sidebar-open .app-sidebar{transform:translateX(0)}}
     </style>
     @stack('css')
@@ -75,6 +86,7 @@
             <div><div class="topbar-kicker">SMB Integrated Management</div><div class="topbar-title">@yield('judul', 'Admin Pusat')</div></div>
         </div>
         <div class="ms-auto d-flex align-items-center" style="gap:18px">
+            <button type="button" class="appearance-trigger" id="openAppearance" aria-label="Pengaturan tampilan" title="Pengaturan tampilan"><i class="fas fa-sliders-h"></i></button>
             <div class="topbar-user">
                 <span class="user-avatar">{{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}</span>
                 <div class="d-none d-sm-block"><div style="font-size:11px;font-weight:800;color:#263a32">{{ auth()->user()->name ?? 'Administrator' }}</div><div style="font-size:10px;color:#8a9992">Administrator Pusat</div></div>
@@ -93,7 +105,59 @@
     </main>
     <footer class="app-footer"><strong>SMB Integrated Management System</strong><span class="float-end d-none d-sm-inline">Government Control Center · © {{ date('Y') }}</span></footer>
 </div>
+<div class="appearance-backdrop" id="appearanceBackdrop"></div>
+<aside class="appearance-panel" id="appearancePanel" aria-label="Pengaturan tampilan" aria-hidden="true">
+    <div class="appearance-head"><div><h3>Pengaturan tampilan</h3><p>Atur suasana kerja portal Admin Pusat.</p></div><button class="appearance-close" id="closeAppearance" aria-label="Tutup"><i class="fas fa-times"></i></button></div>
+    <div class="setting-label">Mode tampilan</div><div class="setting-help">Pilih tema yang nyaman untuk aktivitas Anda.</div>
+    <div class="theme-options">
+        <button class="theme-option" data-theme-choice="light"><i class="fas fa-sun"></i>Terang</button>
+        <button class="theme-option" data-theme-choice="dark"><i class="fas fa-moon"></i>Gelap</button>
+        <button class="theme-option" data-theme-choice="system"><i class="fas fa-desktop"></i>Sistem</button>
+    </div>
+    <div class="setting-label">Warna aksen</div><div class="setting-help">Warna aksen digunakan pada elemen interaktif.</div>
+    <div class="accent-options">
+        <button class="accent-swatch accent-green active" data-accent="#28634f" aria-label="Forest green"></button>
+        <button class="accent-swatch accent-blue" data-accent="#2865a8" aria-label="Ocean blue"></button>
+        <button class="accent-swatch accent-violet" data-accent="#7256a5" aria-label="Royal violet"></button>
+        <button class="accent-swatch accent-teal" data-accent="#168477" aria-label="Teal"></button>
+        <button class="accent-swatch accent-amber" data-accent="#b77a28" aria-label="Amber"></button>
+    </div>
+    <div class="setting-label">Preferensi workspace</div>
+    <div class="setting-row"><div>Animasi antarmuka<small>Transisi halus saat membuka panel.</small></div><input class="setting-switch" type="checkbox" id="motionSetting" checked></div>
+    <div class="setting-row"><div>Sidebar selalu gelap<small>Menjaga navigasi tetap kontras.</small></div><input class="setting-switch" type="checkbox" id="sidebarSetting" checked></div>
+    <button type="button" id="resetAppearance" class="btn btn-block mt-4" style="border:1px solid var(--line);border-radius:10px;color:var(--ink);font-size:11px;font-weight:700;padding:10px"><i class="fas fa-undo me-2"></i> Kembalikan pengaturan awal</button>
+</aside>
 <script src="{{ asset('Admin_Dashboard/dist/js/adminlte.js') }}"></script>
+<script>
+(function(){
+    const body=document.body,panel=document.getElementById('appearancePanel'),backdrop=document.getElementById('appearanceBackdrop');
+    const themeButtons=[...document.querySelectorAll('[data-theme-choice]')],accentButtons=[...document.querySelectorAll('[data-accent]')];
+    const motion=document.getElementById('motionSetting'),sidebar=document.getElementById('sidebarSetting');
+    const saved=(key,fallback)=>{try{return localStorage.getItem(key)||fallback}catch(e){return fallback}};
+    function applyTheme(mode){
+        const actual=mode==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):mode;
+        body.dataset.theme=actual;localStorage.setItem('smb-pusat-theme-mode',mode);
+        themeButtons.forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===mode));
+    }
+    function applyAccent(color){document.documentElement.style.setProperty('--green',color);document.documentElement.style.setProperty('--accent',color);localStorage.setItem('smb-pusat-accent',color);accentButtons.forEach(b=>b.classList.toggle('active',b.dataset.accent===color))}
+    function open(){panel.classList.add('open');backdrop.classList.add('open');panel.setAttribute('aria-hidden','false')}
+    function close(){panel.classList.remove('open');backdrop.classList.remove('open');panel.setAttribute('aria-hidden','true')}
+    document.getElementById('openAppearance').addEventListener('click',open);document.getElementById('closeAppearance').addEventListener('click',close);backdrop.addEventListener('click',close);
+    themeButtons.forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.themeChoice)));
+    accentButtons.forEach(b=>b.addEventListener('click',()=>applyAccent(b.dataset.accent)));
+    motion.checked=saved('smb-pusat-motion','on')==='on';motion.addEventListener('change',()=>{localStorage.setItem('smb-pusat-motion',motion.checked?'on':'off');body.classList.toggle('no-motion',!motion.checked)});
+    sidebar.checked=saved('smb-pusat-sidebar','on')==='on';sidebar.addEventListener('change',()=>{localStorage.setItem('smb-pusat-sidebar',sidebar.checked?'on':'off');document.querySelector('.app-sidebar').style.background=sidebar.checked?'linear-gradient(165deg,#142b27 0%,#19372f 58%,#10251f 100%)':'var(--surface)'});
+    document.getElementById('resetAppearance').addEventListener('click',()=>{applyTheme('light');applyAccent('#28634f');motion.checked=true;sidebar.checked=true;localStorage.setItem('smb-pusat-motion','on');localStorage.setItem('smb-pusat-sidebar','on');document.querySelector('.app-sidebar').style.background='';body.classList.remove('no-motion')});
+    applyTheme(saved('smb-pusat-theme-mode','light'));applyAccent(saved('smb-pusat-accent','#28634f'));
+    body.classList.toggle('no-motion',!motion.checked);
+    if(!sidebar.checked)document.querySelector('.app-sidebar').style.background='var(--surface)';
+    if(window.matchMedia){const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener?.('change',()=>{if(saved('smb-pusat-theme-mode','light')==='system')applyTheme('system')})}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
+@stack('scripts')
+</body>
+</html>
 @stack('scripts')
 </body>
 </html>
