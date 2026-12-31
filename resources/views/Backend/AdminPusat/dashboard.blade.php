@@ -44,7 +44,7 @@
         .branch-table td{font-size:11px}
     }
 
-    .section-heading-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin:25px 0 15px!important;line-height:1.35}
+    .section-heading-stack{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:7px!important;margin:28px 0 18px!important;line-height:1.45!important;min-height:48px!important;width:100%!important}.section-heading-stack .section-heading-title{font-size:16px!important;line-height:1.35!important}.section-heading-stack .section-sub{font-size:12px!important;line-height:1.45!important}
     .section-heading-stack .section-heading-title{display:block;color:#111;font:800 15px 'Manrope',sans-serif}
     .section-heading-stack .section-sub{display:block;margin:0!important;color:#555!important;font-size:11px;font-weight:600}
     body[data-theme="dark"] .section-heading-stack .section-heading-title{color:#f5f5f5!important}
