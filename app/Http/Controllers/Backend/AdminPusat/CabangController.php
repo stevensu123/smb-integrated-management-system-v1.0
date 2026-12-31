@@ -28,7 +28,8 @@ class CabangController extends Controller
     public function data(Request $request)
     {
         $query = Cabang::query()->withCount('keanggotaanPengguna')
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')->toString()));
+            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')->toString()))
+            ->when($request->filled('registered_days'), fn ($q) => $q->where('created_at', '>=', now()->subDays((int) $request->input('registered_days'))));
 
         return DataTables::eloquent($query)
             ->filter(function ($query) use ($request) {
@@ -42,9 +43,12 @@ class CabangController extends Controller
                     });
                 }
             })
+            ->addColumn('select', fn (Cabang $cabang) => '<input type="checkbox" class="branch-check" value="'.(int) $cabang->id.'" aria-label="Pilih cabang '.e($cabang->nama_cabang).'">')
+            ->addColumn('nama_plain', fn (Cabang $cabang) => $cabang->nama_cabang)
             ->addColumn('nama_tampilan', function (Cabang $cabang) {
                 return '<div class="branch-cell"><span class="branch-avatar"><i class="fas fa-school"></i></span><span><strong>'.e($cabang->nama_cabang).'</strong><small>'.e($cabang->kode_cabang).'</small></span></div>';
             })
+            ->addColumn('tanggal_daftar', fn (Cabang $cabang) => $cabang->created_at?->format('d M Y') ?? '—')
             ->editColumn('slug', fn (Cabang $cabang) => '<span class="slug-pill">'.e($cabang->slug).'</span>')
             ->editColumn('kota', fn (Cabang $cabang) => e($cabang->kota ?: '—'))
             ->editColumn('keanggotaan_pengguna_count', fn (Cabang $cabang) => '<span class="account-count"><i class="fas fa-users"></i> '.(int) $cabang->keanggotaan_pengguna_count.'</span>')
@@ -59,7 +63,7 @@ class CabangController extends Controller
                 $label = $cabang->status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan';
                 return '<div class="table-actions"><a class="table-action edit" href="'.$edit.'" title="Ubah cabang" aria-label="Ubah cabang"><i class="fas fa-pen"></i></a><form method="POST" action="'.$statusUrl.'">'.csrf_field().'<input type="hidden" name="_method" value="PATCH"><input type="hidden" name="status" value="'.$next.'"><button class="table-action toggle" type="submit" title="'.$label.'" aria-label="'.$label.'"><i class="fas fa-power-off"></i></button></form></div>';
             })
-            ->rawColumns(['nama_tampilan', 'slug', 'keanggotaan_pengguna_count', 'status_label', 'aksi'])
+            ->rawColumns(['select', 'nama_tampilan', 'slug', 'keanggotaan_pengguna_count', 'status_label', 'aksi'])
             ->toJson();
     }
 
