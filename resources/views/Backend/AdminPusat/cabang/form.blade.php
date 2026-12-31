@@ -210,13 +210,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const joinedDateInput = document.getElementById('tanggal_bergabung');
     if (joinedDateInput) {
         joinedDateInput.addEventListener('input', function () {
-            const digits = this.value.replace(/\\D/g, '').slice(0, 8);
+            const digits = this.value.replace(/\D/g, '').slice(0, 8);
             this.value = digits.length > 4
                 ? digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4)
                 : digits.length > 2 ? digits.slice(0, 2) + '/' + digits.slice(2) : digits;
         });
         joinedDateInput.addEventListener('blur', function () {
-            const match = this.value.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);
+            const match = this.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
             if (!this.value || (match && Number(match[1]) >= 1 && Number(match[1]) <= 31 && Number(match[2]) >= 1 && Number(match[2]) <= 12 && Number(match[3]) >= 1900)) return;
             this.setCustomValidity('Gunakan format tanggal DD/MM/YYYY yang valid.');
         });
@@ -225,7 +225,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     form.addEventListener('submit', function (event) {
         if (!joinedDateInput || !joinedDateInput.value) return;
-        const match = joinedDateInput.value.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);
+        const match = joinedDateInput.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
         if (!match) {
             event.preventDefault();
             joinedDateInput.setCustomValidity('Gunakan format tanggal DD/MM/YYYY.');
