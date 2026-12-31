@@ -39,7 +39,7 @@ class JadwalSayaDataTable extends DataTable
             if ($user->hasRole('guru')) {
                 // tombol hanya untuk guru di hari H
                 if ($row->tanggal == now()->toDateString() && !$row->materiAjar()->exists()) {
-                    return '<a href="' . route('jadwal.mulai', $row->id) . '" 
+                    return '<a href="' . route('jadwal.mulai', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'id' => $row->id]) . '" 
                         class="btn btn-sm btn-success">Mulai Mengajar</a>';
                 }
                 if ($row->materiAjar()->exists()) {
@@ -48,7 +48,7 @@ class JadwalSayaDataTable extends DataTable
             }
 
             if ($user->hasRole('superadmin')) {
-                return '<a href="' . route('jadwal.detail', $row->id) . '" 
+                return '<a href="' . route('jadwal.detail', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'id' => $row->id]) . '" 
                     class="btn btn-sm btn-info">Lihat Detail</a>';
             }
 
@@ -96,7 +96,7 @@ class JadwalSayaDataTable extends DataTable
         return $this->builder()
             ->setTableId('jadwalsaya-table')
             ->columns($this->getColumns())
-            ->ajax(route('jadwal-saya')) // true memaksa HTTPS
+            ->ajax(route('jadwal-saya', ['slug' => request()->route('slug')])) // true memaksa HTTPS
 
             ->orderBy(1)
             ->selectStyleSingle()
