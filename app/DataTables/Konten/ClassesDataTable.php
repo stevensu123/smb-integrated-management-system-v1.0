@@ -49,7 +49,7 @@ class ClassesDataTable extends BaseDataTables
         ->addColumn('action', function ($row) {
             return '
                 <div class="d-flex gap-1 justify-content-center">
-                    <a href="' . route('classes.edit', $row->id) . '"
+                    <a href="' . route('classes.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'class' => $row->id]) . '"
                        class="btn btn-warning btn-sm">
                         <i class="bi bi-pencil"></i> Edit
                     </a>
@@ -79,7 +79,7 @@ class ClassesDataTable extends BaseDataTables
 
     protected function ajaxRoute(): string
     {
-        return route('classes.index');
+        return route('classes.index', ['slug' => request()->route('slug')]);
     }
 
     protected function columns(): array
