@@ -14,6 +14,36 @@
     .quick-link{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #edf1ee;border-radius:10px;color:#34373a;text-decoration:none!important;transition:.2s}.quick-link:hover{border-color:#cbdccf;background:#f8fbf8;color:#202124;transform:translateY(-1px)}.quick-icon{width:32px;height:32px;border-radius:9px;background:#eeeeee;display:grid;place-items:center;color:#42464b;font-size:12px}.quick-link strong{display:block;font-size:10px}.quick-link small{display:block;font-size:9px;color:#99a59e;margin-top:2px}.quick-arrow{margin-left:auto;color:#aab5ae;font-size:10px}
     .activity-empty{padding:27px 18px;text-align:center;color:#9aa69f;font-size:10px}.activity-empty i{display:block;font-size:23px;color:#c5d2c9;margin-bottom:9px}.activity-item{display:flex;gap:11px;padding:14px 18px;border-bottom:1px solid #f0f3f1}.activity-dot{width:29px;height:29px;flex:0 0 29px;border-radius:9px;background:#eeeeee;color:#4b5055;display:grid;place-items:center;font-size:11px}.activity-title{font-size:10px;font-weight:800;color:#3a4e43}.activity-meta{font-size:9px;color:#9aa69f;margin-top:4px}
     @media(max-width:767px){.dashboard-intro{padding:22px}.intro-title{font-size:20px}.metric-card{padding:14px}.metric-value{font-size:22px}.branch-table th,.branch-table td{padding:11px 12px}}
+
+    /* Readability pass: stronger typography contrast and comfortable sizing */
+    .section-heading{color:#111!important;font-size:14px;font-weight:800}
+    .section-sub{color:#555!important;font-size:11px;font-weight:600}
+    .metric-label{color:#292929!important;font-size:11px;font-weight:800;line-height:1.45}
+    .metric-value{color:#111!important;font-size:27px;font-weight:800}
+    .metric-foot{color:#555!important;font-size:10px;font-weight:500;line-height:1.5}
+    .panel-title{color:#111!important;font-size:13px;font-weight:800}
+    .panel-caption{color:#555!important;font-size:10px;font-weight:500}
+    .branch-table th{color:#444!important;font-size:10px;font-weight:800}
+    .branch-table td{color:#292929!important;font-size:12px;font-weight:500}
+    .branch-name{color:#111!important;font-size:12px;font-weight:800}
+    .branch-code{color:#555!important;font-size:10px;font-weight:500}
+    .status-pill{color:#222!important;font-size:10px;font-weight:800}
+    .quick-link{color:#111!important}
+    .quick-link strong{color:#111!important;font-size:11px;font-weight:800}
+    .quick-link small{color:#555!important;font-size:10px;font-weight:500}
+    .quick-arrow{color:#555!important}
+    .activity-empty{color:#555!important;font-size:11px;font-weight:500}
+    .activity-empty i{color:#777!important}
+    .activity-title{color:#171717!important;font-size:11px;font-weight:800}
+    .activity-meta{color:#555!important;font-size:10px;font-weight:500}
+    .dashboard-intro .intro-copy{color:#f5f5f5!important}
+    @media(max-width:767px){
+        .section-heading{font-size:13px}
+        .metric-label{font-size:10px}
+        .metric-foot{font-size:9px}
+        .branch-table td{font-size:11px}
+    }
+
 </style>
 <div class="dashboard-intro">
     <div class="intro-eyebrow"><i class="fas fa-landmark me-1"></i> Government control center</div>
