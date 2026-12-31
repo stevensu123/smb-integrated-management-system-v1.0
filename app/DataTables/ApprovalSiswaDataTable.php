@@ -69,7 +69,7 @@ class ApprovalSiswaDataTable extends DataTable
         return $this->builder()
             ->setTableId('approval-siswa-table')
             ->columns($this->getColumns())
-            ->ajax(route('student.approval'))
+            ->ajax(route('student.approval', ['slug' => request()->route('slug')]))
             ->dom('<"row mb-3"<"col-sm-12 col-md-6 custom-buttons"><"col-sm-12 col-md-6 text-end"f>>' .
      '<"row"<"col-sm-12"tr>>' .
      '<"row mt-3"<"col-sm-12 text-end d-flex flex-column align-items-end"<"mb-2"i>p>>')
