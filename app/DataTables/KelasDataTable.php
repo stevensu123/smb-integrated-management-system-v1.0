@@ -35,7 +35,7 @@ class KelasDataTable extends DataTable
                     : '<span class="badge bg-danger">Non-Active</span>';
             })
             ->addColumn('action', function ($row) {
-                $editUrl = route('kelas.edit', $row->id); // Ganti 'kelas.edit' sesuai dengan nama route Anda
+                $editUrl = route('kelas.edit', ['slug' => request()->route('slug', ['slug' => request()->route('slug')]), 'kelas' => $row->id]); // Ganti 'kelas.edit' sesuai dengan nama route Anda
                 return '
                 <div class="d-inline-flex gap-1">
                                     <button 
@@ -77,7 +77,7 @@ class KelasDataTable extends DataTable
         return $this->builder()
             ->setTableId('kelas-table')
             ->columns($this->getColumns())
-            ->ajax(route('kelas.index')) // true memaksa HTTPS
+            ->ajax(route('kelas.index', ['slug' => request()->route('slug')])) // true memaksa HTTPS
             ->dom('<"row mb-3"<"col-sm-12 col-md-6"B><"col-sm-12 col-md-6 text-end"f>>' .
                 '<"row"<"col-sm-12"tr>>' .
                 '<"row mt-3"<"col-sm-12 text-end d-flex flex-column align-items-end"<"mb-2"i>p>>')
