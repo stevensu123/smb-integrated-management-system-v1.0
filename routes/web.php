@@ -120,7 +120,7 @@ if (app()->environment('local')) {
 */
 
 Route::prefix('{slug}')
-    ->where(['slug' => '^(?!pusat$)[A-Za-z0-9-]+
+    ->where(['slug' => '^(?!pusat$)[A-Za-z0-9-]+$'])
     ->middleware(['auth', 'keanggotaan.cabang'])
     ->group(function () {
 
