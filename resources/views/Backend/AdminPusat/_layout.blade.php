@@ -396,9 +396,7 @@
                 <div class="sidebar-section">MANAJEMEN CABANG</div>
                 <ul class="nav sidebar-menu flex-column" role="menu">
                     <li class="nav-item"><a href="{{ route('pusat.cabang.index') }}" class="nav-link {{ request()->routeIs('pusat.cabang.*') && !request()->routeIs('pusat.cabang.create') ? 'active' : '' }}"><i class="nav-icon fas fa-building"></i><p>Data cabang</p></a></li>
-                    <li class="nav-item"><a href="{{ route('pusat.cabang.create') }}" class="nav-link {{ request()->routeIs('pusat.cabang.create') ? 'active' : '' }}"><i class="nav-icon fas fa-plus-circle"></i><p>Tambah cabang</p></a></li>
                     <li class="nav-item"><a href="{{ route('pusat.pengguna.index') }}" class="nav-link {{ request()->routeIs('pusat.pengguna.index') ? 'active' : '' }}"><i class="nav-icon fas fa-users"></i><p>Pengguna cabang</p></a></li>
-                    <li class="nav-item"><a href="{{ route('pusat.pengguna.create') }}" class="nav-link {{ request()->routeIs('pusat.pengguna.create') ? 'active' : '' }}"><i class="nav-icon fas fa-user-plus"></i><p>Tambah pengguna</p></a></li>
                 </ul>
                 <div class="sidebar-section">PELAPORAN & PENGAWASAN</div>
                 <ul class="nav sidebar-menu flex-column" role="menu">
