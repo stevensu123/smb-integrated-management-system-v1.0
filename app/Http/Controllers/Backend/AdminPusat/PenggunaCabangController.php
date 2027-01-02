@@ -142,7 +142,7 @@ class PenggunaCabangController extends Controller
 
         return view('Backend.AdminPusat.pengguna.edit', [
             'anggota' => $keanggotaan,
-            'daftar_cabang' => Cabang::where('status', 'aktif')->orWhereKey($keanggotaan->cabang_id)->orderBy('nama_cabang')->get(),
+            'daftar_cabang' => Cabang::where(function ($query) use ($keanggotaan) { $query->where('status', 'aktif')->orWhere('id', $keanggotaan->cabang_id); })->orderBy('nama_cabang')->get(),
             'daftar_peran' => $daftarPeran,
         ]);
     }
