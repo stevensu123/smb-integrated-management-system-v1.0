@@ -20,6 +20,55 @@ class PenggunaCabangController extends Controller
 {
     public function index(Request $request)
     {
+        if ($request->ajax() && $request->boolean('users')) {
+            $cabangId = $request->integer('cabang_id');
+            abort_unless($cabangId > 0 && Cabang::whereKey($cabangId)->exists(), 404);
+
+            $query = KeanggotaanPengguna::query()
+                ->with('pengguna')
+                ->where('cabang_id', $cabangId)
+                ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')->toString()));
+
+            return DataTables::eloquent($query)
+                ->filter(function ($query) use ($request) {
+                    $term = trim((string) $request->input('search.value', ''));
+                    if ($term !== '') {
+                        $query->whereHas('pengguna', fn ($user) => $user
+                            ->where('name', 'like', "%{$term}%")
+                            ->orWhere('username', 'like', "%{$term}%")
+                            ->orWhere('email', 'like', "%{$term}%"));
+                    }
+                })
+                ->addColumn('pengguna_html', function (KeanggotaanPengguna $anggota) {
+                    $nama = $anggota->pengguna?->name ?? 'Pengguna tidak tersedia';
+                    $username = $anggota->pengguna?->username ?? '-';
+                    $email = $anggota->pengguna?->email ?? 'Email tidak tersedia';
+                    $initial = mb_strtoupper(mb_substr($nama, 0, 1));
+                    return '<div class="uc-person"><span class="uc-avatar">'.e($initial).'</span><span><strong>'.e($nama).'</strong><small>@'.e($username).' · '.e($email).'</small></span></div>';
+                })
+                ->addColumn('peran_html', fn (KeanggotaanPengguna $anggota) => '<span class="uc-pill">'.e($anggota->peran_cabang).'</span>')
+                ->addColumn('status_html', function (KeanggotaanPengguna $anggota) {
+                    $state = strtolower((string) $anggota->status);
+                    $class = $state === 'aktif' ? 'active' : ($state === 'nonaktif' ? 'inactive' : 'other');
+                    return '<span class="uc-status '.$class.'">'.e($anggota->status).'</span>';
+                })
+                ->addColumn('tanggal_html', fn (KeanggotaanPengguna $anggota) => e($anggota->ditetapkan_pada?->format('d/m/Y') ?? '—'))
+                ->addColumn('aksi_html', function (KeanggotaanPengguna $anggota) {
+                    $state = strtolower((string) $anggota->status);
+                    $next = $state === 'aktif' ? 'nonaktif' : 'aktif';
+                    $label = $state === 'aktif' ? 'Nonaktifkan' : 'Aktifkan';
+                    $url = route('pusat.pengguna.status', $anggota);
+                    $token = csrf_token();
+                    return '<form method="POST" action="'.e($url).'" class="uc-status-form">'
+                        .'<input type="hidden" name="_token" value="'.e($token).'">'
+                        .'<input type="hidden" name="_method" value="PATCH">'
+                        .'<input type="hidden" name="status" value="'.e($next).'">'
+                        .'<button class="uc-action" type="submit"><i class="fas fa-exchange-alt me-1"></i> '.e($label).'</button></form>';
+                })
+                ->rawColumns(['pengguna_html', 'peran_html', 'status_html', 'aksi_html'])
+                ->toJson();
+        }
+
         if ($request->ajax() && $request->boolean('grid')) {
             $query = Cabang::query()->withCount(['keanggotaanPengguna as total_pengguna'])
                 ->when($request->filled('status_cabang'), fn ($q) => $q->where('status', $request->string('status_cabang')->toString()));
@@ -55,19 +104,7 @@ class PenggunaCabangController extends Controller
 
         if ($request->filled('cabang_id')) {
             $cabangDipilih = Cabang::findOrFail($request->integer('cabang_id'));
-            $pengguna = KeanggotaanPengguna::with(['pengguna', 'cabang'])
-                ->where('cabang_id', $cabangDipilih->id)
-                ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')->toString()))
-                ->when($request->filled('q'), function ($q) use ($request) {
-                    $term = trim($request->string('q')->toString());
-                    $q->whereHas('pengguna', fn ($user) => $user
-                        ->where('name', 'like', "%{$term}%")
-                        ->orWhere('username', 'like', "%{$term}%")
-                        ->orWhere('email', 'like', "%{$term}%"));
-                })
-                ->latest()
-                ->paginate(10)
-                ->withQueryString();
+            $pengguna = KeanggotaanPengguna::where('cabang_id', $cabangDipilih->id)->count();
         }
 
         return view('Backend.AdminPusat.pengguna.index', [
