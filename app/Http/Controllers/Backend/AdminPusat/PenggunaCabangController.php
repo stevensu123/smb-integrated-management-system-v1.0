@@ -133,8 +133,11 @@ class PenggunaCabangController extends Controller
         $keanggotaan->load(['pengguna.profilAdministrator', 'cabang']);
         $daftarPeran = Role::query()
             ->where('guard_name', 'web')
-            ->whereIn('name', ['AdminPusat', 'AdminCabang'])
-            ->orderByRaw("CASE WHEN name = 'AdminPusat' THEN 0 ELSE 1 END")
+            ->where(function ($query) use ($keanggotaan) {
+                $query->whereIn('name', ['AdminPusat', 'AdminCabang'])
+                    ->orWhere('name', $keanggotaan->peran_cabang);
+            })
+            ->orderBy('name')
             ->get(['id', 'name']);
 
         return view('Backend.AdminPusat.pengguna.edit', [
@@ -151,7 +154,10 @@ class PenggunaCabangController extends Controller
         abort_unless($user, 404);
 
         $allowedRoles = Role::query()->where('guard_name', 'web')
-            ->whereIn('name', ['AdminPusat', 'AdminCabang'])->pluck('name')->all();
+            ->where(function ($query) use ($keanggotaan) {
+                $query->whereIn('name', ['AdminPusat', 'AdminCabang'])
+                    ->orWhere('name', $keanggotaan->peran_cabang);
+            })->pluck('name')->all();
 
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
@@ -159,7 +165,7 @@ class PenggunaCabangController extends Controller
             'email' => ['nullable', 'email', 'max:180', Rule::unique('users', 'email')->ignore($user->id)],
             'password' => ['nullable', 'string', 'min:14', 'confirmed'],
             'peran_cabang' => ['required', Rule::in($allowedRoles)],
-            'cabang_id' => [Rule::requiredIf(fn () => $request->input('peran_cabang') === 'AdminCabang'), 'nullable', 'exists:cabang_smb,id'],
+            'cabang_id' => [Rule::requiredIf(fn () => $request->input('peran_cabang') !== 'AdminPusat'), 'nullable', 'exists:cabang_smb,id'],
             'nama_lengkap' => ['required', 'string', 'max:150'],
             'no_hp' => ['nullable', 'string', 'max:30'],
             'alamat' => ['nullable', 'string', 'max:2000'],
@@ -187,10 +193,10 @@ class PenggunaCabangController extends Controller
                 'tanggal_mulai_bertugas' => $data['tanggal_mulai_bertugas'] ?? null,
             ]);
 
-            if ($data['peran_cabang'] === 'AdminCabang') {
-                $keanggotaan->update(['cabang_id' => $data['cabang_id'], 'peran_cabang' => 'AdminCabang']);
-            } else {
+            if ($data['peran_cabang'] === 'AdminPusat') {
                 $keanggotaan->delete();
+            } else {
+                $keanggotaan->update(['cabang_id' => $data['cabang_id'], 'peran_cabang' => $data['peran_cabang']]);
             }
         });
 
