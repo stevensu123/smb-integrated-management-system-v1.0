@@ -75,33 +75,22 @@ body[data-theme="dark"] .uc-grid-datatable .dataTables_paginate .pagination .pag
 @else
     <section class="uc-panel">
         <div class="uc-panel-head">
-            <div><h2><i class="fas fa-building me-2" style="color:#28634f"></i>{{ $cabang_dipilih->nama_cabang }}</h2><p>{{ $cabang_dipilih->kode_cabang }} · {{ $pengguna_cabang->total() }} pengguna sesuai filter</p></div>
+            <div><h2><i class="fas fa-building me-2" style="color:#28634f"></i>{{ $cabang_dipilih->nama_cabang }}</h2><p>{{ $cabang_dipilih->kode_cabang }} · {{ $pengguna_cabang }} pengguna terdaftar</p></div>
             <div class="d-flex gap-2 flex-wrap"><a class="uc-btn uc-btn-outline" href="{{ route('pusat.pengguna.index') }}"><i class="fas fa-arrow-left"></i> Semua cabang</a><a class="uc-btn uc-btn-primary" href="{{ route('pusat.pengguna.create',['cabang_id'=>$cabang_dipilih->id]) }}"><i class="fas fa-plus"></i> Tambah pengguna</a></div>
         </div>
-        <form class="uc-toolbar" method="GET" action="{{ route('pusat.pengguna.index') }}">
-            <input type="hidden" name="cabang_id" value="{{ $cabang_dipilih->id }}">
-            <input class="uc-search" type="search" name="q" value="{{ request('q') }}" placeholder="Cari nama, username, atau email...">
-            <select class="uc-select" name="status"><option value="">Semua status</option><option value="aktif" @selected(request('status')==='aktif')>Aktif</option><option value="nonaktif" @selected(request('status')==='nonaktif')>Nonaktif</option><option value="ditangguhkan" @selected(request('status')==='ditangguhkan')>Ditangguhkan</option></select>
-            <button class="uc-btn uc-btn-outline" type="submit"><i class="fas fa-filter"></i> Filter</button>
-        </form>
-        <div class="uc-table-wrap"><table class="uc-table">
-            <thead><tr><th>Pengguna</th><th>Peran</th><th>Status akses</th><th>Tanggal ditetapkan</th><th>Aksi</th></tr></thead>
-            <tbody>
-            @forelse($pengguna_cabang as $anggota)
-                @php($state = strtolower($anggota->status))
-                <tr>
-                    <td><div class="uc-person"><span class="uc-avatar">{{ strtoupper(substr($anggota->pengguna?->name ?? '?',0,1)) }}</span><span><strong>{{ $anggota->pengguna?->name ?? 'Pengguna tidak tersedia' }}</strong><small>{{ '@'.($anggota->pengguna?->username ?? '-') }} · {{ $anggota->pengguna?->email ?? 'Email tidak tersedia' }}</small></span></div></td>
-                    <td><span class="uc-pill">{{ $anggota->peran_cabang }}</span></td>
-                    <td><span class="uc-status {{ $state==='aktif'?'active':($state==='nonaktif'?'inactive':'other') }}">{{ $anggota->status }}</span></td>
-                    <td>{{ $anggota->ditetapkan_pada?->format('d/m/Y') ?? '—' }}</td>
-                    <td><form method="POST" action="{{ route('pusat.pengguna.status',$anggota) }}">@csrf @method('PATCH')<input type="hidden" name="status" value="{{ $state==='aktif'?'nonaktif':'aktif' }}"><button class="uc-action" type="submit"><i class="fas fa-exchange-alt me-1"></i> {{ $state==='aktif'?'Nonaktifkan':'Aktifkan' }}</button></form></td>
-                </tr>
-            @empty
-                <tr><td colspan="5" class="uc-empty">Belum ada pengguna pada cabang ini atau tidak ada hasil yang cocok.</td></tr>
-            @endforelse
-            </tbody>
-        </table></div>
-        <div class="uc-foot"><span>Menampilkan {{ $pengguna_cabang->firstItem() ?? 0 }}–{{ $pengguna_cabang->lastItem() ?? 0 }} dari {{ $pengguna_cabang->total() }} pengguna</span>{{ $pengguna_cabang->links('pagination::bootstrap-5') }}</div>
+        <div class="uc-toolbar">
+            <input id="ucUserSearch" class="uc-search" type="search" placeholder="Cari nama, username, atau email...">
+            <select id="ucUserStatus" class="uc-select">
+                <option value="">Semua status</option><option value="aktif">Aktif</option><option value="nonaktif">Nonaktif</option><option value="ditangguhkan">Ditangguhkan</option>
+            </select>
+            <button id="ucUserReset" class="uc-btn uc-btn-outline" type="button"><i class="fas fa-rotate-left"></i> Reset</button>
+        </div>
+        <div class="uc-table-wrap">
+            <table id="ucUserTable" class="uc-table w-100">
+                <thead><tr><th>Pengguna</th><th>Peran</th><th>Status akses</th><th>Tanggal ditetapkan</th><th>Aksi</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
     </section>
 @endif
 @endsection
@@ -128,6 +117,38 @@ document.addEventListener('DOMContentLoaded',function(){
     document.getElementById('ucBranchFilter').addEventListener('click',()=>table.ajax.reload());
     document.getElementById('ucBranchStatus').addEventListener('change',()=>table.ajax.reload());
     document.getElementById('ucBranchReset').addEventListener('click',function(){document.getElementById('ucBranchSearch').value='';document.getElementById('ucBranchStatus').value='';table.search('').ajax.reload();});
+
+    const userTableElement=document.getElementById('ucUserTable');
+    if(userTableElement){
+        const userTable=jQuery(userTableElement).DataTable({
+            processing:true,serverSide:true,searching:true,ordering:false,autoWidth:false,pageLength:10,
+            lengthMenu:[[10,25,50,100],[10,25,50,100]],
+            ajax:{url:@json(route('pusat.pengguna.daftar-data')),data:function(d){
+                d.users=1;
+                d.cabang_id=@json($cabang_dipilih?->id);
+                d.status=document.getElementById('ucUserStatus').value;
+            }},
+            columns:[
+                {data:'pengguna_html',name:'pengguna_html',orderable:false,searchable:false},
+                {data:'peran_html',name:'peran_html',orderable:false,searchable:false},
+                {data:'status_html',name:'status_html',orderable:false,searchable:false},
+                {data:'tanggal_html',name:'tanggal_html',orderable:false,searchable:false},
+                {data:'aksi_html',name:'aksi_html',orderable:false,searchable:false}
+            ],
+            language:{processing:'Memuat pengguna...',lengthMenu:'Tampilkan _MENU_ pengguna',zeroRecords:'Pengguna tidak ditemukan',info:'Menampilkan _START_–_END_ dari _TOTAL_ pengguna',infoEmpty:'Belum ada pengguna',infoFiltered:'(dari _MAX_ pengguna)',paginate:{first:'Awal',last:'Akhir',next:'›',previous:'‹'},emptyTable:'Belum ada pengguna pada cabang ini'},
+            dom:'rt<"d-flex flex-wrap justify-content-between align-items-center gap-2 px-3 py-3"lip>'
+        });
+        let userTimer;
+        document.getElementById('ucUserSearch').addEventListener('input',function(){
+            clearTimeout(userTimer);const value=this.value;userTimer=setTimeout(()=>userTable.search(value).draw(),350);
+        });
+        document.getElementById('ucUserStatus').addEventListener('change',()=>userTable.ajax.reload());
+        document.getElementById('ucUserReset').addEventListener('click',function(){
+            document.getElementById('ucUserSearch').value='';
+            document.getElementById('ucUserStatus').value='';
+            userTable.search('').ajax.reload();
+        });
+    }
 });
 </script>
 @endpush
