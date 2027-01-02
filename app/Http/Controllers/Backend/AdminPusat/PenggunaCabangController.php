@@ -1,18 +1,18 @@
 <?php
 
-namespace App\\Http\\Controllers\\Backend\\AdminPusat;
+namespace App\Http\Controllers\Backend\AdminPusat;
 
-use App\\Http\\Controllers\\Controller;
-use App\\Models\\Pusat\\Cabang;
-use App\\Models\\Pusat\\KeanggotaanPengguna;
-use App\\Models\\Pusat\\CatatanAudit;
-use App\\Models\\User;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Support\\Facades\\Hash;
-use Illuminate\\Validation\\Rule;
-use Illuminate\\View\\View;
-use Illuminate\\Http\\RedirectResponse;
+use App\Http\Controllers\Controller;
+use App\Models\Pusat\Cabang;
+use App\Models\Pusat\KeanggotaanPengguna;
+use App\Models\Pusat\CatatanAudit;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
+use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class PenggunaCabangController extends Controller
 {
