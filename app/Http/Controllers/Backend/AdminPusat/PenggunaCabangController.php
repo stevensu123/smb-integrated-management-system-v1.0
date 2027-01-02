@@ -113,6 +113,98 @@ class PenggunaCabangController extends Controller
         ]);
     }
 
+    public function show(KeanggotaanPengguna $keanggotaan): View
+    {
+        $keanggotaan->load(['pengguna.profilAdministrator', 'cabang']);
+        return view('Backend.AdminPusat.pengguna.show', ['anggota' => $keanggotaan]);
+    }
+
+    public function edit(KeanggotaanPengguna $keanggotaan): View
+    {
+        $keanggotaan->load(['pengguna.profilAdministrator', 'cabang']);
+        $daftarPeran = Role::query()
+            ->where('guard_name', 'web')
+            ->whereIn('name', ['AdminPusat', 'AdminCabang'])
+            ->orderByRaw("CASE WHEN name = 'AdminPusat' THEN 0 ELSE 1 END")
+            ->get(['id', 'name']);
+
+        return view('Backend.AdminPusat.pengguna.edit', [
+            'anggota' => $keanggotaan,
+            'daftar_cabang' => Cabang::where('status', 'aktif')->orWhereKey($keanggotaan->cabang_id)->orderBy('nama_cabang')->get(),
+            'daftar_peran' => $daftarPeran,
+        ]);
+    }
+
+    public function update(Request $request, KeanggotaanPengguna $keanggotaan): RedirectResponse
+    {
+        $keanggotaan->load('pengguna');
+        $user = $keanggotaan->pengguna;
+        abort_unless($user, 404);
+
+        $allowedRoles = Role::query()->where('guard_name', 'web')
+            ->whereIn('name', ['AdminPusat', 'AdminCabang'])->pluck('name')->all();
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:150'],
+            'username' => ['required', 'string', 'max:80', Rule::unique('users', 'username')->ignore($user->id)],
+            'email' => ['nullable', 'email', 'max:180', Rule::unique('users', 'email')->ignore($user->id)],
+            'password' => ['nullable', 'string', 'min:14', 'confirmed'],
+            'peran_cabang' => ['required', Rule::in($allowedRoles)],
+            'cabang_id' => [Rule::requiredIf(fn () => $request->input('peran_cabang') === 'AdminCabang'), 'nullable', 'exists:cabang_smb,id'],
+            'nama_lengkap' => ['required', 'string', 'max:150'],
+            'no_hp' => ['nullable', 'string', 'max:30'],
+            'alamat' => ['nullable', 'string', 'max:2000'],
+            'jabatan' => ['nullable', 'string', 'max:120'],
+            'jenis_kelamin' => ['nullable', Rule::in(['Laki-laki', 'Perempuan'])],
+            'tempat_lahir' => ['nullable', 'string', 'max:100'],
+            'tanggal_lahir' => ['nullable', 'date'],
+            'tanggal_mulai_bertugas' => ['nullable', 'date'],
+        ]);
+
+        DB::transaction(function () use ($data, $user, $keanggotaan) {
+            $userData = ['name' => $data['name'], 'username' => $data['username'], 'email' => $data['email'] ?? null];
+            if (!empty($data['password'])) $userData['password'] = Hash::make($data['password']);
+            $user->update($userData);
+
+            $user->syncRoles([$data['peran_cabang']]);
+            $user->profilAdministrator()->updateOrCreate(['user_id' => $user->id], [
+                'nama_lengkap' => $data['nama_lengkap'],
+                'no_hp' => $data['no_hp'] ?? null,
+                'alamat' => $data['alamat'] ?? null,
+                'jabatan' => $data['jabatan'] ?? null,
+                'jenis_kelamin' => $data['jenis_kelamin'] ?? null,
+                'tempat_lahir' => $data['tempat_lahir'] ?? null,
+                'tanggal_lahir' => $data['tanggal_lahir'] ?? null,
+                'tanggal_mulai_bertugas' => $data['tanggal_mulai_bertugas'] ?? null,
+            ]);
+
+            if ($data['peran_cabang'] === 'AdminCabang') {
+                $keanggotaan->update(['cabang_id' => $data['cabang_id'], 'peran_cabang' => 'AdminCabang']);
+            } else {
+                $keanggotaan->delete();
+            }
+        });
+
+        return redirect()->route('pusat.pengguna.index', ['cabang_id' => $keanggotaan->cabang_id])
+            ->with('success', 'Data pengguna berhasil diperbarui.');
+    }
+
+    public function destroy(KeanggotaanPengguna $keanggotaan): RedirectResponse
+    {
+        abort_if($keanggotaan->user_id === auth()->id(), 422, 'Akun sendiri tidak dapat dihapus.');
+        $cabangId = $keanggotaan->cabang_id;
+        $user = $keanggotaan->pengguna;
+        abort_unless($user, 404);
+
+        DB::transaction(function () use ($keanggotaan, $user) {
+            $keanggotaan->delete();
+            $user->delete();
+        });
+
+        return redirect()->route('pusat.pengguna.index', ['cabang_id' => $cabangId])
+            ->with('success', 'Akun pengguna berhasil dihapus.');
+    }
+
     public function create(): View
     {
         $daftarPeran = Role::query()
