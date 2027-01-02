@@ -68,7 +68,7 @@
             @endforelse
             </tbody>
         </table></div>
-        <div class="uc-foot"><span>Menampilkan {{ $pengguna_cabang->firstItem() ?? 0 }}–{{ $pengguna_cabang->lastItem() ?? 0 }} dari {{ $pengguna_cabang->total() }} pengguna</span>{{ $pengguna_cabang->links() }}</div>
+        <div class="uc-foot"><span>Menampilkan {{ $pengguna_cabang->firstItem() ?? 0 }}–{{ $pengguna_cabang->lastItem() ?? 0 }} dari {{ $pengguna_cabang->total() }} pengguna</span>{{ $pengguna_cabang->links('pagination::bootstrap-5') }}</div>
     </section>
 @endif
 @endsection
