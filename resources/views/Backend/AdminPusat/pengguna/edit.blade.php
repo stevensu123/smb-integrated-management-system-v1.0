@@ -32,5 +32,5 @@
 </div></section>
 </div><footer class="ue-actions"><a class="btn btn-light border" href="{{ route('pusat.pengguna.index',['cabang_id'=>$anggota->cabang_id]) }}"><i class="fas fa-arrow-left me-1"></i>Kembali</a><button class="btn btn-dark" type="submit"><i class="fas fa-save me-1"></i>Simpan perubahan</button></footer>
 </form></div>
-<script>document.addEventListener('DOMContentLoaded',function(){const role=document.getElementById('editRole'),branch=document.getElementById('editBranch'),wrap=document.getElementById('editBranchField');function sync(){const yes=role.value==='AdminCabang';wrap.hidden=!yes;branch.required=yes;}role.addEventListener('change',sync);sync();});</script>
+<script>document.addEventListener('DOMContentLoaded',function(){const role=document.getElementById('editRole'),branch=document.getElementById('editBranch'),wrap=document.getElementById('editBranchField');function sync(){const yes=role.value!=='AdminPusat';wrap.hidden=!yes;branch.required=yes;}role.addEventListener('change',sync);sync();});</script>
 @endsection
