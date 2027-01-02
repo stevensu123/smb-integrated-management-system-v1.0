@@ -103,20 +103,33 @@ body[data-theme="dark"] .uc-grid-datatable .dataTables_paginate .pagination .pag
 <script>
 document.addEventListener('DOMContentLoaded',function(){
     if(!window.jQuery || !jQuery.fn.DataTable) return;
-    const table=jQuery('#ucBranchTable').DataTable({
-        processing:true,serverSide:true,searching:true,ordering:true,autoWidth:false,pageLength:9,
-        lengthMenu:[[9,18,36],[9,18,36]],
-        ajax:{url:@json(route('pusat.pengguna.data')),data:function(d){d.grid=1;d.status_cabang=document.getElementById('ucBranchStatus').value;}},
-        columns:[{data:'card',name:'nama_cabang',orderable:true,searchable:true}],
-        order:[[0,'asc']],
-        language:{processing:'Memuat daftar cabang...',lengthMenu:'Tampilkan _MENU_ cabang',zeroRecords:'Cabang tidak ditemukan',info:'Menampilkan _START_–_END_ dari _TOTAL_ cabang',infoEmpty:'Belum ada cabang',infoFiltered:'(dari _MAX_ cabang)',paginate:{first:'Awal',last:'Akhir',next:'›',previous:'‹'},emptyTable:'Belum ada cabang terdaftar'},
-        dom:'rt<"d-flex flex-wrap justify-content-between align-items-center gap-2 px-1 pt-3"lip>'
-    });
-    let timer;
-    document.getElementById('ucBranchSearch').addEventListener('input',function(){clearTimeout(timer);const value=this.value;timer=setTimeout(()=>table.search(value).draw(),350);});
-    document.getElementById('ucBranchFilter').addEventListener('click',()=>table.ajax.reload());
-    document.getElementById('ucBranchStatus').addEventListener('change',()=>table.ajax.reload());
-    document.getElementById('ucBranchReset').addEventListener('click',function(){document.getElementById('ucBranchSearch').value='';document.getElementById('ucBranchStatus').value='';table.search('').ajax.reload();});
+
+    const branchTableElement=document.getElementById('ucBranchTable');
+    if(branchTableElement){
+        const table=jQuery(branchTableElement).DataTable({
+            processing:true,serverSide:true,searching:true,ordering:true,autoWidth:false,pageLength:9,
+            lengthMenu:[[9,18,36],[9,18,36]],
+            ajax:{url:@json(route('pusat.pengguna.data')),data:function(d){
+                d.grid=1;
+                d.status_cabang=document.getElementById('ucBranchStatus').value;
+            }},
+            columns:[{data:'card',name:'nama_cabang',orderable:true,searchable:true}],
+            order:[[0,'asc']],
+            language:{processing:'Memuat daftar cabang...',lengthMenu:'Tampilkan _MENU_ cabang',zeroRecords:'Cabang tidak ditemukan',info:'Menampilkan _START_–_END_ dari _TOTAL_ cabang',infoEmpty:'Belum ada cabang',infoFiltered:'(dari _MAX_ cabang)',paginate:{first:'Awal',last:'Akhir',next:'›',previous:'‹'},emptyTable:'Belum ada cabang terdaftar'},
+            dom:'rt<"d-flex flex-wrap justify-content-between align-items-center gap-2 px-1 pt-3"lip>'
+        });
+        let timer;
+        document.getElementById('ucBranchSearch').addEventListener('input',function(){
+            clearTimeout(timer);const value=this.value;timer=setTimeout(()=>table.search(value).draw(),350);
+        });
+        document.getElementById('ucBranchFilter').addEventListener('click',()=>table.ajax.reload());
+        document.getElementById('ucBranchStatus').addEventListener('change',()=>table.ajax.reload());
+        document.getElementById('ucBranchReset').addEventListener('click',function(){
+            document.getElementById('ucBranchSearch').value='';
+            document.getElementById('ucBranchStatus').value='';
+            table.search('').ajax.reload();
+        });
+    }
 
     const userTableElement=document.getElementById('ucUserTable');
     if(userTableElement){
