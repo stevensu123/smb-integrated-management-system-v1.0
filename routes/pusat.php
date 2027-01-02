@@ -13,6 +13,7 @@ Route::middleware(['web', 'auth', 'peran.pusat'])->prefix('pusat')->name('pusat.
     Route::get('/cabang/data', [CabangController::class, 'data'])->name('cabang.data');
     Route::resource('/cabang', CabangController::class)->except(['show', 'destroy']);
     Route::patch('/cabang/{cabang}/status', [CabangController::class, 'ubahStatus'])->name('cabang.status');
+    Route::get('/pengguna-cabang/data', [PenggunaCabangController::class, 'data'])->name('pengguna.data');
     Route::get('/pengguna-cabang', [PenggunaCabangController::class, 'index'])->name('pengguna.index');
     Route::get('/pengguna-cabang/tambah', [PenggunaCabangController::class, 'create'])->name('pengguna.create');
     Route::post('/pengguna-cabang', [PenggunaCabangController::class, 'store'])->name('pengguna.store');
