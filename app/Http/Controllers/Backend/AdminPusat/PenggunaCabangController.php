@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Yajra\DataTables\Facades\DataTables;
+use Spatie\Permission\Models\Role;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 
@@ -77,8 +78,15 @@ class PenggunaCabangController extends Controller
 
     public function create(): View
     {
+        $daftarPeran = Role::query()
+            ->where('guard_name', 'web')
+            ->whereIn('name', ['AdminPusat', 'AdminCabang'])
+            ->orderByRaw("CASE WHEN name = 'AdminCabang' THEN 1 ELSE 2 END")
+            ->get(['id', 'name']);
+
         return view('Backend.AdminPusat.pengguna.form', [
             'daftar_cabang' => Cabang::where('status', 'aktif')->orderBy('nama_cabang')->get(),
+            'daftar_peran' => $daftarPeran,
         ]);
     }
 
@@ -90,7 +98,16 @@ class PenggunaCabangController extends Controller
             'email' => ['nullable', 'email', 'max:180', 'unique:users,email'],
             'password' => ['required', 'string', 'min:14', 'confirmed'],
             'cabang_id' => ['required', 'exists:cabang_smb,id'],
-            'peran_cabang' => ['required', Rule::in(['AdminCabang', 'Guru', 'Petugas'])],
+            'peran_cabang' => [
+                'required',
+                Rule::in(
+                    Role::query()
+                        ->where('guard_name', 'web')
+                        ->whereIn('name', ['AdminPusat', 'AdminCabang'])
+                        ->pluck('name')
+                        ->all()
+                ),
+            ],
         ]);
 
         DB::transaction(function () use ($data) {
