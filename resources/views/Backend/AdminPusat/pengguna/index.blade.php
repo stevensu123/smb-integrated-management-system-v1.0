@@ -27,6 +27,18 @@
 @if(!$cabang_dipilih)
     <section class="uc-panel">
         <div class="uc-panel-head"><div><h2>Daftar cabang</h2><p>Klik kartu cabang untuk membuka tabel pengguna pada cabang tersebut.</p></div><a class="uc-btn uc-btn-primary" href="{{ route('pusat.pengguna.create') }}"><i class="fas fa-plus"></i> Buat akun cabang</a></div>
+        <form class="uc-toolbar" method="GET" action="{{ route('pusat.pengguna.index') }}">
+            <input class="uc-search" type="search" name="q_cabang" value="{{ request('q_cabang') }}" placeholder="Cari nama atau kode cabang...">
+            <select class="uc-select" name="status_cabang">
+                <option value="">Semua status cabang</option>
+                <option value="aktif" @selected(request('status_cabang')==='aktif')>Aktif</option>
+                <option value="nonaktif" @selected(request('status_cabang')==='nonaktif')>Nonaktif</option>
+            </select>
+            <button class="uc-btn uc-btn-outline" type="submit"><i class="fas fa-filter"></i> Terapkan</button>
+            @if(request()->filled('q_cabang') || request()->filled('status_cabang'))
+                <a class="uc-btn uc-btn-outline" href="{{ route('pusat.pengguna.index') }}"><i class="fas fa-times"></i> Reset</a>
+            @endif
+        </form>
         <div class="uc-grid">
             @forelse($daftar_cabang as $cabang)
                 <a class="uc-branch" href="{{ route('pusat.pengguna.index',['cabang_id'=>$cabang->id]) }}">
