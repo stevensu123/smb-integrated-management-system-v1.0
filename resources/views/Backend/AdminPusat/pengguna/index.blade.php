@@ -6,7 +6,7 @@
 .uc-eyebrow{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:#d8c28f;font-weight:800;margin-bottom:8px}.uc-hero h1{font:800 23px 'Manrope',sans-serif;margin:0 0 7px;color:#fff!important;letter-spacing:-.45px;text-shadow:0 1px 2px rgba(0,0,0,.18)}.uc-hero p{font-size:11px;color:rgba(255,255,255,.88)!important;margin:0}.uc-hero-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:15px;background:rgba(255,255,255,.1);color:#e7d3a5;font-size:20px;flex:0 0 auto;border:1px solid rgba(255,255,255,.1)}
 .uc-panel{background:var(--surface,#fff);border:1px solid var(--line,#e7e7e7);border-radius:17px;overflow:hidden;box-shadow:0 7px 25px rgba(0,0,0,.035)}
 .uc-panel-head{padding:20px 23px;border-bottom:1px solid var(--line,#e7e7e7);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.uc-panel-head h2{font:800 16px 'Manrope',sans-serif;margin:0;color:var(--ink,#202124)}.uc-panel-head p{font-size:11px;color:var(--muted,#73777d);margin:5px 0 0}
-.uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px;padding:21px}
+.uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px;padding:21px}.uc-grid-datatable{display:block}.uc-grid-datatable table{margin:0!important;border:0!important}.uc-grid-datatable thead{display:none}.uc-grid-datatable tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:16px}.uc-grid-datatable tbody tr{display:block;min-width:0}.uc-grid-datatable tbody td{display:block;padding:0!important;border:0!important;background:transparent!important}.uc-grid-datatable .dataTables_wrapper{width:100%}.uc-grid-datatable .dataTables_info,.uc-grid-datatable .dataTables_paginate,.uc-grid-datatable .dataTables_length{padding:12px 0!important;font-size:10px!important}.uc-grid-datatable .dataTables_paginate .paginate_button{border-radius:8px!important}.uc-branch-status.inactive{color:#b34c4c}.uc-branch-status.inactive:before{background:#c66a6a}
 .uc-branch{position:relative;display:flex;align-items:center;gap:15px;min-height:126px;padding:19px 18px;border:1px solid #e8ebe9;border-radius:16px;background:linear-gradient(145deg,#fff,#fbfcfb);color:var(--ink,#202124);text-decoration:none!important;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
 .uc-branch:before{content:'';position:absolute;left:0;top:17px;bottom:17px;width:3px;border-radius:0 4px 4px 0;background:#b9c8bd;transition:background .2s}.uc-branch:hover{transform:translateY(-3px);border-color:#c8d5cc;box-shadow:0 13px 28px rgba(25,45,34,.09);color:var(--ink,#202124)}.uc-branch:hover:before{background:#343a36}
 .uc-branch-icon{width:52px;height:52px;border-radius:15px;background:#f0f3f1;color:#343b36;display:grid;place-items:center;font-size:19px;flex:0 0 auto;border:1px solid #e7ece8}
@@ -20,40 +20,25 @@
 </style>
 
 <div class="uc-hero">
-    <div><div class="uc-eyebrow"><i class="fas fa-users-cog me-1"></i> Manajemen akses</div><h1>{{ $cabang_dipilih ? 'Pengguna '.$cabang_dipilih->nama_cabang : 'Pengguna Cabang' }}</h1><p>{{ $cabang_dipilih ? 'Daftar akun dan status keanggotaan pada cabang yang dipilih.' : 'Pilih cabang untuk melihat dan mengelola seluruh akun penggunanya.' }}</p></div>
+    <div><div class="uc-eyebrow"><i class="fas fa-users-cog me-1"></i> Manajemen akses</div><h1 style="color:#fff!important">{{ $cabang_dipilih ? 'Pengguna '.$cabang_dipilih->nama_cabang : 'Pengguna Cabang' }}</h1><p style="color:rgba(255,255,255,.9)!important">{{ $cabang_dipilih ? 'Daftar akun dan status keanggotaan pada cabang yang dipilih.' : 'Pilih cabang untuk melihat dan mengelola seluruh akun penggunanya.' }}</p></div>
     <div class="uc-hero-icon"><i class="fas fa-user-shield"></i></div>
 </div>
 
 @if(!$cabang_dipilih)
     <section class="uc-panel">
         <div class="uc-panel-head"><div><h2>Daftar cabang</h2><p>Klik kartu cabang untuk membuka tabel pengguna pada cabang tersebut.</p></div><a class="uc-btn uc-btn-primary" href="{{ route('pusat.pengguna.create') }}"><i class="fas fa-plus"></i> Buat akun cabang</a></div>
-        <form class="uc-toolbar" method="GET" action="{{ route('pusat.pengguna.index') }}">
-            <input class="uc-search" type="search" name="q_cabang" value="{{ request('q_cabang') }}" placeholder="Cari nama atau kode cabang...">
-            <select class="uc-select" name="status_cabang">
+        <div class="uc-toolbar">
+            <input id="ucBranchSearch" class="uc-search" type="search" placeholder="Cari nama atau kode cabang...">
+            <select id="ucBranchStatus" class="uc-select">
                 <option value="">Semua status cabang</option>
-                <option value="aktif" @selected(request('status_cabang')==='aktif')>Aktif</option>
-                <option value="nonaktif" @selected(request('status_cabang')==='nonaktif')>Nonaktif</option>
+                <option value="aktif">Aktif</option>
+                <option value="nonaktif">Nonaktif</option>
             </select>
-            <button class="uc-btn uc-btn-outline" type="submit"><i class="fas fa-filter"></i> Terapkan</button>
-            @if(request()->filled('q_cabang') || request()->filled('status_cabang'))
-                <a class="uc-btn uc-btn-outline" href="{{ route('pusat.pengguna.index') }}"><i class="fas fa-times"></i> Reset</a>
-            @endif
-        </form>
-        <div class="uc-grid">
-            @forelse($daftar_cabang as $cabang)
-                <a class="uc-branch" href="{{ route('pusat.pengguna.index',['cabang_id'=>$cabang->id]) }}">
-                    <span class="uc-branch-icon"><i class="fas fa-building"></i></span>
-                    <span class="uc-branch-info">
-                        <span class="uc-branch-name">{{ $cabang->nama_cabang }}</span>
-                        <span class="uc-branch-code">{{ $cabang->kode_cabang }}</span>
-                        <span class="uc-branch-status">{{ ucfirst($cabang->status) }}</span>
-                    </span>
-                    <span class="uc-branch-total"><span class="uc-count">{{ $cabang->total_pengguna }}</span><span class="uc-count-label">Pengguna</span></span>
-                    <i class="fas fa-chevron-right uc-arrow"></i>
-                </a>
-            @empty
-                <div class="uc-empty">Belum ada cabang yang terdaftar.</div>
-            @endforelse
+            <button id="ucBranchFilter" class="uc-btn uc-btn-outline" type="button"><i class="fas fa-filter"></i> Terapkan</button>
+            <button id="ucBranchReset" class="uc-btn uc-btn-outline" type="button"><i class="fas fa-rotate-left"></i> Reset</button>
+        </div>
+        <div class="uc-grid uc-grid-datatable">
+            <table id="ucBranchTable" class="table w-100"><thead><tr><th>Cabang</th></tr></thead><tbody></tbody></table>
         </div>
     </section>
 @else
@@ -89,3 +74,30 @@
     </section>
 @endif
 @endsection
+@push('css')
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+@endpush
+@push('scripts')
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    if(!window.jQuery || !jQuery.fn.DataTable) return;
+    const table=jQuery('#ucBranchTable').DataTable({
+        processing:true,serverSide:true,searching:true,ordering:true,autoWidth:false,pageLength:9,
+        lengthMenu:[[9,18,36],[9,18,36]],
+        ajax:{url:@json(route('pusat.pengguna.data')),data:function(d){d.grid=1;d.status_cabang=document.getElementById('ucBranchStatus').value;}},
+        columns:[{data:'card',name:'nama_cabang',orderable:true,searchable:true}],
+        order:[[0,'asc']],
+        language:{processing:'Memuat daftar cabang...',lengthMenu:'Tampilkan _MENU_ cabang',zeroRecords:'Cabang tidak ditemukan',info:'Menampilkan _START_–_END_ dari _TOTAL_ cabang',infoEmpty:'Belum ada cabang',infoFiltered:'(dari _MAX_ cabang)',paginate:{first:'Awal',last:'Akhir',next:'›',previous:'‹'},emptyTable:'Belum ada cabang terdaftar'},
+        dom:'rt<"d-flex flex-wrap justify-content-between align-items-center gap-2 px-1 pt-3"lip>'
+    });
+    let timer;
+    document.getElementById('ucBranchSearch').addEventListener('input',function(){clearTimeout(timer);const value=this.value;timer=setTimeout(()=>table.search(value).draw(),350);});
+    document.getElementById('ucBranchFilter').addEventListener('click',()=>table.ajax.reload());
+    document.getElementById('ucBranchStatus').addEventListener('change',()=>table.ajax.reload());
+    document.getElementById('ucBranchReset').addEventListener('click',function(){document.getElementById('ucBranchSearch').value='';document.getElementById('ucBranchStatus').value='';table.search('').ajax.reload();});
+});
+</script>
+@endpush
+
