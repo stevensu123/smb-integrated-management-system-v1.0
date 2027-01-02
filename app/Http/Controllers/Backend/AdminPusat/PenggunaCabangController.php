@@ -64,7 +64,7 @@ class PenggunaCabangController extends Controller
                     $token = csrf_token();
                     $nama = $anggota->pengguna?->name ?? 'Pengguna tidak tersedia';
                     return '<div class="d-flex flex-wrap gap-1">'
-                        .'<a class="uc-action" href="'.e($showUrl).'" title="Detail"><i class="fas fa-eye"></i></a>'
+                        .'<button type="button" class="uc-action uc-open-user-detail" data-detail-url="'.e($showUrl).'" data-user-name="'.e($nama).'" title="Detail"><i class="fas fa-eye"></i></button>'
                         .'<a class="uc-action" href="'.e($editUrl).'" title="Edit"><i class="fas fa-pen"></i></a>'
                         .'<form method="POST" action="'.e($statusUrl).'">'
                         .'<input type="hidden" name="_token" value="'.e($token).'"><input type="hidden" name="_method" value="PATCH"><input type="hidden" name="status" value="'.e($next).'">'
