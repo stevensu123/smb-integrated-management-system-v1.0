@@ -68,7 +68,7 @@ class PenggunaCabangController extends Controller
                         .'<a class="uc-action" href="'.e($editUrl).'" title="Edit"><i class="fas fa-pen"></i></a>'
                         .'<form method="POST" action="'.e($statusUrl).'">'
                         .'<input type="hidden" name="_token" value="'.e($token).'"><input type="hidden" name="_method" value="PATCH"><input type="hidden" name="status" value="'.e($next).'">'
-                        .'<button class="uc-action" type="submit" title="'.e($label).'"><i class="fas fa-exchange-alt"></i></button></form>'
+                        .'<button class="uc-action" type="submit" title="'.e($label).'"><i class="fas fa-exchange-alt me-1"></i>'.e($label).'</button></form>'
                         .'<form method="POST" action="'.e($deleteUrl).'" class="uc-delete-user-form" data-user-name="'.e($nama).'" data-user-role="'.e($anggota->peran_cabang).'">'
                         .'<input type="hidden" name="_token" value="'.e($token).'"><input type="hidden" name="_method" value="DELETE">'
                         .'<button class="uc-action text-danger" type="submit" title="Hapus"><i class="fas fa-trash"></i></button></form>'
