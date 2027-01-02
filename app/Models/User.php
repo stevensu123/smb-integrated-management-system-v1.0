@@ -6,6 +6,7 @@ namespace App\Models;
 use App\Models\Guru;
 use App\Models\Siswa;
 use App\Models\AdminSuperadmin;
+use App\Models\ProfilAdministrator;
 use App\Models\Pusat\KeanggotaanPengguna;
 use Spatie\Permission\Traits\HasRoles;
 use Illuminate\Notifications\Notifiable;
@@ -46,6 +47,11 @@ class User extends Authenticatable
     public function adminProfile()
     {
         return $this->hasOne(AdminSuperadmin::class, 'user_id', 'id');
+    }
+
+    public function profilAdministrator(): HasOne
+    {
+        return $this->hasOne(ProfilAdministrator::class, 'user_id');
     }
 
     public function siswa()
