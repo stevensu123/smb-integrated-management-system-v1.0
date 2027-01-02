@@ -98,6 +98,7 @@ body[data-theme="dark"] .uc-grid-datatable .dataTables_paginate .pagination .pag
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
 @endpush
 @push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
 <script>
@@ -162,6 +163,21 @@ document.addEventListener('DOMContentLoaded',function(){
             userTable.search('').ajax.reload();
         });
     }
+
+    document.addEventListener('submit',function(event){
+        const form=event.target.closest('.uc-delete-user-form');
+        if(!form)return;
+        event.preventDefault();
+        const nama=form.dataset.userName||'Pengguna';
+        const peran=form.dataset.userRole||'—';
+        if(!window.Swal){if(window.confirm('Hapus akun '+nama+' ('+peran+')? Tindakan ini tidak dapat dibatalkan.'))form.submit();return;}
+        Swal.fire({
+            title:'Hapus pengguna?',
+            html:'Akun <strong>'+nama.replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];})+'</strong><br><span style="font-size:12px;color:#777">Peran: '+peran.replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];})+'</span><br><br>Data akun ini akan dihapus secara permanen.',
+            icon:'warning',showCancelButton:true,confirmButtonText:'Ya, hapus pengguna',cancelButtonText:'Batal',
+            confirmButtonColor:'#b42318',cancelButtonColor:'#6b7280',reverseButtons:true,focusCancel:true
+        }).then(result=>{if(result.isConfirmed)form.submit();});
+    });
 });
 </script>
 @endpush
