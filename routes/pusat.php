@@ -19,6 +19,10 @@ Route::middleware(['web', 'auth', 'peran.pusat'])->prefix('pusat')->name('pusat.
     Route::get('/pengguna-cabang/tambah', [PenggunaCabangController::class, 'create'])->name('pengguna.create');
     Route::post('/pengguna-cabang', [PenggunaCabangController::class, 'store'])->name('pengguna.store');
     Route::patch('/pengguna-cabang/{keanggotaan}/status', [PenggunaCabangController::class, 'ubahStatus'])->name('pengguna.status');
+    Route::get('/pengguna-cabang/{keanggotaan}', [PenggunaCabangController::class, 'show'])->name('pengguna.show');
+    Route::get('/pengguna-cabang/{keanggotaan}/edit', [PenggunaCabangController::class, 'edit'])->name('pengguna.edit');
+    Route::put('/pengguna-cabang/{keanggotaan}', [PenggunaCabangController::class, 'update'])->name('pengguna.update');
+    Route::delete('/pengguna-cabang/{keanggotaan}', [PenggunaCabangController::class, 'destroy'])->name('pengguna.destroy');
     Route::resource('/periode-laporan', PeriodeLaporanController::class)->except(['show', 'destroy'])->parameters(['periode-laporan' => 'periode'])->names('periode');
     Route::get('/pengajuan', [PengajuanController::class, 'index'])->name('pengajuan.index');
     Route::get('/pengajuan/{pengajuan}', [PengajuanController::class, 'show'])->name('pengajuan.show');
