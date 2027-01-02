@@ -58,13 +58,27 @@ class CabangController extends Controller
             })
             ->addColumn('aksi', function (Cabang $cabang) {
                 $edit = route('pusat.cabang.edit', $cabang);
+                $show = route('pusat.cabang.show', $cabang);
+                $delete = route('pusat.cabang.destroy', $cabang);
                 $statusUrl = route('pusat.cabang.status', $cabang);
                 $next = $cabang->status === 'aktif' ? 'nonaktif' : 'aktif';
                 $label = $cabang->status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan';
-                return '<div class="table-actions"><a class="table-action edit" href="'.$edit.'" title="Ubah cabang" aria-label="Ubah cabang"><i class="fas fa-pen"></i></a><form method="POST" action="'.$statusUrl.'">'.csrf_field().'<input type="hidden" name="_method" value="PATCH"><input type="hidden" name="status" value="'.$next.'"><button class="table-action toggle" type="submit" title="'.$label.'" aria-label="'.$label.'"><i class="fas fa-power-off"></i></button></form></div>';
+                return '<div class="table-actions">'
+                    .'<button type="button" class="table-action branch-detail-trigger" data-detail-url="'.e($show).'" title="Detail cabang" aria-label="Detail cabang"><i class="fas fa-eye"></i></button>'
+                    .'<a class="table-action edit" href="'.e($edit).'" title="Ubah cabang" aria-label="Ubah cabang"><i class="fas fa-pen"></i></a>'
+                    .'<form method="POST" action="'.e($statusUrl).'">'.csrf_field().'<input type="hidden" name="_method" value="PATCH"><input type="hidden" name="status" value="'.e($next).'"><button class="table-action toggle" type="submit" title="'.e($label).'" aria-label="'.e($label).'"><i class="fas fa-power-off"></i></button></form>'
+                    .'<form method="POST" action="'.e($delete).'" class="branch-delete-form" data-branch-name="'.e($cabang->nama_cabang).'" data-branch-code="'.e($cabang->kode_cabang).'">'.csrf_field().'<input type="hidden" name="_method" value="DELETE"><button class="table-action delete" type="submit" title="Hapus cabang" aria-label="Hapus cabang"><i class="fas fa-trash"></i></button></form>'
+                    .'</div>';
             })
             ->rawColumns(['select', 'nama_tampilan', 'slug', 'keanggotaan_pengguna_count', 'status_label', 'aksi'])
             ->toJson();
+    }
+
+    public function show(Cabang $cabang): View
+    {
+        return view(request()->ajax() ? 'Backend.AdminPusat.cabang.show-modal' : 'Backend.AdminPusat.cabang.show', [
+            'cabang' => $cabang->loadCount(['keanggotaanPengguna', 'periodeLaporan', 'pengajuan']),
+        ]);
     }
 
     public function create(): View
@@ -108,6 +122,20 @@ class CabangController extends Controller
         $this->catat('cabang.diperbarui', $cabang, $sebelum, $cabang->fresh()->toArray());
 
         return redirect()->route('pusat.cabang.index')->with('success', 'Data SMB cabang berhasil diperbarui.');
+    }
+
+    public function destroy(Cabang $cabang): RedirectResponse
+    {
+        $cabang->loadCount(['keanggotaanPengguna', 'periodeLaporan', 'pengajuan']);
+        if ($cabang->keanggotaan_pengguna_count > 0 || $cabang->periode_laporan_count > 0 || $cabang->pengajuan_count > 0) {
+            return redirect()->route('pusat.cabang.index')->with('error', 'Cabang tidak dapat dihapus karena masih memiliki akun pengguna, periode laporan, atau pengajuan. Nonaktifkan cabang jika sudah tidak beroperasi.');
+        }
+
+        $sebelum = $cabang->toArray();
+        $this->catat('cabang.dihapus', $cabang, $sebelum, null);
+        $cabang->delete();
+
+        return redirect()->route('pusat.cabang.index')->with('success', 'Data cabang berhasil dihapus.');
     }
 
     public function ubahStatus(Request $request, Cabang $cabang): RedirectResponse
