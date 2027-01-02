@@ -20,6 +20,14 @@ class PenggunaCabangController extends Controller
     {
         $daftarCabang = Cabang::query()
             ->withCount(['keanggotaanPengguna as total_pengguna'])
+            ->when($request->filled('status_cabang'), fn ($q) => $q->where('status', $request->string('status_cabang')->toString()))
+            ->when($request->filled('q_cabang'), function ($q) use ($request) {
+                $term = trim($request->string('q_cabang')->toString());
+                $q->where(function ($branch) use ($term) {
+                    $branch->where('nama_cabang', 'like', "%{$term}%")
+                        ->orWhere('kode_cabang', 'like', "%{$term}%");
+                });
+            })
             ->orderBy('nama_cabang')
             ->get();
 
