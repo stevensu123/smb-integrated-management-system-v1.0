@@ -11,12 +11,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Yajra\DataTables\Facades\DataTables;
 use Illuminate\View\View;
 use Illuminate\Http\RedirectResponse;
 
 class PenggunaCabangController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request)
     {
         if ($request->ajax() && $request->boolean('grid')) {
             $query = Cabang::query()->withCount(['keanggotaanPengguna as total_pengguna'])
@@ -69,7 +70,6 @@ class PenggunaCabangController extends Controller
         }
 
         return view('Backend.AdminPusat.pengguna.index', [
-            'daftar_cabang' => $daftarCabang,
             'cabang_dipilih' => $cabangDipilih,
             'pengguna_cabang' => $pengguna,
         ]);
