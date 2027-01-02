@@ -57,13 +57,22 @@ class PenggunaCabangController extends Controller
                     $state = strtolower((string) $anggota->status);
                     $next = $state === 'aktif' ? 'nonaktif' : 'aktif';
                     $label = $state === 'aktif' ? 'Nonaktifkan' : 'Aktifkan';
-                    $url = route('pusat.pengguna.status', $anggota);
+                    $statusUrl = route('pusat.pengguna.status', $anggota);
+                    $showUrl = route('pusat.pengguna.show', $anggota);
+                    $editUrl = route('pusat.pengguna.edit', $anggota);
+                    $deleteUrl = route('pusat.pengguna.destroy', $anggota);
                     $token = csrf_token();
-                    return '<form method="POST" action="'.e($url).'" class="uc-status-form">'
-                        .'<input type="hidden" name="_token" value="'.e($token).'">'
-                        .'<input type="hidden" name="_method" value="PATCH">'
-                        .'<input type="hidden" name="status" value="'.e($next).'">'
-                        .'<button class="uc-action" type="submit"><i class="fas fa-exchange-alt me-1"></i> '.e($label).'</button></form>';
+                    $nama = $anggota->pengguna?->name ?? 'Pengguna tidak tersedia';
+                    return '<div class="d-flex flex-wrap gap-1">'
+                        .'<a class="uc-action" href="'.e($showUrl).'" title="Detail"><i class="fas fa-eye"></i></a>'
+                        .'<a class="uc-action" href="'.e($editUrl).'" title="Edit"><i class="fas fa-pen"></i></a>'
+                        .'<form method="POST" action="'.e($statusUrl).'">'
+                        .'<input type="hidden" name="_token" value="'.e($token).'"><input type="hidden" name="_method" value="PATCH"><input type="hidden" name="status" value="'.e($next).'">'
+                        .'<button class="uc-action" type="submit" title="'.e($label).'"><i class="fas fa-exchange-alt"></i></button></form>'
+                        .'<form method="POST" action="'.e($deleteUrl).'" class="uc-delete-user-form" data-user-name="'.e($nama).'" data-user-role="'.e($anggota->peran_cabang).'">'
+                        .'<input type="hidden" name="_token" value="'.e($token).'"><input type="hidden" name="_method" value="DELETE">'
+                        .'<button class="uc-action text-danger" type="submit" title="Hapus"><i class="fas fa-trash"></i></button></form>'
+                        .'</div>';
                 })
                 ->rawColumns(['pengguna_html', 'peran_html', 'status_html', 'aksi_html'])
                 ->toJson();
