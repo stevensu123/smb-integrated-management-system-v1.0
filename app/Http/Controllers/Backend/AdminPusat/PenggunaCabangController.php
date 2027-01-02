@@ -81,7 +81,7 @@ class PenggunaCabangController extends Controller
         $daftarPeran = Role::query()
             ->where('guard_name', 'web')
             ->whereIn('name', ['AdminPusat', 'AdminCabang'])
-            ->orderByRaw("CASE WHEN name = 'AdminCabang' THEN 1 ELSE 2 END")
+            ->orderByRaw("CASE WHEN name = 'AdminPusat' THEN 0 ELSE 1 END")
             ->get(['id', 'name']);
 
         return view('Backend.AdminPusat.pengguna.form', [
@@ -92,54 +92,86 @@ class PenggunaCabangController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $allowedRoles = Role::query()
+            ->where('guard_name', 'web')
+            ->whereIn('name', ['AdminPusat', 'AdminCabang'])
+            ->pluck('name')
+            ->all();
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'username' => ['required', 'string', 'max:80', 'unique:users,username'],
             'email' => ['nullable', 'email', 'max:180', 'unique:users,email'],
             'password' => ['required', 'string', 'min:14', 'confirmed'],
-            'cabang_id' => ['required', 'exists:cabang_smb,id'],
-            'peran_cabang' => [
-                'required',
-                Rule::in(
-                    Role::query()
-                        ->where('guard_name', 'web')
-                        ->whereIn('name', ['AdminPusat', 'AdminCabang'])
-                        ->pluck('name')
-                        ->all()
-                ),
+            'peran_cabang' => ['required', Rule::in($allowedRoles)],
+            'cabang_id' => [
+                Rule::requiredIf(fn () => $request->input('peran_cabang') === 'AdminCabang'),
+                'nullable',
+                'exists:cabang_smb,id',
             ],
+            'nama_lengkap' => ['required', 'string', 'max:150'],
+            'no_hp' => ['nullable', 'string', 'max:30'],
+            'alamat' => ['nullable', 'string', 'max:2000'],
+            'jabatan' => ['nullable', 'string', 'max:120'],
+            'jenis_kelamin' => ['nullable', Rule::in(['Laki-laki', 'Perempuan'])],
+            'tempat_lahir' => ['nullable', 'string', 'max:100'],
+            'tanggal_lahir' => ['nullable', 'date'],
+            'tanggal_mulai_bertugas' => ['nullable', 'date'],
         ]);
 
-        DB::transaction(function () use ($data) {
+        $user = DB::transaction(function () use ($data) {
             $user = User::create([
                 'name' => $data['name'],
                 'username' => $data['username'],
                 'email' => $data['email'] ?? null,
                 'password' => Hash::make($data['password']),
             ]);
+
             $user->assignRole($data['peran_cabang']);
-            KeanggotaanPengguna::create([
-                'user_id' => $user->id,
-                'cabang_id' => $data['cabang_id'],
-                'peran_cabang' => $data['peran_cabang'],
-                'status' => 'aktif',
-                'ditetapkan_oleh' => auth()->id(),
-                'ditetapkan_pada' => now(),
+
+            $user->profilAdministrator()->create([
+                'nama_lengkap' => $data['nama_lengkap'],
+                'no_hp' => $data['no_hp'] ?? null,
+                'alamat' => $data['alamat'] ?? null,
+                'jabatan' => $data['jabatan'] ?? null,
+                'jenis_kelamin' => $data['jenis_kelamin'] ?? null,
+                'tempat_lahir' => $data['tempat_lahir'] ?? null,
+                'tanggal_lahir' => $data['tanggal_lahir'] ?? null,
+                'tanggal_mulai_bertugas' => $data['tanggal_mulai_bertugas'] ?? null,
             ]);
+
+            if ($data['peran_cabang'] === 'AdminCabang') {
+                KeanggotaanPengguna::create([
+                    'user_id' => $user->id,
+                    'cabang_id' => $data['cabang_id'],
+                    'peran_cabang' => 'AdminCabang',
+                    'status' => 'aktif',
+                    'ditetapkan_oleh' => auth()->id(),
+                    'ditetapkan_pada' => now(),
+                ]);
+            }
+
             CatatanAudit::create([
                 'user_id' => auth()->id(),
-                'cabang_id' => $data['cabang_id'],
-                'aksi' => 'akun_cabang.dibuat',
+                'cabang_id' => $data['cabang_id'] ?? null,
+                'aksi' => 'akun_administrator.dibuat',
                 'modul' => 'pengguna',
-                'data_sesudah' => ['user_id' => $user->id, 'peran' => $data['peran_cabang']],
+                'data_sesudah' => [
+                    'user_id' => $user->id,
+                    'peran' => $data['peran_cabang'],
+                    'nama_lengkap' => $data['nama_lengkap'],
+                ],
                 'alamat_ip' => request()->ip(),
                 'agen_pengguna' => request()->userAgent(),
                 'terjadi_pada' => now(),
             ]);
+
+            return $user;
         });
 
-        return redirect()->route('pusat.pengguna.index', ['cabang_id' => $data['cabang_id']])
-            ->with('success', 'Akun cabang berhasil dibuat.');
+        return $data['peran_cabang'] === 'AdminCabang'
+            ? redirect()->route('pusat.pengguna.index', ['cabang_id' => $data['cabang_id']])->with('success', 'Akun Admin Cabang berhasil dibuat.')
+            : redirect()->route('pusat.pengguna.index')->with('success', 'Akun Admin Pusat berhasil dibuat.');
     }
 
     public function ubahStatus(Request $request, KeanggotaanPengguna $keanggotaan): RedirectResponse
