@@ -18,18 +18,35 @@ class PenggunaCabangController extends Controller
 {
     public function index(Request $request): View
     {
-        $daftarCabang = Cabang::query()
-            ->withCount(['keanggotaanPengguna as total_pengguna'])
-            ->when($request->filled('status_cabang'), fn ($q) => $q->where('status', $request->string('status_cabang')->toString()))
-            ->when($request->filled('q_cabang'), function ($q) use ($request) {
-                $term = trim($request->string('q_cabang')->toString());
-                $q->where(function ($branch) use ($term) {
-                    $branch->where('nama_cabang', 'like', "%{$term}%")
-                        ->orWhere('kode_cabang', 'like', "%{$term}%");
-                });
-            })
-            ->orderBy('nama_cabang')
-            ->get();
+        if ($request->ajax() && $request->boolean('grid')) {
+            $query = Cabang::query()->withCount(['keanggotaanPengguna as total_pengguna'])
+                ->when($request->filled('status_cabang'), fn ($q) => $q->where('status', $request->string('status_cabang')->toString()));
+
+            return DataTables::eloquent($query)
+                ->filter(function ($query) use ($request) {
+                    $term = trim((string) $request->input('search.value', ''));
+                    if ($term !== '') {
+                        $query->where(function ($branch) use ($term) {
+                            $branch->where('nama_cabang', 'like', "%{$term}%")
+                                ->orWhere('kode_cabang', 'like', "%{$term}%");
+                        });
+                    }
+                })
+                ->addColumn('card', function (Cabang $cabang) {
+                    $url = route('pusat.pengguna.index', ['cabang_id' => $cabang->id]);
+                    $status = strtolower((string) $cabang->status);
+                    $statusClass = $status === 'aktif' ? 'active' : 'inactive';
+                    return '<a class="uc-branch" href="'.e($url).'">'
+                        .'<span class="uc-branch-icon"><i class="fas fa-building"></i></span>'
+                        .'<span class="uc-branch-info"><span class="uc-branch-name">'.e($cabang->nama_cabang).'</span>'
+                        .'<span class="uc-branch-code">'.e($cabang->kode_cabang).'</span>'
+                        .'<span class="uc-branch-status '.$statusClass.'">'.e(ucfirst($cabang->status)).'</span></span>'
+                        .'<span class="uc-branch-total"><span class="uc-count">'.(int) $cabang->total_pengguna.'</span><span class="uc-count-label">Pengguna</span></span>'
+                        .'<i class="fas fa-chevron-right uc-arrow"></i></a>';
+                })
+                ->rawColumns(['card'])
+                ->toJson();
+        }
 
         $cabangDipilih = null;
         $pengguna = null;
