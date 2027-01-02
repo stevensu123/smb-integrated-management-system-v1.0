@@ -125,7 +125,8 @@ class PenggunaCabangController extends Controller
     public function show(KeanggotaanPengguna $keanggotaan): View
     {
         $keanggotaan->load(['pengguna.profilAdministrator', 'cabang']);
-        return view('Backend.AdminPusat.pengguna.show', ['anggota' => $keanggotaan]);
+        $view = request()->ajax() ? 'Backend.AdminPusat.pengguna.show-modal' : 'Backend.AdminPusat.pengguna.show';
+        return view($view, ['anggota' => $keanggotaan]);
     }
 
     public function edit(KeanggotaanPengguna $keanggotaan): View
